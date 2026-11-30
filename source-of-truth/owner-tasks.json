@@ -2921,6 +2921,32 @@
       "verifiedHow": "2026-11-27: pulled 20 Savannah gift shops and visitor centers from Google listings via OpenSEO, then fetched the home, about, contact and our-story pages of the five independent shops with websites. None listed a personal email; the only address found belonged to their web designer. Resend has three sending domains, all on unitedundergod.org and churchconnect.cloud, none on the product domains.",
       "app": "appengine",
       "addedOn": "2026-11-27"
+    },
+    {
+      "id": "laser-engrave-market-tourism-line-set-prices-minimums-and-first-blanks-for-museu",
+      "title": "Tourism line: set prices, minimums and first blanks for museums and visitor centers",
+      "why": "Ten tourism catalogs (Jekyll, Tybee, Savannah, Macon...) are ready to pitch, and the follow-up board is live. Gift shops will ask the price, the minimum and how fast. Keychains, dog tags, leather and glass are not in the catalog yet, so they cannot go on a page or be quoted until you price them.",
+      "steps": [
+        "Read the notes on this task (what is live today, the proposed pieces, the resale pricing rule)",
+        "Reply with a wholesale price for each piece you want to sell to shops, and say whether today's site prices are also the wholesale price",
+        "Decide the starter order (how many designs and pieces), the minimum, the turnaround you will promise, and whether you take back slow sellers",
+        "Say which blanks to buy first (metal dog tags, leather keychains, glassware). When they arrive, add them the usual way: laser.engrave.market/admin → Products → Upload blank photos, and turn each on only with your own photo of an engraved piece"
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://laser.engrave.market/jekyll-island",
+      "doc": {
+        "title": "Tourism line: what to decide",
+        "text": "# Tourism line: what to decide\n\nFrom LaserEngraving TOURISM_PLAYBOOK.md (sections 3 and 9).\n\n## 3. What we can offer today, and what is proposed\n\n**Live today** (these are on every tourism catalog page; prices as live 2026-11-30):\n\n| Piece | SKU | Live price | Tourism use |\n|---|---|---|---|\n| Wood ornament, 3½ in, their landmark | `ORN-ROUND-3` | $3 | Holiday shelf; members' year-end gift |\n| Downtown coaster set (4) | `COM-COASTER` | $20 | Shelf: four landmarks of the town |\n| Round wood coaster set (4) | `HOUSE-COAST` | $20 | Shelf |\n| Acacia board | `HOUSE-BOARD` | $47 | Shelf (premium); donor gift |\n| Square acacia coaster, 4 in | `ACACIA-COASTER-1` | $5 | Single souvenir; event favor |\n| Logo cut-out coaster | `PLY-LOGO-COASTER` | $2 | Giveaway with their logo |\n| Shop metal business card | `COM-CARD` | $20 | Donor and sponsor thank-you (not on the pages yet) |\n\n**Proposed tourism line** (asked for by Lincoln; not in the catalog yet). Each needs a price, a blank\nwe stock, a sample engraved, and a real photo before it goes on a page; the pages never show a\nplaceholder. Tracked as an owner task.\n\n| Material | Pieces | Why tourists buy it |\n|---|---|---|\n| Wood | Keychain, magnet, bookmark, ornament, postcard you can mail | Cheapest souvenir, impulse buy at the register |\n| Metal | Dog tag on a ball chain, anodized-aluminum keychain, bottle opener | Kids and teens buy dog tags; durable; light to carry home |\n| Leather | Keychain, luggage tag, patch | Feels premium at a small price; luggage tags fit \"travel\" |\n| Glass | Pint glass, wine glass, shot glass | Classic souvenir shelf item; gift-wrappable |\n| Slate or stone | Coaster | Lighthouse and coastal shops |\n\n**Pricing rule for resale** (Lincoln sets the numbers): a gift shop needs to roughly double what it\npays and still sit at what visitors already pay for that kind of souvenir on *its* shelf. On the\nfirst visit, write down the shelf prices of their keychains, ornaments and glasses in the notes.\nThat is the ceiling our wholesale price has to fit under.\n\n\n## 9. Decisions only Lincoln makes (on his to-do list)\n\n1. **Prices for the tourism line** (keychain, dog tag, leather, glass, magnet, bookmark): wholesale to\n   shops versus retail on the site. Also whether today's live prices are also the wholesale price for a\n   shop that resells.\n2. **Starter assortment, minimums and turnaround** we promise a shop, and whether we take back or swap\n   slow sellers (consignment).\n3. **Which new blanks to stock first** (money): metal dog tags, leather keychains, glassware.",
+        "from": "LaserEngraving TOURISM_PLAYBOOK.md"
+      },
+      "source": "LaserEngraving PR #213",
+      "requestedBy": "Claude (LaserEngraving tourism session)",
+      "verifiedOn": "2026-11-30",
+      "verifiedHow": "2026-11-30: products table has no keychain, dog tag, leather or glass rows (only coasters, ornaments, metal cards); /api/drops/shop/jekyll-island lists 7 pieces with live prices; 10 visitor-center catalogs all to_go; link opens 200",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-11-30"
     }
   ]
 }
