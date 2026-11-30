@@ -2544,7 +2544,7 @@
       ],
       "kind": "decision",
       "priority": "blocker",
-      "status": "open",
+      "status": "done",
       "link": "https://furfriend.pet/terms",
       "source": "furfriend readiness review 2026-11-20",
       "requestedBy": "Claude (FurFriend session)",
@@ -2966,6 +2966,26 @@
       "requestedBy": "Claude (FurFriend session)",
       "verifiedOn": "2026-11-30",
       "verifiedHow": "2026-11-30: ff_display_boards has 0 rows in Supabase. The make-a-board button and the boards API are in src/components/PartnersAdmin.tsx and api/tags/admin/boards. Board activation for a test board rendered on the PR #66 preview, and the test board was deleted.",
+      "app": "furfriend",
+      "addedOn": "2026-11-30"
+    },
+    {
+      "id": "furfriend-add-your-georgia-sales-tax-registration-in-stripe-so-furfriend-checkou",
+      "title": "Add your Georgia sales tax registration in Stripe so FurFriend checkout collects tax",
+      "why": "FurFriend checkout now asks Stripe to work out sales tax, and Stripe Tax is already switched on in your live account. But Stripe only collects tax in states where you've added a registration. I can't see your registrations from here; without a Georgia one, every order shows $0.00 tax.",
+      "steps": [
+        "Ask your accountant to confirm FurFriend needs to collect Georgia sales tax, and get your Georgia sales tax number if you don't have one.",
+        "In Stripe (live mode), go to Settings > Tax > Registrations and add Georgia with that number.",
+        "Tell me when it's done. I'll open a checkout with a Georgia address (without paying) to confirm tax shows up."
+      ],
+      "kind": "account",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://dashboard.stripe.com/tax/registrations",
+      "source": "furfriend PR #67",
+      "requestedBy": "Claude (FurFriend session)",
+      "verifiedOn": "2026-11-30",
+      "verifiedHow": "2026-11-30: opened a live furfriend.pet checkout without paying (order FF-BJ8X64, cancelled). Stripe showed 'Tax: Enter address to calculate', so Stripe Tax is active in live. In Stripe test mode a Georgia address gave $0.00 tax, which is what you see with no registration. Live registrations not checked: no Stripe access in this session.",
       "app": "furfriend",
       "addedOn": "2026-11-30"
     }
