@@ -2947,6 +2947,27 @@
       "verifiedHow": "2026-11-30: products table has no keychain, dog tag, leather or glass rows (only coasters, ornaments, metal cards); /api/drops/shop/jekyll-island lists 7 pieces with live prices; 10 visitor-center catalogs all to_go; link opens 200",
       "app": "laser-engrave-market",
       "addedOn": "2026-11-30"
+    },
+    {
+      "id": "furfriend-engrave-your-first-furfriend-display-board-and-scan-every-qr-before-yo",
+      "title": "Engrave your first FurFriend display board and scan every QR before you hand it out",
+      "why": "Everything a shop needs online is ready and tested (activation, earnings, payouts you record, stock checkout, share kit). No display board has been made yet, and the board's QR codes have never been scanned off real wood.",
+      "steps": [
+        "Open furfriend.pet/admin, Partners tab, and press Make a display board (no shop needed). It downloads the engrave file and the cut file.",
+        "Engrave and cut it on the xTool, and slot in the two feet.",
+        "With your phone, scan the corner QR and every design QR. Each should open FurFriend. Don't press Activate: that would make the board yours.",
+        "If a QR won't scan, tell me which one and what wood you used. If they all scan, take it to a shop: the owner scans the corner QR and is a partner in two minutes."
+      ],
+      "kind": "other",
+      "priority": "blocker",
+      "status": "open",
+      "link": "https://furfriend.pet/admin",
+      "source": "furfriend PR #66",
+      "requestedBy": "Claude (FurFriend session)",
+      "verifiedOn": "2026-11-30",
+      "verifiedHow": "2026-11-30: ff_display_boards has 0 rows in Supabase. The make-a-board button and the boards API are in src/components/PartnersAdmin.tsx and api/tags/admin/boards. Board activation for a test board rendered on the PR #66 preview, and the test board was deleted.",
+      "app": "furfriend",
+      "addedOn": "2026-11-30"
     }
   ]
 }
