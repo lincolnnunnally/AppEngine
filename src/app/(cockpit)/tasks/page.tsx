@@ -117,7 +117,7 @@ function TaskCard({ task, appName, now }: { task: OwnerTask; appName: string; no
 
 function KeyCard({ item }: { item: CredentialAttentionItem }) {
   return (
-    <p className="dx-row">
+    <p className="dx-row owner-key-row">
       <span className={item.priority === "blocker" ? "dx-tag dx-tag--alert" : "dx-tag dx-tag--warn"}>
         {item.priority === "blocker" ? "Blocking" : item.priority === "recommended" ? "Should do" : "When you can"}
       </span>
