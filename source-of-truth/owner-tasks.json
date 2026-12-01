@@ -1374,8 +1374,8 @@
       "requestedBy": "Claude Code",
       "app": "commons",
       "addedOn": "2026-11-04",
-      "verifiedOn": "2026-11-10",
-      "verifiedHow": "Vercel commons env list 2026-11-10: no STRIPE_SECRET_KEY; billing page shows payments not switched on"
+      "verifiedOn": "2026-12-01",
+      "verifiedHow": "2026-12-01: commons.unitedundergod.org/api/health returns checkout:false, govs:0 — still no Stripe key"
     },
     {
       "id": "commons-free-listings-for-commons-and-the-government-website-review",
@@ -3036,6 +3036,32 @@
       "verifiedOn": "2026-12-01",
       "verifiedHow": "2026-12-01: read plenty src/app/need-food/page.tsx (title 'Free Groceries in Vidalia, GA - No Income Test', delivery request form), src/app/account/page.tsx and src/app/pass/[code]/page.tsx (both have 'Need food brought to you?' forms). No existing pause switch. Lincoln said in chat the pantry has no food.",
       "app": "plenty",
+      "addedOn": "2026-12-01"
+    },
+    {
+      "id": "ecosystem-pick-the-one-product-you-ll-sell-yourself-for-the-next-90-days-recomme",
+      "title": "Pick the one product you'll sell yourself for the next 90 days (recommended: Commons)",
+      "why": "About 45 apps are live or maintained and none has recurring revenue. The only money that ever came in was engraving orders you sold in person. Self-serve isn't selling because we have no traffic. One product, sold by you, is the fastest path to steady income. Commons (city and county websites, $149-$1,999/mo, governments rarely cancel) fits best. The plan is attached.",
+      "steps": [
+        "Read the attached plan (5 minutes)",
+        "Reply with your pick: Commons, toner/managed print, or something else",
+        "If Commons: say whether the 'self-serve, no sales call' rule can be lifted for Commons so you can visit and call clerks",
+        "If Commons: do the Stripe key task (commons-give-commons-its-own-stripe-key) so it can take payment"
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://commons.unitedundergod.org/review",
+      "doc": {
+        "title": "Where the money is: an honest read of the work",
+        "text": "# Where the money is: an honest read of the work (2026-12-01)\n\n## What the numbers say\n- About 45 apps maintained, 35 live. Recurring revenue across all of them: $0.\n- ChurchConnect: 17,471 churches emailed, 0 sign-ups from email, 0 paying. Gmail now files the mail as spam. Cold email is paused.\n- EasyPeazy and AI Website Design: no completed payment, ever. Almost no search traffic.\n- Toner: no real printer has ever reported. Kindred: 4 members.\n- The ONLY money that has ever come in: engraving orders you got by walking into shops in person (for example $400 for coasters the week of Nov 9).\n\nThe lesson: building is not the bottleneck. Selling is. Every product was designed \"self-serve, no sales call,\" and self-serve needs traffic we do not have. The one thing that worked was you, in person — which is your actual trade (copier and service-agreement sales at Consolidated Copier).\n\n## About \"passive\"\nRecurring software income becomes passive AFTER someone sells it. Nobody in a small town or church finds a $149/mo product on their own. The path to freedom: sell hard for 6-12 months, to customers who stay for years, then the income keeps coming while you travel.\n\n## Recommendation: one product, sold by you, for 90 days\n**Commons (city and county websites, $149-$1,999/mo)** is the best fit:\n- Highest price we have, and governments almost never cancel (annual budgets, they hate switching).\n- Georgia alone has about 537 cities and 159 counties; most small ones have stale sites (Toombs County is the proof).\n- Built and live, with a free review tool that makes a perfect door-opener in a clerk's office.\n- You know local government (Lyons Main Street) and you know B2B service sales.\n- Runs remotely once sold — fits \"go where I want.\"\n- Math: 25 small towns at ~$200/mo average = ~$5,000/mo. 50 = ~$10,000/mo.\n\nWhat's in the way:\n1. Commons can't take money yet (task commons-give-commons-its-own-stripe-key; health shows checkout:false, govs:0).\n2. The \"no sales call\" rule. Governments buy through people: clerks, city managers, GMA and ACCG events. Recommend reversing it for Commons.\n3. Billing entity: the 501(c)(3) can't bill paid services (open task on the list). A for-profit LLC is needed.\n4. If you take the Lyons job, don't sell Commons to the City of Lyons; check their conflict-of-interest rules.\n\n**Runner-up: managed print / toner for local offices** — your home industry, recurring consumables. Needs a supplier account and one real installed printer first. Good second product once Commons has 10 customers.\n\n**Keep doing for cash now, not freedom:** laser engraving in person. It works, but it's labor.\n\n## Stop\n- Freeze new features on everything except Commons (and the one-click fixes on ChurchConnect, whose directory SEO is the only channel showing real visitors — let it run on its own).\n- Stop cold email at scale. Stop adding new apps.\n- The mission apps (Kindred, Neighborly, Plenty, etc.) are ministry, not income. Keep them up; stop building them until income exists.\n\n## First 30 days\n1. Turn on Commons payments (Stripe key) and form/confirm the LLC.\n2. Run the free review on the 40 nearest towns and counties. Print each one.\n3. Visit or call 10 clerks a week with their review in hand. Goal: 3 paying towns by Jan 1.\n4. Ask each customer for one introduction to a neighboring town.",
+        "from": "Claude income-strategy session, 2026-12-01"
+      },
+      "source": "AppEngine owner-tasks PR (income strategy 2026-12-01)",
+      "requestedBy": "Claude (income-strategy session)",
+      "verifiedOn": "2026-12-01",
+      "verifiedHow": "2026-12-01: commons.unitedundergod.org/api/health shows govs:0, checkout:false. Read ChurchConnect docs/outreach/LEARNINGS.md (0 paid sign-ups, Stripe $0 week of Nov 9), easypeazy HANDOFF.md (zero paying customers), owner-tasks.json laser/toner entries (in-person engraving orders are the only sales; no real printer reported).",
+      "app": "ecosystem",
       "addedOn": "2026-12-01"
     }
   ]
