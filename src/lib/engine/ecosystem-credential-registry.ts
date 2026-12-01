@@ -353,9 +353,12 @@ const AI_WEBSITE_DESIGN: CredentialAppGroup = {
       statusMode: "vercel_env",
       attention: {
         when: "missing",
-        priority: "blocker",
+        // Optional since AI Website Design shipped its own click-to-edit editor
+        // (/website-editor); src/lib/wordpress.ts is off without these keys and
+        // the app is fully usable. Lincoln dismissed the WordPress/Divi tasks.
+        priority: "optional",
         action:
-          "Stand up one WordPress Multisite install with Divi (Spaceship cPanel → Softaculous → WordPress, then Tools → Network Setup, sub-directories) and save its URL as WORDPRESS_URL. Until it exists, customers cannot be handed off to Divi to edit their own site — which is the product's whole editing story.",
+          "Only if you want customers to edit in Divi as well: stand up one WordPress Multisite install with Divi (Spaceship cPanel → Softaculous → WordPress, then Tools → Network Setup, sub-directories) and save its URL as WORDPRESS_URL. Customers already edit their sites in AI Website Design's own editor without it.",
       },
     },
     {

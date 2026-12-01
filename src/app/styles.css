@@ -8509,6 +8509,25 @@ a.dx-stat::after {
   overflow-wrap: anywhere;
 }
 
+/* Key rows on /tasks (KeyCard) carry priority · app · what to create · action.
+   The generic grid above spans a leading tag across the index and subject
+   tracks, which left the app name a zero-width column under the description
+   and wrapped "Save it on Keys" onto its own line outside the card. These rows
+   get their own tracks, like .owner-todo-row. Both classes plus `.desk` beat
+   the generic rule. */
+@media (min-width: 900px) {
+  .desk .dx-row.owner-key-row {
+    grid-template-columns: 7rem minmax(0, 12rem) minmax(0, 1fr) auto;
+  }
+  .desk .dx-row.owner-key-row > .dx-tag:first-child {
+    grid-column: auto;
+  }
+  .desk .dx-row.owner-key-row > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* Chips are links here as often as buttons; keep both looking the same. */
 a.dx-chip {
   text-decoration: none;
