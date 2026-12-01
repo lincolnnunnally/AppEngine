@@ -2993,6 +2993,44 @@
       "verifiedHow": "2026-11-30: opened a live furfriend.pet checkout without paying (order FF-BJ8X64, cancelled). Stripe showed 'Tax: Enter address to calculate', so Stripe Tax is active in live. In Stripe test mode a Georgia address gave $0.00 tax, which is what you see with no registration. Live registrations not checked: no Stripe access in this session.",
       "app": "furfriend",
       "addedOn": "2026-11-30"
+    },
+    {
+      "id": "plenty-reply-to-ruby-davis-she-asked-plenty-for-food-on-nov-29-and-is-waiting",
+      "title": "Reply to Ruby Davis: she asked Plenty for food on Nov 29 and is waiting",
+      "why": "A Vidalia neighbor registered on Plenty and asked five times for food delivered to her home. Vidalia Plenty has no food yet, and nobody has answered her. She chose to be reached in person; her phone is on the request.",
+      "steps": [
+        "Open the pickup desk (link below) and find Ruby Davis, 301 Peachtree St, Vidalia.",
+        "Call or text her. Tell her Plenty is not giving out food yet and point her to food she can get now: God's Store House, 300 McIntosh St, Vidalia, (912) 538-1730, Mon-Fri 9-4; or dial 211 for other Toombs County pantries.",
+        "Back in Claude, say she was reached and Claude will close her five requests so the reminders stop."
+      ],
+      "kind": "other",
+      "priority": "blocker",
+      "status": "open",
+      "link": "https://plenty.unitedundergod.org/run/pickups",
+      "source": "Plenty chat 2026-12-01 (no PR)",
+      "requestedBy": "Claude (Plenty session)",
+      "verifiedOn": "2026-12-01",
+      "verifiedHow": "2026-12-01: read plenty_pickups in the LPL database: five household_delivery rows for Ruby Davis created 2026-11-29 20:41-20:48 UTC, all needs_scheduling with no one assigned. Lincoln confirmed in chat that the pantry has no food. God's Store House listing from foodpantries.org (not called).",
+      "app": "plenty",
+      "addedOn": "2026-12-01"
+    },
+    {
+      "id": "plenty-decide-stop-plenty-offering-free-groceries-and-delivery-until-there-is-fo",
+      "title": "Decide: stop Plenty offering free groceries and delivery until there is food",
+      "why": "plenty.unitedundergod.org/need-food promises free groceries with no income test and lets anyone request home delivery. The pantry has no food (the Food Lion source fell through), so every request is a promise that cannot be kept.",
+      "steps": [
+        "Tell Claude yes or no: replace the Get food page and the delivery forms with an honest note (not giving out food yet, where to get food in Vidalia today, and an option to be told when Plenty opens)."
+      ],
+      "kind": "decision",
+      "priority": "blocker",
+      "status": "open",
+      "link": "https://plenty.unitedundergod.org/need-food",
+      "source": "Plenty chat 2026-12-01 (no PR)",
+      "requestedBy": "Claude (Plenty session)",
+      "verifiedOn": "2026-12-01",
+      "verifiedHow": "2026-12-01: read plenty src/app/need-food/page.tsx (title 'Free Groceries in Vidalia, GA - No Income Test', delivery request form), src/app/account/page.tsx and src/app/pass/[code]/page.tsx (both have 'Need food brought to you?' forms). No existing pause switch. Lincoln said in chat the pantry has no food.",
+      "app": "plenty",
+      "addedOn": "2026-12-01"
     }
   ]
 }
