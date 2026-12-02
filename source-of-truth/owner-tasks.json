@@ -3128,6 +3128,24 @@
       "verifiedHow": "presence-moments #15 merged and deployed 2026-12-02 (Vercel success); civic page rendered from a sample run at iPhone width with no ministry, church, Spark or 988 text; existing run /t/you-are-loved still shows 'Support this ministry'; YOU_ARE_AWESOME.md says 'not a scavenger hunt'",
       "app": "presence",
       "addedOn": "2026-12-02"
+    },
+    {
+      "id": "laser-engrave-market-laser-engrave-should-customers-get-a-cart-for-several-piece",
+      "title": "Laser Engrave: should customers get a cart for several pieces in one order?",
+      "why": "Today each checkout is one piece (any quantity). Someone who wants an ornament and a cutting board pays twice, and pays shipping twice if shipped. Everything else on the way to buying works (checked 2026-12-02). A cart changes how orders reach you: one order could hold several different pieces, each with its own engrave file.",
+      "steps": [
+        "Reply in chat or here: 'Build the cart' (recommended: one checkout, one shipping charge, each piece keeps its own engrave file in the order) or 'Keep one piece per order for now'."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://laser.engrave.market/products",
+      "source": "LaserEngraving PR #216",
+      "requestedBy": "Claude (Laser Engrave readiness check)",
+      "verifiedOn": "2026-12-02",
+      "verifiedHow": "Walked laser.engrave.market live on 2026-12-02 at desk and phone width: shop, search, Christmas ornament, studio, checkout to the Stripe page. The studio's only button is 'Continue to checkout'; src has no cart code (grep addToCart/useCart/cart_items finds nothing); POST /api/orders takes one product_id.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-02"
     }
   ]
 }
