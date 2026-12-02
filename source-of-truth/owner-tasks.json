@@ -3108,6 +3108,26 @@
       "verifiedHow": "2026-12-02: live /buying/vendor-terms shows 'The 10% rebate' and says vendors pay United Under God; owner-tasks we-succeed-entity-structure says the 501(c)(3) should not bill paid services; no vendor fee has been invoiced yet (source_vendor_reports empty).",
       "app": "united-under-god",
       "addedOn": "2026-12-02"
+    },
+    {
+      "id": "presence-decide-how-lyons-coins-start-a-gift-from-you-now-or-a-city-program-afte",
+      "title": "Decide how Lyons coins start: a gift from you now, or a city program after you're hired",
+      "why": "Presence coins can now open a town page with no verse, church or giving: meetups, a 'bring this coin in for a thank-you' list of shops, and Lyons event links. Before anything is engraved: coins you hand out before you're hired must not look like they come from the city or Main Street, and if you're hired, using your own app and engraving shop for the city needs written disclosure. The Presence design doc also said 'not a scavenger hunt', and you now want one.",
+      "steps": [
+        "Pick one: (A) start now as your own community gift ('Hello, Lyons', no city or Main Street name), or (B) show the idea in the interview and start only if the city says yes",
+        "Confirm the scavenger hunt is wanted now. The agent recommends starting it on paper: one coin page per real stop, plus a card stamped at the Welcome Center. Build digital progress only if people use it",
+        "For a meet-and-greet, name a place, day and time you'll host, and the host's first name. For thank-yous, list only shops that have said yes. An agent then sets up the run and its engraving card"
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": null,
+      "source": "presence-moments PR #15",
+      "requestedBy": "Claude (Lyons marketing session)",
+      "verifiedOn": "2026-12-02",
+      "verifiedHow": "presence-moments #15 merged and deployed 2026-12-02 (Vercel success); civic page rendered from a sample run at iPhone width with no ministry, church, Spark or 988 text; existing run /t/you-are-loved still shows 'Support this ministry'; YOU_ARE_AWESOME.md says 'not a scavenger hunt'",
+      "app": "presence",
+      "addedOn": "2026-12-02"
     }
   ]
 }
