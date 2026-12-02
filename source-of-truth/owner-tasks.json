@@ -3063,6 +3063,51 @@
       "verifiedHow": "2026-12-01: commons.unitedundergod.org/api/health shows govs:0, checkout:false. Read ChurchConnect docs/outreach/LEARNINGS.md (0 paid sign-ups, Stripe $0 week of Nov 9), easypeazy HANDOFF.md (zero paying customers), owner-tasks.json laser/toner entries (in-person engraving orders are the only sales; no real printer reported).",
       "app": "ecosystem",
       "addedOn": "2026-12-01"
+    },
+    {
+      "id": "united-under-god-send-the-buying-catalog-emails-vendors-first-then-associations",
+      "title": "Send the buying-catalog emails: vendors first, then associations",
+      "why": "The catalogs and price calls are live at unitedundergod.org/buying/prices, but no vendor has been invited yet, so every catalog is empty. The notes are written and personal, as you asked. They should come from you, a few a day, because mail from unitedundergod.org has been landing in Gmail spam since Nov 16.",
+      "steps": [
+        "Read the plan and both emails (attached, 5 minutes) and change any words you want",
+        "Send the vendor notes first, a few a day from your own email: united-under-god docs/campaigns/vendor-emails.csv (27 have an email; 23 have a phone or contact form to use instead)",
+        "About two weeks later, when catalogs have prices, send the association notes: ChurchConnect docs/outreach/ga-baptist-ams-catalog-emails.csv (120 Georgia Baptist association contacts)",
+        "Mark each one sent in the CSV, and tell an agent who said no thanks so they go on the do-not-contact list"
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://www.unitedundergod.org/buying/prices",
+      "doc": {
+        "title": "Buying catalog outreach: vendors first, then associations",
+        "text": "# Buying catalog outreach: vendors first, then associations\n\nOwner, 2026-12-02: \"We're going to start using emails as something personal or something short and\nsweet.\" Two emails:\n\n1. **From United Under God, to dealers and manufacturers:** would you like to sell to this\n   segment? Here's a link to enter your best prices. Not one winner; competitors are invited too.\n2. **From ChurchConnect, to associations:** the buying catalogs, and the prices we are gathering,\n   are free for them and their churches inside ChurchConnect.\n\n## Order: vendors first\n\nAssociations should open a catalog that already has prices in it. Write to vendors first (two to\nthree weeks), then associations, starting with the catalogs that have the most vendors priced\n(`/buying/prices` shows the count on each catalog).\n\n## How to send\n\n- **By hand, from your own mailbox, a few a day.** Mail from unitedundergod.org has been landing in\n  Gmail spam since 2026-11-16 (ChurchConnect `docs/outreach/LEARNINGS.md`), and the bulk sender is\n  paused. A real note from a real person, a handful at a time, is the email the owner asked for and\n  the kind least likely to be filtered.\n- One note per company or association, no automated follow-up sequence.\n- Every note carries the postal address and a way to say no (CAN-SPAM): both are in the drafts.\n- Anyone who says no goes on the suppression list (ChurchConnect `outreach_suppressions`).\n\n## Rules for the words (same as /buying/sell-to-churches)\n\n- The church count is churches **listed in our directory** (343,000+ on 2026-12-02). They have not\n  signed up and are not obliged to buy. Never call them members or customers.\n- No promise of sales, revenue, or a number of orders.\n- The fee is said plainly: 10% of what buyers pay the vendor through the program, nothing to list.\n\n---\n\n## Email 1: to a dealer or manufacturer (from United Under God)\n\n**Subject:** Your best prices, in front of churches and ministries\n\n> Hi {first name},\n>\n> I'm Lincoln Nunnally with United Under God. We keep free buying catalogs for churches, charities,\n> and Christian organizations, so they can find what they need at a fair price without running their\n> own bids.\n>\n> Would {company} like to sell {catalog, in lower case} to them? Here's where to enter your best\n> prices: {https://www.unitedundergod.org/buying/prices/<catalog id>}\n>\n> There's no single winner. Every approved vendor is listed side by side and buyers choose, some on\n> price, some on a family-owned or local company. We're inviting your competitors too, so lead with\n> your best price. Our church directory lists more than 340,000 churches, and the catalogs are open\n> to all of them. Listing is free; we receive 10% only on sales made through the program.\n>\n> Our aim is simple: make buying easier for these organizations and give them the product of their\n> choice.\n>\n> Thank you,\n> Lincoln Nunnally\n> United Under God · 703 Green Street, Vidalia, GA 30474\n> If you'd rather not hear from us, reply \"no thanks\" and we won't write again.\n\nThe vendor list is `docs/campaigns/vendor-prospects.csv` (public business contacts only, each with\nthe page it came from). `docs/campaigns/vendor-emails.csv` has each note filled in.\n\n## Email 2: to an association (from ChurchConnect)\n\n**Subject:** Group prices for the churches in {association}\n\n> Hi {first name},\n>\n> I'm Lincoln Nunnally with ChurchConnect. With United Under God we keep buying catalogs for\n> churches: dealers and manufacturers list their best prices side by side, and each church compares\n> and buys from the one it chooses, the lowest price, the nearest, or a family-owned company.\n>\n> The catalogs are free for {association} and every one of its churches, on every ChurchConnect\n> plan. We're asking suppliers for their best prices now, catalog by catalog:\n> https://www.unitedundergod.org/buying\n>\n> If your churches buy something you'd like priced, tell me and I'll put it in front of the vendors.\n> Would it help if I shared this with your pastors, or would you rather pass it along yourself?\n>\n> Lincoln Nunnally\n> ChurchConnect · 703 Green Street, Vidalia, GA 30474\n> If you'd rather not hear from us, reply \"no thanks\" and we won't write again.\n\nThe association list is ChurchConnect `docs/outreach/georgia-baptist-ams-contacts.csv` (127\ncontacts from the Georgia Baptist AMS public address list). Each note filled in:\nChurchConnect `docs/outreach/ga-baptist-ams-catalog-emails.csv`. The five associations in the August\nChurchConnect pilot (Mid-State, Laurens, Dodge, Ebenezer, Washington) get this note too; it is a\ndifferent offer.\n\n## What to record\n\nWhen a note is sent, mark it (`campaign_status` in the CSV). Watch `/buying/prices` for vendors\npricing and the catalog pages for prices. Log what worked in the LPL discoverability playbook,\nsection 6.",
+        "from": "united-under-god docs/campaigns/catalog-outreach.md"
+      },
+      "source": "united-under-god PR #74, ChurchConnect PR #796",
+      "requestedBy": "Claude (buying catalogs session)",
+      "verifiedOn": "2026-12-02",
+      "verifiedHow": "2026-12-02: /buying/prices and /buying/prices/office-supplies return 200 live; Supabase shows 0 vendor quotes in open calls; 3 vendor emails spot-checked on their source pages; association list checked against outreach_suppressions (0 matches); ChurchConnect LEARNINGS.md 2026-11-16 records unitedundergod.org mail in Gmail spam.",
+      "app": "united-under-god",
+      "addedOn": "2026-12-02"
+    },
+    {
+      "id": "united-under-god-ask-your-accountant-who-should-collect-the-10-vendor-fee",
+      "title": "Ask your accountant who should collect the 10% vendor fee",
+      "why": "You set the buying-program fee at 10% of every sale (live today). The Vendor Terms say vendors pay it to United Under God, Inc., which is a 501(c)(3). Commissions on vendor sales can count as unrelated business income for a nonprofit, and the same question is already open for We Succeed (task we-succeed-entity-structure). It is worth an answer before the first fee is invoiced.",
+      "steps": [
+        "Ask your accountant: can United Under God, Inc. keep a 10% fee that vendors pay on sales to churches and ministries through its catalogs, and is it unrelated business income?",
+        "If it should go to a for-profit company instead, tell an agent which one; the Vendor Terms name the payee in one place (src/lib/vendor-terms.ts)"
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://www.unitedundergod.org/buying/vendor-terms",
+      "source": "united-under-god PR #71",
+      "requestedBy": "Claude (buying catalogs session)",
+      "verifiedOn": "2026-12-02",
+      "verifiedHow": "2026-12-02: live /buying/vendor-terms shows 'The 10% rebate' and says vendors pay United Under God; owner-tasks we-succeed-entity-structure says the 501(c)(3) should not bill paid services; no vendor fee has been invoiced yet (source_vendor_reports empty).",
+      "app": "united-under-god",
+      "addedOn": "2026-12-02"
     }
   ]
 }
