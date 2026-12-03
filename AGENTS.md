@@ -47,6 +47,14 @@ then `npm run tasks:check`), or POST it with `APP_ENGINE_TASKS_TOKEN`. It shows 
 `dashboard.unitedundergod.org` and on `/tasks` until he clears it. In chat, mention it in one line
 with its id. Close tasks you verified are done. Full rules: `source-of-truth/owner-task-queue.md`.
 
+## Built something Lincoln can use himself? Put it on his Tools page (owner, 2026-12-03)
+
+A grader, report page, prospect list, demo, outreach console or admin page he'd open on purpose
+goes in `source-of-truth/owner-toolbox.json` in the same piece of work, so it shows at
+`dashboard.unitedundergod.org/tools`. A whole new app goes in `ecosystem-portfolio-registry.json`.
+He once couldn't find a live website grader because neither list had it. Rules:
+`source-of-truth/owner-toolbox.md`.
+
 ## Commands
 
 - Install dependencies: `npm ci`

@@ -10,6 +10,37 @@ import { readSparkGlance } from "@/lib/engine/lpl-ops-stats";
 import { liveAppsNotReporting } from "@/lib/engine/reporting-gaps";
 import { listOwnerTasks } from "@/lib/engine/owner-tasks";
 import { countTasks, isActiveStatus, PRIORITY_LABEL, type OwnerTask, taskLinkLabel } from "@/lib/engine/owner-tasks-core";
+import { loadToolbox } from "@/lib/engine/owner-toolbox";
+import { isExternal, pinnedTools } from "@/lib/engine/owner-toolbox-core";
+
+// Second thing on the desk: the tools you reach for mid-conversation, one tap
+// each. The full shelf, with search, is /tools.
+function OwnerToolsStrip() {
+  const toolbox = loadToolbox();
+  const pinned = pinnedTools(toolbox);
+  return (
+    <section className="panel" id="tools">
+      <p className="dx-label">Your tools</p>
+      <p className="owner-todo-actions">
+        {pinned.map((tool) => (
+          <a
+            key={tool.id}
+            className="dx-btn"
+            href={tool.url}
+            title={tool.does}
+            target={isExternal(tool.url) ? "_blank" : undefined}
+            rel={isExternal(tool.url) ? "noreferrer" : undefined}
+          >
+            {tool.name}
+          </a>
+        ))}
+        <a className="dx-btn dx-btn--primary" href="/tools">
+          Every tool ({toolbox.tools.length}) →
+        </a>
+      </p>
+    </section>
+  );
+}
 
 // The first thing on the desk: what only Lincoln can do. Top five, blockers
 // first, each one click from the place to do it. The full list is /tasks.
@@ -335,6 +366,7 @@ export async function OwnerCommandDeck({ userKey, appsFilter }: { userKey: strin
   return (
     <main className="shell wide-shell">
       <OwnerToDoPanel tasks={ownerTasks} nameFor={nameFor} />
+      <OwnerToolsStrip />
       <section className="panel biz-hero">
         <p className="dx-label">United Under God — the businesses</p>
         <h1 className="dx-display">
