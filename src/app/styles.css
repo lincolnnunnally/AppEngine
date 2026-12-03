@@ -8061,6 +8061,75 @@ button.compose-arch:hover {
   }
 }
 
+/* Tools rows (/tools) borrow the to-do rows' look but hold four things, not
+   five: state, name, what it does, and the open hint. On the to-do tracks the
+   state landed in the 1.75rem index column and "what it does" in the 7rem
+   priority column, so on a phone every sentence wrapped a word or two per
+   line. Their own tracks: wide, the sentence takes the slack; narrow, the
+   state, name and hint share the first line and the sentence runs the full
+   width beneath them. */
+/* The shared .dx-row grid spans its tag across two tracks; pin every cell. */
+.desk .dx-row.owner-todo-row.owner-tool-row .dx-tag {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+@media (min-width: 900px) {
+  .desk .dx-row.owner-todo-row.owner-tool-row {
+    grid-template-columns: 6.5rem minmax(0, 15rem) minmax(0, 1fr) auto;
+  }
+
+  .desk .dx-row.owner-todo-row.owner-tool-row .owner-todo-title {
+    grid-column: 2;
+  }
+
+  .desk .dx-row.owner-todo-row.owner-tool-row .owner-todo-how {
+    grid-column: 4;
+  }
+
+  .desk .dx-row.owner-todo-row.owner-tool-row .owner-todo-app {
+    grid-column: 3;
+    text-align: left;
+  }
+
+  .owner-tool-item .owner-todo-body {
+    padding-left: calc(6.5rem + 18px);
+  }
+}
+
+@media (max-width: 899px) {
+  .desk .dx-row.owner-todo-row.owner-tool-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .desk .dx-row.owner-todo-row.owner-tool-row .owner-todo-title {
+    grid-column: 2;
+  }
+
+  .desk .dx-row.owner-todo-row.owner-tool-row .owner-todo-app {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    text-align: left;
+  }
+
+  .desk .dx-row.owner-todo-row.owner-tool-row .owner-todo-how {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .owner-tool-item .owner-todo-body {
+    padding-left: 0;
+  }
+}
+
+/* The typed sign-in code: big, spaced and capitals, like the email shows it. */
+.signin-code {
+  font-family: var(--mono);
+  font-size: 1.3rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
 /* /tasks search. Label, field and button on one line; the field takes the
    slack so a long query never pushes the button off the row. */
 .owner-task-search {

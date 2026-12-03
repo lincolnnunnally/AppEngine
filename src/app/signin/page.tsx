@@ -1,8 +1,9 @@
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { signIn } from "@/auth";
 import { hasEmailSignIn, hasGithubProvider, hasGoogleProvider } from "@/lib/auth/access";
 import { isReservedTestEmail, normalizeSignInEmail } from "@/lib/auth/email";
+import { SIGN_IN_CODE_MAX_AGE_SECONDS, SIGN_IN_EMAIL_COOKIE } from "@/lib/auth/sign-in-code";
 import { hostFromHeader, isDashboardRequest, pathAfterSignIn } from "@/lib/auth/hosts";
 import { noOrphan } from "@/lib/ui/no-orphan";
 import { safeNextPath } from "@/lib/ui/compose-draft";
@@ -25,7 +26,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   OAuthCallback: "The sign-in provider didn't complete. Please try again.",
   OAuthAccountNotLinked: "This email is already linked to a different sign-in method. Use the option you signed up with.",
   AccessDenied: "Sign-in was cancelled or not permitted for this account.",
-  Verification: "That sign-in link expired or was already used. Request a fresh one.",
+  Verification: "That sign-in link or code expired, was already used, or was mistyped. Request a fresh one.",
   MissingCSRF: "Your session expired mid-sign-in. Please try again.",
   Configuration: "Sign-in isn't configured correctly right now. Please try again shortly.",
   InvalidEmail: "Use a real email address — we'll send the sign-in link there.",
@@ -117,6 +118,14 @@ export default async function SignInPage({
                 if (!address || isReservedTestEmail(address)) {
                   redirect("/signin?error=InvalidEmail");
                 }
+                // Remembered so the code box on the next page needs only the code.
+                (await cookies()).set(SIGN_IN_EMAIL_COOKIE, address, {
+                  httpOnly: true,
+                  secure: process.env.NODE_ENV === "production",
+                  sameSite: "lax",
+                  path: "/signin",
+                  maxAge: SIGN_IN_CODE_MAX_AGE_SECONDS
+                });
                 await signIn("resend", { email: address, redirectTo: await afterSignIn(nextPath) });
               }}
             >

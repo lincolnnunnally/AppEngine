@@ -9,6 +9,7 @@ import Google from "next-auth/providers/google";
 import Resend from "next-auth/providers/resend";
 import { getAuthSecret } from "@/lib/auth/config";
 import { normalizeSignInEmail, resolveAuthEmailFrom } from "@/lib/auth/email";
+import { generateSignInCode, signInEmail, SIGN_IN_CODE_MAX_AGE_SECONDS } from "@/lib/auth/sign-in-code";
 import { githubProfile } from "@/lib/auth/github-profile";
 import { hostFromHeader, isAllowedAuthOrigin, sessionCookieDomainForHost } from "@/lib/auth/hosts";
 import { resolveRoleForSessionUser } from "@/lib/auth/roles";
@@ -52,6 +53,20 @@ function buildProviders(databaseUrl?: string) {
         from: emailFrom,
         normalizeIdentifier(identifier) {
           return normalizeSignInEmail(identifier) ?? identifier;
+        },
+        // The token is a short code the email also shows, so a phone whose mail
+        // app opens links in its own browser can type it into Safari instead
+        // (/signin/check-email → /signin/code). See lib/auth/sign-in-code.ts.
+        maxAge: SIGN_IN_CODE_MAX_AGE_SECONDS,
+        generateVerificationToken: () => generateSignInCode(),
+        async sendVerificationRequest({ identifier, url, provider, token }) {
+          const { subject, text, html } = signInEmail({ url, host: new URL(url).host, code: token });
+          const res = await fetch("https://api.resend.com/emails", {
+            method: "POST",
+            headers: { Authorization: `Bearer ${provider.apiKey}`, "Content-Type": "application/json" },
+            body: JSON.stringify({ from: provider.from, to: identifier, subject, text, html })
+          });
+          if (!res.ok) throw new Error("Resend error: " + JSON.stringify(await res.json()));
         }
       })
     );
