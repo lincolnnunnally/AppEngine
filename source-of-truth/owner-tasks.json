@@ -3422,6 +3422,25 @@
       "verifiedHow": "2026-12-03: dns.google shows no MX, SPF or DMARC for we-succeed.org (A record only, Cloudflare nameservers); vendor-emails.csv mail_host column counts 45 Google-hosted email recipients; unitedundergod.org MX is Spacemail.",
       "app": "united-under-god",
       "addedOn": "2026-12-03"
+    },
+    {
+      "id": "laser-engrave-market-send-vidalia-cvb-a-w-9-and-where-to-mail-a-check",
+      "title": "Send Vidalia CVB a W-9 and where to mail a check",
+      "why": "On Nov 18 Jennifer Smith (Vidalia Convention & Visitor's Bureau finance) wrote to orders@emails.unitedundergod.org asking for a W-9 and a mailing address so she can pay the Vidalia Onion Museum invoice (order ORD-20261113-6AE356) by check. That address was not passed on to you then, so she has had no answer for two weeks. Mail sent there now reaches your inbox (ChurchConnect PR #800).",
+      "steps": [
+        "Email jsmith@vidaliaga.gov: attach your signed W-9 and give the mailing address for checks to Engrave Market.",
+        "Tell Claude the mailing address if you want it printed on every invoice as a pay-by-check option."
+      ],
+      "kind": "money",
+      "priority": "blocker",
+      "status": "open",
+      "link": null,
+      "source": "ChurchConnect PR #800",
+      "requestedBy": "Claude (LaserEngraving session)",
+      "verifiedOn": "2026-12-03",
+      "verifiedHow": "Read her email in Resend receiving (received 2026-11-18 19:31 UTC, to orders@emails.unitedundergod.org, asks for W-9 and mailing address). Resend had no webhook passing such mail on before #800. No invoice template has a mailing address (grep of backend/app). A W-9 carries his tax ID, so only he can send it.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-03"
     }
   ]
 }
