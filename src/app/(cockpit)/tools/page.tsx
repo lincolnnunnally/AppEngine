@@ -84,7 +84,6 @@ export default async function ToolsPage({
 
   const found = searchTools(toolbox, query).filter((tool) => !jobFilter || tool.job === jobFilter);
   const groups = groupByJob(toolbox, found);
-  const liveCount = toolbox.tools.filter((tool) => tool.state === "live").length;
 
   return (
     <main className="shell">
@@ -127,7 +126,7 @@ export default async function ToolsPage({
 
         <div className="dx-chips" style={{ marginTop: 16 }}>
           <a className={`dx-chip${!jobFilter ? " dx-chip--active" : ""}`} href={query ? `/tools?q=${encodeURIComponent(query)}` : "/tools"}>
-            Every job <strong>{liveCount}</strong>
+            Every job <strong>{toolbox.tools.length}</strong>
           </a>
           {toolbox.jobs.map((job) => {
             const count = toolbox.tools.filter((tool) => tool.job === job.id).length;
