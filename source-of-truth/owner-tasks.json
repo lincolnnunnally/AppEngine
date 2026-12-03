@@ -3383,6 +3383,45 @@
       "verifiedHow": "2026-12-03: production Commons has no city accounts (/api/health govs: 0); commons buyNumber() is gated behind COMMONS_SMS_PROVISIONING and the platform owner and needs the city's registration details first; textingState() requires registration_status approved",
       "app": "commons",
       "addedOn": "2026-12-03"
+    },
+    {
+      "id": "churchconnect-say-which-mailbox-you-read-churchconnect-cloud-mail-in-and-how-chu",
+      "title": "Say which mailbox you read churchconnect.cloud mail in, and how church emails go out",
+      "why": "You chose churchconnect.cloud for the buying-group emails to churches. Its incoming mail is split at random between two services, Spacemail and DreamHost, so about half of the churches' replies could land in a mailbox nobody checks. It is also the app's own mail domain, so if Google marks it as spam the way it did unitedundergod.org, password and notice emails suffer too.",
+      "steps": [
+        "Tell an agent which one you actually read: Spacemail or DreamHost. The agent removes the other from the domain's mail settings, so every reply reaches you.",
+        "Tell an agent how the church emails should go: by hand from your churchconnect.cloud mailbox a few a day (safest), or turning the automatic ChurchConnect sender back on for this note (it has been paused since Nov 18)."
+      ],
+      "kind": "decision",
+      "priority": "blocker",
+      "status": "open",
+      "link": "https://www.unitedundergod.org/buying",
+      "source": "united-under-god PR #76",
+      "requestedBy": "Claude (buying catalogs session)",
+      "verifiedOn": "2026-12-03",
+      "verifiedHow": "2026-12-03: Cloudflare DNS for churchconnect.cloud shows 4 MX records at equal priority (mx1/mx2.spacemail.com and mx1/mx2.dreamhost.com); a spacemail DKIM key exists; the two SPF records were merged into one and a p=none DMARC added today; ChurchConnect code sends support@/info@/notifications@churchconnect.cloud; outreach_paused recorded in docs/outreach/LEARNINGS.md 2026-11-18.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "united-under-god-optional-open-a-mailbox-at-we-succeed-org-for-dealers-whose-mai",
+      "title": "Optional: open a mailbox at we-succeed.org for dealers whose mail Google hosts",
+      "why": "45 of the dealers with an email have their mail hosted by Google, which files mail from unitedundergod.org as spam. You suggested we-succeed.org for them. It has no mail set up at all yet (no mailbox and no mail records), so nothing can be sent from it or received at it.",
+      "steps": [
+        "Only if you want it: add a mailbox for we-succeed.org at Spacemail, where unitedundergod.org's mail already is (this may add a monthly charge)",
+        "Tell an agent when it exists; the agent adds the mail records (the domain is on Cloudflare) and checks a test message passes",
+        "Until then, send those 45 from an address you already use for real mail"
+      ],
+      "kind": "account",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://www.spacemail.com/",
+      "source": "united-under-god PR #76",
+      "requestedBy": "Claude (buying catalogs session)",
+      "verifiedOn": "2026-12-03",
+      "verifiedHow": "2026-12-03: dns.google shows no MX, SPF or DMARC for we-succeed.org (A record only, Cloudflare nameservers); vendor-emails.csv mail_host column counts 45 Google-hosted email recipients; unitedundergod.org MX is Spacemail.",
+      "app": "united-under-god",
+      "addedOn": "2026-12-03"
     }
   ]
 }
