@@ -3263,6 +3263,45 @@
       "addedOn": "2026-12-03"
     },
     {
+      "id": "laser-engrave-market-pick-the-price-stores-pay-for-ornaments",
+      "title": "Pick the price stores pay for ornaments",
+      "why": "Stores can now buy ornaments to resell at laser.engrave.market/wholesale. They pay the same volume prices a shopper pays ( each, .50 from 51,  from 100), so there is no store discount. That is a price decision only you can make. Nothing is broken: stores can order today at these prices.",
+      "steps": [
+        "Open laser.engrave.market/wholesale and look at the price box",
+        "Decide: keep these prices for stores, or set a store price (for example $2 each at any count)",
+        "Tell Claude the store price in a LaserEngraving chat, or say keep it"
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://laser.engrave.market/wholesale",
+      "source": "LaserEngraving PR #221",
+      "requestedBy": "Claude (LaserEngraving session)",
+      "verifiedOn": "2026-12-03",
+      "verifiedHow": "Live products row ORN-ROUND-3 price_tiers 1:$3, 51:$2.50, 100:$2 (Supabase, 2026-12-03); partner_stock.py prices from those tiers; /wholesale checked after the PR #221 deploy",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "laser-engrave-market-send-the-full-size-lyons-ornament-art",
+      "title": "Send the full-size Lyons ornament art",
+      "why": "The six Lyons ornaments (All Roads Lead to Lyons, Main Street, the tree, Winter WonderLyons, the soapbox car, Blue Marquee) were cut from the one sheet you sent. Each is only about 470 pixels across, about 160 per inch on a 3 inch piece, so fine lines like the Main Street storefronts may engrave soft. The Vidalia files are sharper. Only you have the originals.",
+      "steps": [
+        "Find the original Lyons ornament files (one per ornament, or the whole sheet at full size)",
+        "Drop them into a LaserEngraving chat with Claude and say they are the Lyons originals"
+      ],
+      "kind": "other",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://laser.engrave.market/wholesale",
+      "source": "LaserEngraving PR #221",
+      "requestedBy": "Claude (LaserEngraving session)",
+      "verifiedOn": "2026-12-03",
+      "verifiedHow": "Upload 9dfca856-image.png is 1536x1024 with six ornaments; each crop is 395-500 px before enlarging to 1254 px (crop script output, 2026-12-03)",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-03"
+    },
+    {
       "id": "commons-commons-texting-say-which-twilio-account-city-texts-go-through",
       "title": "Commons texting: say which Twilio account city texts go through",
       "why": "Commons can now text residents for a city: departments, sign-up by text or QR code, two-way inbox, credits and spending limits (built and tested on the Lyons demonstration only; nothing real has been sent). It needs a Twilio account. ChurchConnect's Twilio keys are already on its Vercel project and an agent can copy them, but then every city's number and texts are billed to that same Twilio account. No text can go out until a city also has its own number and carrier approval, so adding the keys sends nothing by itself.",
