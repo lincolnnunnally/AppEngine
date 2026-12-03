@@ -3239,6 +3239,28 @@
       "verifiedHow": "2026-12-03: addendum written in this session and marked unreviewed; no owner-task covers a lawyer review (searched owner-tasks.json for lawyer/attorney/legal/lease); the open terms are not in any owner direction.",
       "app": "united-under-god",
       "addedOn": "2026-12-03"
+    },
+    {
+      "id": "churchconnect-call-the-4-churches-that-already-said-yes-to-something-first-churc",
+      "title": "Call the 4 churches that already said yes to something (first ChurchConnect revenue)",
+      "why": "ChurchConnect has never had a paying church: all 12 Pro checkouts on record are our own tests. Cold email is stopped because Gmail files it as spam. Four churches have already asked for something, and none is recorded as answered or followed up since early November. Pro is $49 a month, so 4 churches on Pro is about $200 a month. A call reaches them; email from unitedundergod.org may not.",
+      "steps": [
+        "Mocks Church, Advance NC: call Tammy Taylor, 336-998-5518, Mon-Wed 9 to noon. On Nov 9 she asked for 'a sample of your contributions management'. No answer is recorded in the CRM (skip if you answered from your own email). Offer the 2-minute giving video (churchconnect.cloud/videos/giving-demo.mp4) and the sample church (churchconnect.cloud/sample, nothing to sign up for). They give through Tithe.",
+        "Victory Baptist, Douglasville GA: call 770-942-5062 (Pastor James Cook). They picked a look on Nov 4 and we built their site: victory-baptist-church.churchconnect.cloud. Ask if they want to keep it and what else they need.",
+        "St. Augustine of Canterbury Episcopal, Morrow GA: call 770-961-9353. They picked a look Oct 29; site: st-augustine-of-canterbury-episcopal.churchconnect.cloud.",
+        "Nazarene Baptist, Fairfax SC: call 803-686-8167. They picked a look Oct 28; site: nazarene-baptist-church.churchconnect.cloud.",
+        "Tell Claude what each said. Claude records it in the CRM and handles the follow-up."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://www.churchconnect.cloud/sample",
+      "source": "ChurchConnect PR #799 session",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-03",
+      "verifiedHow": "2026-12-03: read cc_church_crm_activities live. Mocks Church outreach_reply 2026-11-09 has no outreach_followed_up after it. The three churches have outreach_site_style and outreach_site_ready (Oct 28 to Nov 5) and nothing after. cc_payment_transactions holds 12 rows, all QA or test addresses, all pending. All three websites, churchconnect.cloud/sample and the giving video answered HTTP 200 today.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-03"
     }
   ]
 }
