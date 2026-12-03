@@ -20,8 +20,8 @@ export const dynamic = "force-dynamic";
 function ToolRow({ tool, appName, twin }: { tool: OwnerTool; appName: string; twin: OwnerTool | null }) {
   const external = isExternal(tool.url);
   return (
-    <details className="owner-todo-item" id={tool.id}>
-      <summary className="dx-row owner-todo-row">
+    <details className="owner-todo-item owner-tool-item" id={tool.id}>
+      <summary className="dx-row owner-todo-row owner-tool-row">
         <span className={tool.state === "live" ? "dx-tag" : tool.state === "partial" ? "dx-tag dx-tag--warn" : "dx-tag dx-tag--alert"}>
           {STATE_LABEL[tool.state]}
         </span>
