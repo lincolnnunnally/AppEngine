@@ -3261,6 +3261,88 @@
       "verifiedHow": "2026-12-03: read cc_church_crm_activities live. Mocks Church outreach_reply 2026-11-09 has no outreach_followed_up after it. The three churches have outreach_site_style and outreach_site_ready (Oct 28 to Nov 5) and nothing after. cc_payment_transactions holds 12 rows, all QA or test addresses, all pending. All three websites, churchconnect.cloud/sample and the giving video answered HTTP 200 today.",
       "app": "churchconnect",
       "addedOn": "2026-12-03"
+    },
+    {
+      "id": "commons-commons-texting-say-which-twilio-account-city-texts-go-through",
+      "title": "Commons texting: say which Twilio account city texts go through",
+      "why": "Commons can now text residents for a city: departments, sign-up by text or QR code, two-way inbox, credits and spending limits (built and tested on the Lyons demonstration only; nothing real has been sent). It needs a Twilio account. ChurchConnect's Twilio keys are already on its Vercel project and an agent can copy them, but then every city's number and texts are billed to that same Twilio account. No text can go out until a city also has its own number and carrier approval, so adding the keys sends nothing by itself.",
+      "steps": [
+        "Reply 'use ChurchConnect's Twilio' and an agent copies the Account SID and Auth Token to the Commons project (texts stay off until a city number is approved)",
+        "Or open a separate Twilio account for Commons and add its Account SID and Auth Token to the commons Vercel project as TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN"
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://console.twilio.com/",
+      "source": "commons PR #28",
+      "requestedBy": "Claude (Commons communications session)",
+      "verifiedOn": "2026-12-03",
+      "verifiedHow": "2026-12-03: church-connect Vercel env has TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and TWILIO_PHONE_NUMBER as readable (encrypted, not Sensitive) vars; the commons Vercel project has no TWILIO_* vars; commons textingState() stays off without provider keys, a city number and approval",
+      "app": "commons",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "commons-commons-writing-help-ok-to-use-the-ai-website-design-claude-key",
+      "title": "Commons writing help: OK to use the AI Website Design Claude key",
+      "why": "The Commons Announce page has a writing-help button (draft, shorten, Spanish), and a city's request page can answer residents' questions from the city's own published pages. Both are built but off, because the commons project has no Claude API key. AI Website Design already has one (ANTHROPIC_API_KEY, readable) on the same Claude credits. Use would be small: about a cent or two per draft or answer.",
+      "steps": [
+        "Reply 'yes' and an agent copies AI Website Design's ANTHROPIC_API_KEY to the commons project, then tries one draft on the demonstration",
+        "Or create a separate key at console.anthropic.com (API Keys) and add it to the commons Vercel project as ANTHROPIC_API_KEY"
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://console.anthropic.com/settings/keys",
+      "source": "commons PR #28",
+      "requestedBy": "Claude (Commons communications session)",
+      "verifiedOn": "2026-12-03",
+      "verifiedHow": "2026-12-03: ai-website-design Vercel env has ANTHROPIC_API_KEY as a readable (encrypted, not Sensitive) var on production/preview/development; the commons project has none; commons aiConfigured() reads ANTHROPIC_API_KEY and the desk shows 'not set up yet' without it",
+      "app": "commons",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "commons-decide-commons-texting-prices-add-on-and-standalone-plan",
+      "title": "Decide Commons texting prices (add-on and standalone plan)",
+      "why": "Texting is a new cost (about 1.2 to 1.4 cents a text after carrier fees, plus about $2 a month per city number). The live pricing page doesn't mention texting and wasn't changed. ChurchConnect's $7.50 per 500 is about break-even, so the proposal prices higher. Proposed add-on: Town $49 (2,500 texts), Small $129 (7,500), City $249 (15,000), extra $25 per 1,000. Proposed standalone plan for a city that keeps its own website: add-on plus $49 a month (Lyons: $178). TextMyGov's prices aren't public; ask Lyons what they were quoted.",
+      "steps": [
+        "Read the proposal attached here",
+        "Reply 'approved' or give different numbers. An agent then puts them on the pricing page and wires checkout."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://commons.unitedundergod.org/pricing",
+      "doc": {
+        "title": "Commons texting pricing proposal",
+        "text": "## Pricing proposal (not published; Lincoln decides)\n\nCost basis. These are approximate list prices to confirm against Twilio's pricing page before quoting:\n\n| Item | Cost |\n|---|---|\n| Outbound SMS segment, US | about $0.0083 |\n| Carrier pass-through fees per segment | about $0.003 to $0.005 |\n| **Per segment, all in** | **about $0.012 to $0.014** |\n| Toll-free number | about $2.15 a month |\n| Toll-free verification | no fee at the time of writing (to confirm) |\n\nChurchConnect sells extra texts at $7.50 per 500, which is $0.015 a segment. That is roughly break-even after fees and failed sends, so Commons should not copy it.\n\nA city like Lyons (about 4,500 people) might have 800 to 1,200 text subscribers. At six announcements a month, averaging 1.3 parts each, that is about 6,000 to 9,000 credits a month, or about $75 to $125 of carrier cost.\n\n**Proposed: texting add-on to a Commons plan.** It includes the number, the inbox and keywords, plus monthly credits.\n\n| Commons plan | Add-on per month | Credits included | Carrier cost at the full allowance |\n|---|---|---|---|\n| Town | $49 | 2,500 | about $35 |\n| Small city or county | $129 | 7,500 | about $100 |\n| City or county | $249 | 15,000 | about $200 |\n\nExtra credits: $25 per 1,000 ($0.025 a segment). Unused credits roll over for one month.\n\n**Proposed: standalone communications plan** for a city that keeps its own website. It includes Announce, email, texting, the sign-up embed and the calendar feed, but not the full Commons website, meetings or records pages. The price is the add-on above plus $49 a month for the platform. For Lyons that would be $178 a month with 7,500 credits.\n\nNot checked: TextMyGov's actual prices. They aren't public, so ask Lyons what they were quoted.",
+        "from": "commons docs/COMMUNICATIONS.md"
+      },
+      "source": "commons PR #28",
+      "requestedBy": "Claude (Commons communications session)",
+      "verifiedOn": "2026-12-03",
+      "verifiedHow": "2026-12-03: live commons.unitedundergod.org/pricing has no texting or SMS line; ChurchConnect Pro price and $7.50/500 extra texts from ChurchConnect docs; proposal math in commons docs/COMMUNICATIONS.md",
+      "app": "commons",
+      "addedOn": "2026-12-03"
+    },
+    {
+      "id": "commons-when-lyons-says-yes-get-a-texting-number-approved-for-the-city",
+      "title": "When Lyons says yes: get a texting number approved for the city",
+      "why": "US carriers block texts from numbers that aren't registered. Each city needs its own toll-free number (about $2 a month) and a toll-free verification in the city's name, which takes about one to three weeks. Only the city can supply its legal details, and the number costs money, so this waits for Lyons to agree.",
+      "steps": [
+        "Ask Lyons for its legal name, EIN, mailing address and an authorized contact (name, title, email, phone); their account owner can enter these on Desk, Texting, Number and approval",
+        "Tell an agent to buy the Lyons toll-free number and submit the toll-free verification (needs the Twilio decision first)",
+        "When Twilio approves it, the agent marks it approved and sends one test text to you before any resident"
+      ],
+      "kind": "money",
+      "priority": "optional",
+      "status": "open",
+      "link": null,
+      "source": "commons PR #28",
+      "requestedBy": "Claude (Commons communications session)",
+      "verifiedOn": "2026-12-03",
+      "verifiedHow": "2026-12-03: production Commons has no city accounts (/api/health govs: 0); commons buyNumber() is gated behind COMMONS_SMS_PROVISIONING and the platform owner and needs the city's registration details first; textingState() requires registration_status approved",
+      "app": "commons",
+      "addedOn": "2026-12-03"
     }
   ]
 }
