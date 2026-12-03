@@ -3146,6 +3146,24 @@
       "verifiedHow": "Walked laser.engrave.market live on 2026-12-02 at desk and phone width: shop, search, Christmas ornament, studio, checkout to the Stripe page. The studio's only button is 'Continue to checkout'; src has no cart code (grep addToCart/useCart/cart_items finds nothing); POST /api/orders takes one product_id.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-02"
+    },
+    {
+      "id": "ideas-decide-should-ideas-be-open-to-other-people-and-what-should-it-cost",
+      "title": "Decide: should Ideas be open to other people, and what should it cost?",
+      "why": "Anyone can create an Ideas account today, and every idea they save runs AI work that we pay for: it gets worked out, split apart, and drafted into many pieces. Your test account's 6 ideas made 116 drafts. There is no price and no limit per person. Right now only you and two test accounts use it, so nothing is being spent on strangers yet.",
+      "steps": [
+        "Pick one: (a) keep Ideas just for you and close sign-up, (b) leave it open and free with a monthly limit per person, or (c) charge for it. If (c), say a price, such as a few dollars a month. Reply in a Claude session and an agent will build it."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://ideas.unitedundergod.org/",
+      "source": "ideas-app PR #36",
+      "requestedBy": "Claude (ideas-app session)",
+      "verifiedOn": "2026-12-03",
+      "verifiedHow": "2026-12-03: read ideas-app src/app/api/signup/route.ts (open sign-up, no gate) and src/app/api/capture/route.ts (every capture auto-prepares with AI). There is no billing or limit code in src. Supabase ideas_items: 4 owners, 2 are Lincoln's and 2 are qa.*@appengine.test.",
+      "app": "ideas",
+      "addedOn": "2026-12-03"
     }
   ]
 }
