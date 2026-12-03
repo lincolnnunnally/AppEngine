@@ -1735,6 +1735,42 @@
         "https://commons.unitedundergod.org/api/health"
       ],
       "lastUpdated": "2026-11-04T18:40:00.000Z"
+    },
+    {
+      "name": "Groundwork",
+      "slug": "groundwork",
+      "reviewUrl": "https://groundwork.unitedundergod.org",
+      "productionUrl": "https://groundwork.unitedundergod.org",
+      "currentVersion": "production",
+      "deploymentState": "production_live",
+      "buildState": "ready_for_vnext",
+      "nextSafeAction": "create_vnext_packet",
+      "domain": {
+        "intendedDomain": "groundwork.unitedundergod.org",
+        "urlStatus": "live",
+        "servingUrl": "https://groundwork.unitedundergod.org",
+        "nextStep": "None — live. /api/health reports operate:false, so a request is saved and emailed but may not reach Operate's customer list yet.",
+        "note": "Marketing and leads for small businesses: the free business website scan (/), the report (/scan/{id}), the $99 deep dive request (/deep-dive). Scans run on the shared Commons engine. Repo lincolnnunnally/groundwork.",
+        "factsFrom": "verified-2026-12-03"
+      },
+      "sourceOfTruthFiles": [
+        "lincolnnunnally/groundwork:README.md"
+      ],
+      "linkedIssues": [],
+      "linkedPRs": [
+        {
+          "number": 5,
+          "title": "Staging only: Groundwork (working name), the marketing & leads app.",
+          "url": "https://github.com/lincolnnunnally/AllReposBackup/pull/5",
+          "state": "open"
+        }
+      ],
+      "blockers": [],
+      "evidenceLinks": [
+        "https://groundwork.unitedundergod.org",
+        "https://groundwork.unitedundergod.org/api/health"
+      ],
+      "lastUpdated": "2026-12-03T00:00:00.000Z"
     }
   ],
   "guardrails": {

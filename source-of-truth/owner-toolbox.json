@@ -1,0 +1,22 @@
+{
+  "about": "Tools Lincoln opens and uses himself. Shown at dashboard.unitedundergod.org/tools. Rules: source-of-truth/owner-toolbox.md.",
+  "jobs": [
+    { "id": "grade-a-website", "label": "Grade someone's website", "hint": "Open a conversation with a fact about their site, not a pitch." }
+  ],
+  "tools": [
+    {
+      "id": "groundwork-business-scan",
+      "name": "Groundwork website scan",
+      "job": "grade-a-website",
+      "does": "Grades a small business website in about 20 seconds.",
+      "useIt": "Type their address with them watching.",
+      "url": "https://groundwork.unitedundergod.org",
+      "audience": "public",
+      "state": "live",
+      "app": "groundwork",
+      "pinned": true,
+      "sameJobAs": "",
+      "verifiedOn": "2026-12-03"
+    }
+  ]
+}

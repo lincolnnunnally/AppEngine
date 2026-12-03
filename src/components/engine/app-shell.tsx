@@ -16,6 +16,7 @@ const OPERATOR_GROUPS: RailGroup[] = [
     items: [
       { label: "Businesses", href: "/" },
       { label: "To do", href: "/tasks" },
+      { label: "Tools", href: "/tools" },
       { label: "Inbox", href: "/inbox" },
       { label: "Campaigns", href: "/campaigns" },
       { label: "Marketing", href: "/marketing" },
