@@ -3501,6 +3501,27 @@
       "verifiedHow": "2026-12-04: read-only GET api.twilio.com/2010-04-01/Accounts/<sid>.json with church-connect's TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN returned 401, code 20003 'account ... with status 4 is not active'; same for IncomingPhoneNumbers and Balance",
       "app": "commons",
       "addedOn": "2026-12-04"
+    },
+    {
+      "id": "we-succeed-connect-the-uug-succeed-vercel-project-to-github-one-click",
+      "title": "Connect the uug-succeed Vercel project to GitHub (one click)",
+      "why": "we-succeed.org does not update when a change is merged. Its Vercel project is not connected to GitHub, so every page change has to be pushed live by hand, and a merged fix can sit unpublished. Agent tools can connect a new project but cannot connect an existing one. A new project would also need the domains moved, and agent tools cannot remove a domain.",
+      "steps": [
+        "Open the uug-succeed project's Git settings (link below)",
+        "Click Connect Git Repository, choose GitHub, then lincolnnunnally/uug-succeed (it is already in the list)",
+        "Leave the production branch as main. Nothing redeploys and no domain changes until the next merge",
+        "Tell an agent; it confirms the connection and that the next merge goes live on its own"
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://vercel.com/life-produces-life/uug-succeed/settings/git",
+      "source": "AppEngine #634",
+      "requestedBy": "Claude (Commons communications session 2026-12-04)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: Vercel create_git_project for lincolnnunnally/uug-succeed on project uug-succeed returned 409 (exists, not linked); the same probe on commons and united-under-god returned 'linked'. Vercel search_repo lists lincolnnunnally/uug-succeed, so the GitHub app can see it. Merge of uug-succeed #16 made no deployment; it was deployed by hand (dpl_5M8KH5EMjtd5itmRAJw7BhW4zakE). Vercel MCP has no",
+      "app": "we-succeed",
+      "addedOn": "2026-12-04"
     }
   ]
 }
