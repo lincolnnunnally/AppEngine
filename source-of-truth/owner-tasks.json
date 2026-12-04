@@ -3533,7 +3533,7 @@
       ],
       "kind": "decision",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": null,
       "doc": {
         "title": "ChurchConnect: four held changes, checked 2026-12-04",
@@ -3558,7 +3558,7 @@
       ],
       "kind": "decision",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": null,
       "doc": {
         "title": "No 30-day Pro trial: what changes and seven open questions",
@@ -3582,7 +3582,7 @@
       ],
       "kind": "decision",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": null,
       "doc": {
         "title": "Adding a person another church already has",
@@ -3611,6 +3611,25 @@
       "requestedBy": "Claude (buying catalogs session)",
       "verifiedOn": "2026-12-04",
       "verifiedHow": "2026-12-04: dns.google shows churchconnect.cloud MX = mx1/mx2.spacemail.com only and SPF v=spf1 include:spf.spacemail.com ~all after the DreamHost records were deleted in Cloudflare today; outreach_paused still recorded in ChurchConnect docs/outreach/LEARNINGS.md 2026-11-18.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-decide-when-someone-asks-in-privacy-settings-to-be-disconnected-fr",
+      "title": "Decide: when someone asks in Privacy settings to be disconnected from a church, does that church keep them as a past member?",
+      "why": "A finished-but-never-merged privacy screen lets a person disconnect from a church and stop its emails and texts. Today's 'Leave church' keeps the person in that church's records as a past member. The privacy screen would instead hide them from that church completely. Recommended: A (stop all contact, keep them as a past member, the same as Leave church).",
+      "steps": [
+        "Reply A or B. A: the church stops all contact and keeps them listed as a past member, like Leave church does today. B: the church stops all contact and can no longer see the person at all.",
+        "An agent then rebuilds the privacy screen on today's code to match and puts it live."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": null,
+      "source": "ChurchConnect PR #387 (open)",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: read main backend/routes/member_leave.py (keeps the membership row as past member, closes the link) and src/components/GDPRCompliance.tsx lines 222-242 (Privacy still says contact support, no disconnect choice). #387's backend/routes/account_deletion.py hides the person from the church's directory and care inbox on disconnect; it is not on main and conflicts in 5 files.",
       "app": "churchconnect",
       "addedOn": "2026-12-04"
     }
