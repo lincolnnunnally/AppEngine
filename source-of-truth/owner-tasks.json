@@ -3312,7 +3312,7 @@
       ],
       "kind": "decision",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": "https://console.twilio.com/",
       "source": "commons PR #28",
       "requestedBy": "Claude (Commons communications session)",
@@ -3331,7 +3331,7 @@
       ],
       "kind": "decision",
       "priority": "optional",
-      "status": "open",
+      "status": "done",
       "link": "https://console.anthropic.com/settings/keys",
       "source": "commons PR #28",
       "requestedBy": "Claude (Commons communications session)",
@@ -3480,6 +3480,47 @@
       "verifiedOn": "2026-12-04",
       "verifiedHow": "PR #224 merged and deployed (19df3b5, Vercel success). Live: /api/payments/remit answers 401 without sign-in, the W-9 link on the museum's invoice answers 404 'not available' because none is uploaded, and platform_settings has no remit_to row yet. The card is on the Orders tab for staff (AdminDashboard, not helper-only).",
       "app": "laser-engrave-market",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "commons-reactivate-the-twilio-account-churchconnect-and-commons-texts-both-use-i",
+      "title": "Reactivate the Twilio account (ChurchConnect and Commons texts both use it)",
+      "why": "You chose ChurchConnect's Twilio account for Commons, and its keys are now on the commons project. But Twilio refuses those keys: 'account is not active' (error 20003, account status 4). It isn't a wrong key: the account itself is suspended or closed, usually for an unpaid balance or an ended trial. Until it's active again, no number can be bought and no text can go out, for Commons, for ChurchConnect's church texts, or for the Kid Safe number on your list. Nothing has been sent or charged.",
+      "steps": [
+        "Sign in to the Twilio console and read the notice on why the account is inactive",
+        "Reactivate it (usually: pay the balance or add a card and upgrade from trial)",
+        "Tell an agent. It runs a read-only check with the existing keys; no Vercel change is needed if it's the same account. If the account was closed for good, open a new one and an agent puts its keys on church-connect and commons"
+      ],
+      "kind": "account",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://console.twilio.com/",
+      "source": "commons PR #28",
+      "requestedBy": "Claude (Commons communications session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: read-only GET api.twilio.com/2010-04-01/Accounts/<sid>.json with church-connect's TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN returned 401, code 20003 'account ... with status 4 is not active'; same for IncomingPhoneNumbers and Balance",
+      "app": "commons",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "we-succeed-connect-the-uug-succeed-vercel-project-to-github-one-click",
+      "title": "Connect the uug-succeed Vercel project to GitHub (one click)",
+      "why": "we-succeed.org does not update when a change is merged. Its Vercel project is not connected to GitHub, so every page change has to be pushed live by hand, and a merged fix can sit unpublished. Agent tools can connect a new project but cannot connect an existing one. A new project would also need the domains moved, and agent tools cannot remove a domain.",
+      "steps": [
+        "Open the uug-succeed project's Git settings (link below)",
+        "Click Connect Git Repository, choose GitHub, then lincolnnunnally/uug-succeed (it is already in the list)",
+        "Leave the production branch as main. Nothing redeploys and no domain changes until the next merge",
+        "Tell an agent; it confirms the connection and that the next merge goes live on its own"
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://vercel.com/life-produces-life/uug-succeed/settings/git",
+      "source": "AppEngine #634",
+      "requestedBy": "Claude (Commons communications session 2026-12-04)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: Vercel create_git_project for lincolnnunnally/uug-succeed on project uug-succeed returned 409 (exists, not linked); the same probe on commons and united-under-god returned 'linked'. Vercel search_repo lists lincolnnunnally/uug-succeed, so the GitHub app can see it. Merge of uug-succeed #16 made no deployment; it was deployed by hand (dpl_5M8KH5EMjtd5itmRAJw7BhW4zakE). Vercel MCP has no",
+      "app": "we-succeed",
       "addedOn": "2026-12-04"
     }
   ]
