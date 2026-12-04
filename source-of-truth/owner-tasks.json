@@ -3573,30 +3573,6 @@
       "addedOn": "2026-12-04"
     },
     {
-      "id": "churchconnect-say-yes-merge-churchconnect-202-and-272-close-182-redo-308-and-177",
-      "title": "Say yes: merge ChurchConnect #202 and #272, close #182, redo #308 and #177",
-      "why": "Five old held changes were checked against today's code. Two are still needed and ready (repeat I'm coming by formatted phone; Giving list phone search). One is already live (#182). Two still matter but no longer fit the code and need redoing (#308 search pages, #177 super-admin counts).",
-      "steps": [
-        "Read the table attached here",
-        "Reply yes, or name the ones to hold"
-      ],
-      "kind": "decision",
-      "priority": "optional",
-      "status": "open",
-      "link": null,
-      "doc": {
-        "title": "Five old ChurchConnect changes, checked 2026-12-04",
-        "text": "## ChurchConnect: five old held changes, checked 2026-12-04\n\n| # | What it does | Status |\n|---|---|---|\n| 202 | A repeat \"I'm coming\" typed as (770) 317-7402 finds the first sign-up instead of adding a second one | **Ready to merge.** Updated with main; tests pass; the phone match was tested on the live database. Keeping the party size was already live. |\n| 272 | Typing part of a phone number (317740) in the church Giving list finds the donor again | **Ready to merge.** Updated with main; all checks pass. A bare \"50\" no longer finds $50 gifts on the church Giving list; staff type \"$50\". |\n| 182 | Event person picker searches every contact field | **Close.** Already live in another form. Only a small part is left (a login that differs from the email, and home phone). |\n| 308 | Search pages for /church/ links | **Needs a fresh redo.** Part is already live. Still missing: a made-up church link tells Google \"not found\", and a stuck lookup gives up after 2.5 seconds. |\n| 177 | Super-admin Content Insights counts | **Needs a fresh redo.** The counting problems are still there. Only the super-admin screen shows these numbers. |\n\nReply yes to have an agent merge 202 and 272, close 182, and redo 308 and 177 as new changes.",
-        "from": "ChurchConnect PRs #202 #272 #182 #308 #177"
-      },
-      "source": "ChurchConnect PRs #202 #272 #182 #308 #177",
-      "requestedBy": "Claude (ChurchConnect session)",
-      "verifiedOn": "2026-12-04",
-      "verifiedHow": "2026-12-04: #202 and #272 merged with main, their tests and checks pass; the #202 phone regex tested on the live Postgres; main's code read for #182 (done), #308 (live /church/zz-no-such-church-xq9 returns 200 with a self canonical, no noindex) and #177 (admin.py single 400-row query).",
-      "app": "churchconnect",
-      "addedOn": "2026-12-04"
-    },
-    {
       "id": "churchconnect-decide-when-a-church-adds-someone-already-in-another-church-s-dire",
       "title": "Decide: when a church adds someone already in another church's directory, what do they get?",
       "why": "Today's fix (#771) stopped churches seeing each other's people in the Add Person search. One path is still open: saving a person by another church's member's email or phone links them in and hands back the first church's notes, birth date and address, and can fill blanks on that record. The link is on purpose; sharing the details is not. Recommended: A.",
