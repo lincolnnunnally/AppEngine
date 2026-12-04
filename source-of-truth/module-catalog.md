@@ -78,6 +78,17 @@ domain block** (capability mined once, reused here), not divergent implementatio
 Candidate slug: `domain-search-buy-manage` (source: Easy Peasy; consumed by AppEngine
 build flow).
 
+## Event Sign-ups (Commons, 2026-12-04)
+
+`event-signups` is the block for any app that runs events, distributions, meetings or fundraisers that
+need people: going / interested, volunteer shifts (capacity, waiting list), vendor and sponsor
+applications (approve / decline), confirmation and day-before reminder emails, a private cancel link,
+CSV, and a QR poster. No account for the person signing up. Home: Commons
+(`src/lib/commons/events.ts`, `events.server.ts`, `migrations/0015_event_signups.sql`); the plan for
+ChurchConnect, Operate (charity), Live on Mission, Kindred and Rally is Commons `docs/EVENTS.md`.
+Neighborly reads every verified town's events from Commons `GET /api/public/events`. Reuse this shape;
+do not build another sign-up sheet.
+
 ## Each block records
 
 - `slug`, `name`, `category`, `purpose`

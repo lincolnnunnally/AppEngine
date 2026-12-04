@@ -197,6 +197,16 @@ const MODULES: ModuleCatalogEntry[] = [
     status: "extractable"
   },
   {
+    slug: "event-signups",
+    name: "Event Sign-ups (no account)",
+    category: "operations",
+    purpose: "One event replaces the sign-up sheet, the vendor spreadsheet, the reminder calls and the flyer QR code: going / interested, volunteer shifts with waiting lists, vendor and sponsor applications, confirmation and day-before reminder emails, and a private link to cancel. No account for the person signing up.",
+    capabilities: ["event sign-up", "rsvp without account", "volunteer shifts", "waiting list", "vendor applications", "sponsor levels", "day-before reminder", "calendar file", "qr poster", "distribution pickup windows"],
+    usedByApps: ["commons", "neighborly"],
+    primarySource: "Commons src/lib/commons/events.ts (rules, tested) + events.server.ts + migrations/0015_event_signups.sql + components/commons/event-signup.tsx + event-desk.tsx; plan in docs/EVENTS.md. Shape mirrors ChurchConnect public RSVP + event_volunteers.",
+    status: "in_use"
+  },
+  {
     slug: "checkin",
     name: "Check-in",
     category: "operations",
