@@ -3426,19 +3426,19 @@
     {
       "id": "laser-engrave-market-send-vidalia-cvb-a-w-9-and-where-to-mail-a-check",
       "title": "Send Vidalia CVB a W-9 and where to mail a check",
-      "why": "On Nov 18 Jennifer Smith (Vidalia Convention & Visitor's Bureau finance) wrote to orders@emails.unitedundergod.org asking for a W-9 and a mailing address so she can pay the Vidalia Onion Museum invoice (order ORD-20261113-6AE356) by check. That address was not passed on to you then, so she has had no answer for two weeks. Mail sent there now reaches your inbox (ChurchConnect PR #800).",
+      "why": "On Nov 18 Jennifer Smith (Vidalia Convention & Visitor's Bureau finance) wrote to orders@emails.unitedundergod.org asking for a W-9 and a mailing address so she can pay the Vidalia Onion Museum invoice (order ORD-20261113-6AE356) by check. Mail sent there now reaches your inbox (ChurchConnect PR #800).",
       "steps": [
-        "Email jsmith@vidaliaga.gov: attach your signed W-9 and give the mailing address for checks to Engrave Market.",
-        "Tell Claude the mailing address if you want it printed on every invoice as a pay-by-check option."
+        "Do the task 'Put your check mailing address and W-9 on every invoice' first.",
+        "Open order ORD-20261113-6AE356 in Admin and press 'Email invoice and pay link' on the delivery again. The new email has the mailing address and a link to your W-9. Or reply to her forwarded email with the W-9 attached."
       ],
       "kind": "money",
       "priority": "blocker",
       "status": "open",
       "link": null,
-      "source": "ChurchConnect PR #800",
+      "source": "ChurchConnect PR #800, LaserEngraving PR #224",
       "requestedBy": "Claude (LaserEngraving session)",
-      "verifiedOn": "2026-12-03",
-      "verifiedHow": "Read her email in Resend receiving (received 2026-11-18 19:31 UTC, to orders@emails.unitedundergod.org, asks for W-9 and mailing address). Resend had no webhook passing such mail on before #800. No invoice template has a mailing address (grep of backend/app). A W-9 carries his tax ID, so only he can send it.",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "Her email is in Resend receiving (2026-11-18 19:31 UTC). The museum's delivery invoice page loads live and its order still owes; resending from the order's Deliveries box now includes the Pay by check box once the settings are filled in (LaserEngraving #224, live).",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-03"
     },
@@ -3461,6 +3461,26 @@
       "verifiedHow": "2026-12-03: queried source_vendors in the live LPL database: Vivid Data Group, status pending, created 2026-11-18 15:53 UTC, the only vendor. /buying/desk answers (redirects to staff sign-in when signed out). Approving a business into the buying program is a vetting call, not a technical one.",
       "app": "united-under-god",
       "addedOn": "2026-12-03"
+    },
+    {
+      "id": "laser-engrave-market-put-your-check-mailing-address-and-w-9-on-every-invoice",
+      "title": "Put your check mailing address and W-9 on every invoice",
+      "why": "A customer could not pay because our invoice had no mailing address and no W-9. Every invoice can now show a Pay by check box (who to make it out to, where to mail it, the order number) and a link to your W-9. It stays blank until you fill it in, because only you know your legal business name and only you can sign a W-9.",
+      "steps": [
+        "Open laser.engrave.market/admin, Orders tab, and open the box called 'Customers who pay by check'.",
+        "Type the name checks should be made out to (the name on your W-9) and the mailing address for checks, then press Save.",
+        "Press 'Upload the W-9 (PDF)' and choose your signed W-9. It stays private: customers can open it only from their own invoice link."
+      ],
+      "kind": "other",
+      "priority": "blocker",
+      "status": "open",
+      "link": "https://laser.engrave.market/admin",
+      "source": "LaserEngraving PR #224",
+      "requestedBy": "Claude (LaserEngraving session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "PR #224 merged and deployed (19df3b5, Vercel success). Live: /api/payments/remit answers 401 without sign-in, the W-9 link on the museum's invoice answers 404 'not available' because none is uploaded, and platform_settings has no remit_to row yet. The card is on the Orders tab for staff (AdminDashboard, not helper-only).",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-04"
     }
   ]
 }
