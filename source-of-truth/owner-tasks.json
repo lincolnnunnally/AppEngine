@@ -3632,6 +3632,28 @@
       "verifiedHow": "2026-12-04: read main backend/routes/member_leave.py (keeps the membership row as past member, closes the link) and src/components/GDPRCompliance.tsx lines 222-242 (Privacy still says contact support, no disconnect choice). #387's backend/routes/account_deletion.py hides the person from the church's directory and care inbox on disconnect; it is not on main and conflicts in 5 files.",
       "app": "churchconnect",
       "addedOn": "2026-12-04"
+    },
+    {
+      "id": "laser-engrave-market-engrave-one-move-in-cutting-board-for-simple-moving-solutio",
+      "title": "Engrave one move-in cutting board for Simple Moving Solutions and mail it back",
+      "why": "Their postcard came to your house. Movers, HVAC, roofers and solar companies already pay to reach every household; a cutting board their customers keep beats a postcard. Their catalog page is ready at laser.engrave.market/simple-moving, but a sample only you can make is what starts the conversation.",
+      "steps": [
+        "Open laser.engrave.market/admin, go to the Drops tab, find Simple Moving Solutions and press Edit.",
+        "Paste their logo address in 'Or paste an image address' (it is in the note on their card on the board) and Save.",
+        "Engrave one Welcome Home cutting board: Welcome Home on the front, their logo and (478) 246-3232 on the back, the catalog QR (Print QR on their card) on a hang tag.",
+        "Mail or drop it at their office with one line: 'Your postcard came to our house. This is what your customers could keep instead.' Then press 'Left samples' on their card.",
+        "Do the same for the next mailer that reaches the house: start a catalog with kind Movers, Home services, Bank or Real Estate."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://laser.engrave.market/simple-moving",
+      "source": "LaserEngraving #225",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "Opened laser.engrave.market/simple-moving on the preview of #225 at desktop and phone width: mover heading, saying picker, move-in gift pieces, their phone on the back; the drop_places row p-smsmover and its board note exist in the live database. Engraving and mailing a piece is a hand step no agent can do.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-04"
     }
   ]
 }
