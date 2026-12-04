@@ -3394,7 +3394,7 @@
       ],
       "kind": "decision",
       "priority": "blocker",
-      "status": "open",
+      "status": "done",
       "link": "https://www.unitedundergod.org/buying",
       "source": "united-under-god PR #76",
       "requestedBy": "Claude (buying catalogs session)",
@@ -3593,6 +3593,24 @@
       "requestedBy": "Claude (ChurchConnect session)",
       "verifiedOn": "2026-12-04",
       "verifiedHow": "2026-12-04: read main backend/routes/people.py create_person: on an email/phone match it upserts people_church_links for the caller's church, fills blank fields on the existing row, and returns the full existing record (line ~724). #771 (merged today) scoped only /api/people/match.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-say-how-the-buying-group-emails-to-churches-go-out",
+      "title": "Say how the buying-group emails to churches go out",
+      "why": "The mailbox half is settled: on 2026-12-04 DreamHost was removed from churchconnect.cloud, so every reply goes to your Spacemail mailbox. What is left is how the church notes are sent. Automatic church email has been paused since Nov 18, and churchconnect.cloud is also the app's own mail domain, so if Google marks it as spam, password and notice emails suffer too.",
+      "steps": [
+        "Tell an agent one: by hand from your churchconnect.cloud mailbox a few a day (safest), or turn the automatic ChurchConnect sender (Resend) back on for this one note."
+      ],
+      "kind": "decision",
+      "priority": "blocker",
+      "status": "open",
+      "link": "https://www.unitedundergod.org/buying",
+      "source": "united-under-god PR #76",
+      "requestedBy": "Claude (buying catalogs session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: dns.google shows churchconnect.cloud MX = mx1/mx2.spacemail.com only and SPF v=spf1 include:spf.spacemail.com ~all after the DreamHost records were deleted in Cloudflare today; outreach_paused still recorded in ChurchConnect docs/outreach/LEARNINGS.md 2026-11-18.",
       "app": "churchconnect",
       "addedOn": "2026-12-04"
     }
