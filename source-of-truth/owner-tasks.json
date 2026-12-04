@@ -3546,6 +3546,79 @@
       "verifiedHow": "2026-12-04: #743 and #748 merged with current main without conflicts; owner-desk tests pass (1383 and 1393, 0 failed) and GitHub CI is green on heads 5360a43 and 3c0e8d3; both Vercel previews answer (/api/claim/x/ready; /devotional/8682c293 styled with church link). Live today: /sitemap.xml took 68s, /devotional/{id} answers with the home page, claim redirects to /app?from=claim. #728's dashboard ",
       "app": "churchconnect",
       "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-say-go-for-churchconnect-802-new-churches-start-on-free-0-month-no",
+      "title": "Say go for ChurchConnect #802: new churches start on Free ($0/month), no 30-day Pro trial",
+      "why": "Your decision today. The change is built and tested but not live: signup puts a new church on Free, and the start-free page, pricing, letters and emails no longer promise Pro free for 30 days. Seven related offers were left alone and need a keep-or-remove from you (listed in the attached note).",
+      "steps": [
+        "Read the note attached here",
+        "Reply 'go' (and keep/remove for items 1-7). An agent merges, deploys the newest main and walks the live signup",
+        "Then open churchconnect.cloud/pricing and /start-free and confirm Free shows $0/month with no trial"
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": null,
+      "doc": {
+        "title": "No 30-day Pro trial: what changes and seven open questions",
+        "text": "## ChurchConnect: no 30-day Pro trial (#802, not live yet)\n\n**What changes when you say go**\n- A new church signs up on the Free plan: $0/month, free forever. It is no longer put on Pro for 30 days.\n- The start-free page says \"Start free — $0/month\".\n- Pricing shows Free as $0/month next to Pro at $49/month.\n- The outreach letters, the website report email, the claimed-church note and the demo all offer the Free plan instead of \"Pro free for 30 days\".\n- Pro stays $49/month. No price changed.\n- Churches already on a trial keep it until it ends.\n\n**Checked so far**\n- All 1,382 owner-desk tests pass.\n- A new test signs a church up through the real signup and confirms it lands on Free with no trial.\n- A final search found no trial offer left for a new church.\n\n**After it is live, your check:** open churchconnect.cloud/pricing and churchconnect.cloud/start-free. Both should show Free at $0/month and no trial.\n\n**Not changed. Please say keep or remove for each:**\n1. Associations still get a 30-day trial at signup.\n2. Discount codes can still give \"N free months\".\n3. Feature of the Week still offers a 7-day try of one Pro tool.\n4. The $12 website invite can offer a first month free. It is switched off today.\n5. The upgrade box promises a \"30-day money-back guarantee\". Do we honor that?\n6. One upgrade prompt says \"first month at 50% off\". Is there a real code behind it?\n7. The start-free page's main paragraph still describes Pro tools (texting, website, Facebook post). Should it describe Free instead?",
+        "from": "ChurchConnect PR #802"
+      },
+      "source": "ChurchConnect PR #802",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: #802 updated with main; owner-desk tests 1,382 passed (same as main); new signup test passes (fails on old code); live /start-free still offers 'Pro free for your first 30 days' and backend auth_custom.py on main still sets subscription_status trial on every new church.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-say-yes-merge-churchconnect-202-and-272-close-182-redo-308-and-177",
+      "title": "Say yes: merge ChurchConnect #202 and #272, close #182, redo #308 and #177",
+      "why": "Five old held changes were checked against today's code. Two are still needed and ready (repeat I'm coming by formatted phone; Giving list phone search). One is already live (#182). Two still matter but no longer fit the code and need redoing (#308 search pages, #177 super-admin counts).",
+      "steps": [
+        "Read the table attached here",
+        "Reply yes, or name the ones to hold"
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": null,
+      "doc": {
+        "title": "Five old ChurchConnect changes, checked 2026-12-04",
+        "text": "## ChurchConnect: five old held changes, checked 2026-12-04\n\n| # | What it does | Status |\n|---|---|---|\n| 202 | A repeat \"I'm coming\" typed as (770) 317-7402 finds the first sign-up instead of adding a second one | **Ready to merge.** Updated with main; tests pass; the phone match was tested on the live database. Keeping the party size was already live. |\n| 272 | Typing part of a phone number (317740) in the church Giving list finds the donor again | **Ready to merge.** Updated with main; all checks pass. A bare \"50\" no longer finds $50 gifts on the church Giving list; staff type \"$50\". |\n| 182 | Event person picker searches every contact field | **Close.** Already live in another form. Only a small part is left (a login that differs from the email, and home phone). |\n| 308 | Search pages for /church/ links | **Needs a fresh redo.** Part is already live. Still missing: a made-up church link tells Google \"not found\", and a stuck lookup gives up after 2.5 seconds. |\n| 177 | Super-admin Content Insights counts | **Needs a fresh redo.** The counting problems are still there. Only the super-admin screen shows these numbers. |\n\nReply yes to have an agent merge 202 and 272, close 182, and redo 308 and 177 as new changes.",
+        "from": "ChurchConnect PRs #202 #272 #182 #308 #177"
+      },
+      "source": "ChurchConnect PRs #202 #272 #182 #308 #177",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: #202 and #272 merged with main, their tests and checks pass; the #202 phone regex tested on the live Postgres; main's code read for #182 (done), #308 (live /church/zz-no-such-church-xq9 returns 200 with a self canonical, no noindex) and #177 (admin.py single 400-row query).",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-decide-when-a-church-adds-someone-already-in-another-church-s-dire",
+      "title": "Decide: when a church adds someone already in another church's directory, what do they get?",
+      "why": "Today's fix (#771) stopped churches seeing each other's people in the Add Person search. One path is still open: saving a person by another church's member's email or phone links them in and hands back the first church's notes, birth date and address, and can fill blanks on that record. The link is on purpose; sharing the details is not. Recommended: A.",
+      "steps": [
+        "Read the three choices attached here",
+        "Reply A, B or C"
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": null,
+      "doc": {
+        "title": "Adding a person another church already has",
+        "text": "## Adding a person who is already in another church's directory\n\nSince today (#771), a church searching Add Person no longer sees anyone from another church.\n\n**One path is still open.** A church can type someone's email or phone and press Save. If that person already belongs to another church, they are linked into the saving church, and the saving church gets their whole record: the first church's notes, birth date and address.\n\nIt can also fill in any blank fields on the first church's record.\n\nThat link is on purpose. One person can belong to two churches without being a duplicate. Showing the first church's details was never intended.\n\n**Pick one:**\n- **A (recommended).** Keep the link, but the saving church gets only what it typed. Everything else stays with the first church.\n- **B.** Don't link across churches. The saving church gets its own new record for that person.\n- **C.** Leave it as it is.",
+        "from": "ChurchConnect backend/routes/people.py create_person"
+      },
+      "source": "ChurchConnect PR #771 (merged)",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: read main backend/routes/people.py create_person: on an email/phone match it upserts people_church_links for the caller's church, fills blank fields on the existing row, and returns the full existing record (line ~724). #771 (merged today) scoped only /api/people/match.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
     }
   ]
 }
