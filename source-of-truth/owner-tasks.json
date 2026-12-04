@@ -3522,6 +3522,30 @@
       "verifiedHow": "2026-12-04: Vercel create_git_project for lincolnnunnally/uug-succeed on project uug-succeed returned 409 (exists, not linked); the same probe on commons and united-under-god returned 'linked'. Vercel search_repo lists lincolnnunnally/uug-succeed, so the GitHub app can see it. Merge of uug-succeed #16 made no deployment; it was deployed by hand (dpl_5M8KH5EMjtd5itmRAJw7BhW4zakE). Vercel MCP has no",
       "app": "we-succeed",
       "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-say-yes-or-no-merge-churchconnect-743-claim-lands-on-the-church-s-",
+      "title": "Say yes or no: merge ChurchConnect #743 (claim lands on the church's own page) and #748 (devotional pages, fast sitemap); close #728 and #695",
+      "why": "Today a church that claims its listing lands on the app sign-in screen, not its page; /sitemap.xml takes about 68 seconds; devotional links show the home page. #743 and #748 fix these and are tested and ready. #728 and #695 are already live through later changes, so closing them keeps older copies from coming back. Recommended: yes to all four. 'You decide' is also an answer.",
+      "steps": [
+        "Read the short summary attached here",
+        "Reply 'yes' (or say which to hold). An agent then merges #743 and #748, deploys the newest main, checks the claim and devotional pages live, and closes #728 and #695."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": null,
+      "doc": {
+        "title": "ChurchConnect: four held changes, checked 2026-12-04",
+        "text": "## ChurchConnect: four held changes, checked 2026-12-04\n\nNothing below has been merged. Each one waits for your yes.\n\n### #743: after a church claims its listing (recommend: merge)\n\n**Today, live:** a church that claims its listing and sets a password lands on the app's sign-in screen (`/app?from=claim`). It never sees its own page.\n\n**With #743:** the last step is a \"Your page\" screen. It shows:\n- a link to the church's own public page\n- how many people looked at that page\n- an optional Pro upgrade ($49 a month)\n\nThe count is hidden when it is zero.\n\n**What held it, and what was fixed:**\n1. The visit count counted page loads, not people. It now uses the same people count as the rest of the directory: a touch, a tap or a form. Test visits are left out.\n2. The Pro button sent no return address, so checkout would have failed. It now sends one.\n3. \"See your church page\" looked like plain blue text. It is now a full-width button.\n\n**Checked:**\n- All 1,383 owner-desk tests and GitHub CI pass.\n- A realistic church was walked through confirm, password and its page on a phone-size screen.\n- The new step answers on the preview.\n\nNo payment was made.\n\n### #748: devotionals and the sitemap (recommend: merge)\n\n**Today, live:**\n- /sitemap.xml took 68 seconds to answer.\n- A devotional link like /devotional/8682c293 shows the home page.\n\n**With #748:**\n- The sitemap index counts instead of loading every church, and the count can never come out short.\n- Each published devotional is its own page in the site's style. It links to its church, short and long links both work, and it is listed for Google.\n- Library items still open in the reader as before.\n\n**What held it, and what was fixed:**\n1. The fast count could have left churches out of Google. It now counts every page a state lists.\n2. Short devotional links returned \"not found.\"\n3. Library links lost their reader.\n4. The page did not look like the site.\n\n**Checked:**\n- All 1,393 owner-desk tests and GitHub CI pass.\n- On the preview, /devotional/8682c293 opens styled and links to Milstead Church.\n\n### #728 (recommend: close, do not merge)\n\nIts owner dashboard is already live through #729 and #733. Merging it now would put back older copies of the same screens.\n\n### #695 (recommend: close, do not merge)\n\nThe gentle follow-up email it adds is already live through #696, in the form you asked for: three days after the click, no more than 30 a day.\n\n### Left alone\n\n#394, #387, #471 and #475 were not opened or changed.",
+        "from": "ChurchConnect PRs #743 #748 #728 #695"
+      },
+      "source": "ChurchConnect PRs #743, #748, #728, #695",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: #743 and #748 merged with current main without conflicts; owner-desk tests pass (1383 and 1393, 0 failed) and GitHub CI is green on heads 5360a43 and 3c0e8d3; both Vercel previews answer (/api/claim/x/ready; /devotional/8682c293 styled with church link). Live today: /sitemap.xml took 68s, /devotional/{id} answers with the home page, claim redirects to /app?from=claim. #728's dashboard ",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
     }
   ]
 }
