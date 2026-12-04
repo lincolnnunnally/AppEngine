@@ -3616,20 +3616,20 @@
     },
     {
       "id": "churchconnect-decide-when-someone-asks-in-privacy-settings-to-be-disconnected-fr",
-      "title": "Decide: when someone asks in Privacy settings to be disconnected from a church, does that church keep them as a past member?",
-      "why": "A finished-but-never-merged privacy screen lets a person disconnect from a church and stop its emails and texts. Today's 'Leave church' keeps the person in that church's records as a past member. The privacy screen would instead hide them from that church completely. Recommended: A (stop all contact, keep them as a past member, the same as Leave church).",
+      "title": "Optional: the privacy disconnect is live and keeps the person as a past member. Say B only if the church should stop seeing them at all",
+      "why": "The privacy screen went live on 2026-12-04 (merged after the Muse review asked to merge it unless it was unsafe). It uses A, the recommended choice: the church stops all contact and keeps the person listed as a past member, the same as Leave church. Nothing is deleted.",
       "steps": [
-        "Reply A or B. A: the church stops all contact and keeps them listed as a past member, like Leave church does today. B: the church stops all contact and can no longer see the person at all.",
-        "An agent then rebuilds the privacy screen on today's code to match and puts it live."
+        "Nothing to do if A is right.",
+        "If you want B instead (the church can no longer see the person at all), reply B and an agent changes it."
       ],
       "kind": "decision",
-      "priority": "recommended",
-      "status": "open",
+      "priority": "optional",
+      "status": "done",
       "link": null,
-      "source": "ChurchConnect PR #387 (open)",
+      "source": "ChurchConnect PR #387 (merged 2026-12-04)",
       "requestedBy": "Claude (ChurchConnect session)",
       "verifiedOn": "2026-12-04",
-      "verifiedHow": "2026-12-04: read main backend/routes/member_leave.py (keeps the membership row as past member, closes the link) and src/components/GDPRCompliance.tsx lines 222-242 (Privacy still says contact support, no disconnect choice). #387's backend/routes/account_deletion.py hides the person from the church's directory and care inbox on disconnect; it is not on main and conflicts in 5 files.",
+      "verifiedHow": "2026-12-04: #387 merged as e6ba03be; table cc_account_deletion_requests applied (RLS on, 11 QA rows only); disconnect calls main's Leave-church code.",
       "app": "churchconnect",
       "addedOn": "2026-12-04"
     },
@@ -3653,6 +3653,80 @@
       "verifiedOn": "2026-12-04",
       "verifiedHow": "Opened laser.engrave.market/simple-moving on the preview of #225 at desktop and phone width: mover heading, saying picker, move-in gift pieces, their phone on the back; the drop_places row p-smsmover and its board note exist in the live database. Engraving and mailing a piece is a hand step no agent can do.",
       "app": "laser-engrave-market",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-say-yes-or-no-to-the-calmer-first-login-dashboard-churchconnect-pr",
+      "title": "Say yes or no to the calmer first-login dashboard (ChurchConnect PR 728)",
+      "why": "The review said not to merge it without your yes. Most of it is already live: a new church sees 'Hello, name. What would you like to do?' with six task buttons, then one 'Your next step' box. What 728 still adds is a clearer 'View all setup steps' link and a note in the pricing doc. Recommended: yes, keep only the clearer setup link.",
+      "steps": [
+        "Open the review page and look at section 2.",
+        "Reply \"dashboard yes\" (add the clearer setup link) or \"dashboard no\" (close it)."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://claude.ai/artifact/Fp2tByT8P7tjHQaVjQZ7tb#dashboard",
+      "source": "ChurchConnect PR #728",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: helper merged main into 728 (b59e35fd), build passes, backend 1413 passed; screenshots of home on desktop and phone with the sample church against production; HomeTasks.tsx on main already has the six-card home",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-pick-the-pace-of-the-one-follow-up-email-after-someone-clicks-30-a",
+      "title": "Pick the pace of the one follow-up email after someone clicks: 30 a day (your Nov 7 word) or 10 a day (the review)",
+      "why": "When a person at a church clicks a link in our email and does nothing else, ChurchConnect sends one quiet check-in. On Nov 7 you said 3 days after the click and it runs at up to 30 a day. The Muse review asked for 10 a day. Outreach is paused (since Nov 18), so nothing sends either way until you turn it back on.",
+      "steps": [
+        "Reply 30 or 10. Nothing else changes, and outreach stays paused until you say otherwise."
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": null,
+      "source": "ChurchConnect PR #695 (closed, already on main via #696)",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: main routes/church_claim_outreach.py GENTLE_FOLLOWUP_DAILY_CAP=30, AFTER_DAYS=3; round returns early when outreach_paused; last cc_outreach_followup_runs row 2026-11-23, none since",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-decide-the-association-prices-keep-50-standard-and-15-bulk-on-the-",
+      "title": "Decide the association prices: keep $50 Standard and $15 Bulk on the pricing page, or take them off?",
+      "why": "The pricing page lists an association workspace at $50 a month and a bulk option at $15 per church. There is no checkout for either, and the association page (Nov 12) says churches pay on their own with no bulk purchase. A visitor sees two different stories. The pricing page now explains who pays what, but the prices themselves are yours to set.",
+      "steps": [
+        "Reply keep (we build checkouts for $50 and $15) or remove (the pricing page drops them and matches the association page)."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://www.churchconnect.cloud/pricing",
+      "source": "ChurchConnect PR #807",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: PricingPage.tsx association card lists $50 and $15 from stripe-config of 2025-11; no checkout route or Stripe price for them in backend; /association page copy from #733 says churches pay individually, no bulk purchase requirement",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-look-at-the-new-church-directory-pages-and-say-yes-churchconnect-7",
+      "title": "Look at the new church directory pages and say yes (ChurchConnect 741)",
+      "why": "The town and church pages families find on Google get a big Call button, directions, service times near the top, normal phone formatting, and larger text and buttons. Nothing is made up. The review asked that a person approves the look before it goes live.",
+      "steps": [
+        "Open the review page and look at section 1 (before and after, phone size).",
+        "Reply \"directory yes\" to put it live, or say what looks off."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://claude.ai/artifact/Fp2tByT8P7tjHQaVjQZ7tb#directory",
+      "source": "ChurchConnect issue #741",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: built on local-741 (public_profile_page.py), tests pass except one that also fails on main; screenshots taken at 390px and 1280px against production data; no sideways scroll at 390px",
+      "app": "churchconnect",
       "addedOn": "2026-12-04"
     }
   ]
