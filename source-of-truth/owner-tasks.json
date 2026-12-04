@@ -3624,7 +3624,7 @@
       ],
       "kind": "decision",
       "priority": "optional",
-      "status": "open",
+      "status": "done",
       "link": null,
       "source": "ChurchConnect PR #387 (merged 2026-12-04)",
       "requestedBy": "Claude (ChurchConnect session)",
