@@ -3783,7 +3783,7 @@
       ],
       "kind": "decision",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": "https://claude.ai/artifact/Fp2tByT8P7tjHQaVjQZ7tb",
       "source": "ChurchConnect PR #808",
       "requestedBy": "Claude Code",
