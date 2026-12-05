@@ -3754,11 +3754,12 @@
     },
     {
       "id": "we-succeed-pick-the-phone-number-we-succeed-org-should-show-tap-to-call",
-      "title": "Pick the phone number we-succeed.org should show (tap to call)",
-      "why": "The free website checkup puts one-tap calling first on its list for we-succeed.org, and no page has a phone number today. Which number the public calls is yours to choose.",
+      "title": "Pick the phone number and hours we-succeed.org should show",
+      "why": "The free website checkup now scores we-succeed.org 89 (B, one point short of A). Its only two must-fix items are one-tap calling and posted hours, and no page has either today. Which number the public calls, and when, is yours to choose.",
       "steps": [
         "Reply with the number to show (a Google Voice number is fine), or say email-only on purpose.",
-        "An agent then adds a tap-to-call link to the top of every we-succeed.org page and reruns the checkup."
+        "Reply with the hours to post, or say \"by appointment\".",
+        "An agent then adds a tap-to-call link and the hours to every we-succeed.org page and reruns the checkup."
       ],
       "kind": "decision",
       "priority": "recommended",
@@ -3767,7 +3768,7 @@
       "source": "uug-succeed PR 19",
       "requestedBy": "Claude (Edit a page session)",
       "verifiedOn": "2026-12-05",
-      "verifiedHow": "2026-12-05: grep of every uug-succeed page finds no tel: link or phone number; the live home page shows only email (lincoln@unitedundergod.org); no open owner task covers this number.",
+      "verifiedHow": "2026-12-05: live checkup rescan (scan-63cf7d5478e6qbs2) scores 89 B with only phone and hours as must-fix; grep of every uug-succeed page finds no tel: link, phone number or hours; the live home page shows only email (lincoln@unitedundergod.org); no open owner task covers this number.",
       "app": "we-succeed",
       "addedOn": "2026-12-05"
     }
