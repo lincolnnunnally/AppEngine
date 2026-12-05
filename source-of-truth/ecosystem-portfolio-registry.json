@@ -1,31 +1,31 @@
 {
   "kind": "app_portfolio_registry",
   "schemaVersion": 1,
-  "generatedAt": "2026-11-04T18:40:00.000Z",
+  "generatedAt": "2026-12-04T00:00:00.000Z",
   "owner": "Lincoln",
   "summary": {
-    "totalApps": 46,
+    "totalApps": 48,
     "reviewReadyApps": 0,
-    "productionLiveApps": 35,
+    "productionLiveApps": 37,
     "blockedApps": 11,
     "byDeploymentState": {
-      "production_live": 35,
+      "production_live": 37,
       "production_blocked": 11
     },
     "byBuildState": {
-      "ready_for_vnext": 32,
+      "ready_for_vnext": 34,
       "review_blocked": 1,
       "ready_for_build": 1,
       "planned": 12
     },
     "nextSafeActions": {
-      "create_vnext_packet": 32,
+      "create_vnext_packet": 34,
       "stop_for_owner_approval": 2,
       "create_implementation_issue": 1,
       "create_planning_issue": 11
     },
     "byUrlStatus": {
-      "live": 35,
+      "live": 37,
       "awaiting_url": 8,
       "deployed_awaiting_domain": 1,
       "domain_owned_not_serving": 2
@@ -1771,6 +1771,35 @@
         "https://groundwork.unitedundergod.org/api/health"
       ],
       "lastUpdated": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "name": "Sanctuary AVL",
+      "slug": "sanctuary-avl",
+      "reviewUrl": "https://sanctuaryavl.unitedundergod.org",
+      "productionUrl": "https://sanctuaryavl.unitedundergod.org",
+      "currentVersion": "production",
+      "deploymentState": "production_live",
+      "buildState": "ready_for_vnext",
+      "nextSafeAction": "create_vnext_packet",
+      "domain": {
+        "intendedDomain": "sanctuaryavl.unitedundergod.org",
+        "urlStatus": "live",
+        "servingUrl": "https://sanctuaryavl.unitedundergod.org",
+        "nextStep": "None \u2014 live. Church sound, livestream, lighting and LED walls; request form at /request.",
+        "note": "A brand served by the united-under-god Vercel project (its /avl routes, server/middleware/sanctuary-avl.ts), not its own repo. Owner, 2026-11-20: Sanctuary AVL is the main church-av site. Already listed on www.unitedundergod.org/apps as 'Church sound, livestream & lighting'. Added here so apps.unitedundergod.org lists it.",
+        "factsFrom": "live-verified-2026-12-04"
+      },
+      "sourceOfTruthFiles": [
+        "lincolnnunnally/united-under-god:server/middleware/sanctuary-avl.ts"
+      ],
+      "linkedIssues": [],
+      "linkedPRs": [],
+      "blockers": [],
+      "evidenceLinks": [
+        "https://sanctuaryavl.unitedundergod.org",
+        "https://www.unitedundergod.org/apps"
+      ],
+      "lastUpdated": "2026-12-04T00:00:00.000Z"
     }
   ],
   "guardrails": {

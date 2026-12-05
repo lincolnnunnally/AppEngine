@@ -306,6 +306,43 @@ const DISPLAY: Record<string, DisplayMeta> = {
     group: "Hope & transformation",
     liveUrl: "https://rally.unitedundergod.org"
   },
+  // Added 2026-12-04: these were live on the page with no description. Lines
+  // condense each app's own live site description and its registry note.
+  "ai-website-design": {
+    publicName: "AI Website Design",
+    tagline:
+      "Describe your business and AI designs a complete website — pages, layout, and copy. Free to design; pay when you go live.",
+    group: "Everyday services",
+    liveUrl: "https://ai-website.design"
+  },
+  groundwork: {
+    publicName: "Groundwork",
+    tagline:
+      "A free website scan for small businesses — see what a new customer sees before you spend on marketing.",
+    group: "Everyday services",
+    liveUrl: "https://groundwork.unitedundergod.org"
+  },
+  furfriend: {
+    publicName: "FurFriend",
+    tagline:
+      "QR pet ID tags that help them get home — a finder scans to call or text you, and you get an alert when it's scanned.",
+    group: "Everyday services",
+    liveUrl: "https://furfriend.pet"
+  },
+  kidsafe: {
+    publicName: "Kid Safe",
+    tagline: "Fun QR tags for kids — if your child gets lost, a staff member scans the tag and calls you in one tap.",
+    group: "Everyday services",
+    liveUrl: "https://kidsafe.unitedundergod.org"
+  },
+  "sanctuary-avl": {
+    publicName: "Sanctuary AVL",
+    // Condensed from the owner's published www.unitedundergod.org/apps card.
+    tagline:
+      "Church sound, livestream, lighting, and LED walls — planned and installed for your sanctuary, with your volunteers trained.",
+    group: "Church & community",
+    liveUrl: "https://sanctuaryavl.unitedundergod.org"
+  },
   selah: {
     publicName: "Selah",
     tagline: "A cinematic mind-movie studio for the futures you are hoping for.",
