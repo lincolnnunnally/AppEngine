@@ -235,6 +235,7 @@
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "server-only": "0.0.1",
+    "typescript": "6.0.3",
     "zod": "4.4.3"
   },
   "devDependencies": {
@@ -242,8 +243,7 @@
     "@types/react": "19.2.16",
     "@types/react-dom": "19.2.3",
     "pg": "8.21.0",
-    "playwright": "1.63.0",
-    "typescript": "6.0.3"
+    "playwright": "1.63.0"
   },
   "overrides": {
     "postcss": "^8.5.10"
