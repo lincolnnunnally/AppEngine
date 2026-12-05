@@ -3751,6 +3751,25 @@
       "verifiedHow": "2026-12-05: the publish route reads APP_ENGINE_GITHUB_TOKEN (env or vault); no GitHub write token exists in the engine's code or env names; the Keys vault form lists catalog keys from env-vault KNOWN_KEYS, where this PR adds it, and resolveEnvForApp now skips it so it never reaches generated apps; the commit path (git trees, commits, refs) needs only Contents read/write; tap, find and the exact fi",
       "app": "appengine",
       "addedOn": "2026-12-05"
+    },
+    {
+      "id": "we-succeed-pick-the-phone-number-we-succeed-org-should-show-tap-to-call",
+      "title": "Pick the phone number we-succeed.org should show (tap to call)",
+      "why": "The free website checkup puts one-tap calling first on its list for we-succeed.org, and no page has a phone number today. Which number the public calls is yours to choose.",
+      "steps": [
+        "Reply with the number to show (a Google Voice number is fine), or say email-only on purpose.",
+        "An agent then adds a tap-to-call link to the top of every we-succeed.org page and reruns the checkup."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://www.we-succeed.org/",
+      "source": "uug-succeed PR 19",
+      "requestedBy": "Claude (Edit a page session)",
+      "verifiedOn": "2026-12-05",
+      "verifiedHow": "2026-12-05: grep of every uug-succeed page finds no tel: link or phone number; the live home page shows only email (lincoln@unitedundergod.org); no open owner task covers this number.",
+      "app": "we-succeed",
+      "addedOn": "2026-12-05"
     }
   ]
 }
