@@ -3771,6 +3771,26 @@
       "verifiedHow": "2026-12-05: live checkup rescan (scan-63cf7d5478e6qbs2) scores 89 B with only phone and hours as must-fix; grep of every uug-succeed page finds no tel: link, phone number or hours; the live home page shows only email (lincoln@unitedundergod.org); no open owner task covers this number.",
       "app": "we-succeed",
       "addedOn": "2026-12-05"
+    },
+    {
+      "id": "churchconnect-say-yes-or-no-to-a-plan-your-visit-form-on-church-pages-that-tells",
+      "title": "Say yes or no to a Plan your visit form on church pages that tells the church who is coming",
+      "why": "You asked how a visit to a church's page can win a paying church. A visitor who leaves their name and email to plan a visit is the strongest reason a church has to sign up: the church can see who is coming only through ChurchConnect. The email that tells churches about it is stopped by your own November 18 pause on cold email (Google marked the sending address as spam), so that part is your call.",
+      "steps": [
+        "Reply in chat: visit form yes (build it; the visitor gets a welcome email with times and directions, and a church that uses ChurchConnect sees the visitor in its list right away).",
+        "Or reply: visit form yes, and tell churches too (also email a church not yet using ChurchConnect, once, that a named visitor is waiting, which restarts one kind of email to churches).",
+        "Or reply: visit form no."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://claude.ai/artifact/Fp2tByT8P7tjHQaVjQZ7tb",
+      "source": "ChurchConnect PR #808",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-05",
+      "verifiedHow": "Checked 2026-12-05: church pages have no form that collects a visitor's details (only an Email this church button); the 'People are already finding your church' email exists and was approved 2026-11-13, but outreach_paused stops it and every other church email since 2026-11-18; the paused switch is the owner's by his own ruling.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-05"
     }
   ]
 }
