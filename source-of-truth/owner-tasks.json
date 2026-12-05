@@ -3728,6 +3728,29 @@
       "verifiedHow": "2026-12-04: built on local-741 (public_profile_page.py), tests pass except one that also fails on main; screenshots taken at 390px and 1280px against production data; no sideways scroll at 390px",
       "app": "churchconnect",
       "addedOn": "2026-12-04"
+    },
+    {
+      "id": "appengine-save-a-github-key-so-edit-a-page-can-publish-wording",
+      "title": "Save a GitHub key so Edit a page can publish wording",
+      "why": "The dashboard's new Edit a page tool (dashboard.unitedundergod.org/wording) lets you tap a sentence on any of our sites and publish new wording yourself. It saves each change to that site's code on GitHub, and that needs a key only you can create. Until then you can open pages, tap sentences, see the advice and suggestions, but Publish can't save.",
+      "steps": [
+        "On a computer, signed in to GitHub as lincolnnunnally, open github.com/settings/personal-access-tokens/new (the link below).",
+        "Token name: Dashboard Edit a page. Expiration: the longest offered; put the renewal date on your calendar.",
+        "Repository access: All repositories.",
+        "Permissions → Repository permissions → Contents: Read and write. Leave everything else as it is. Press Generate token and copy it.",
+        "Open dashboard.unitedundergod.org/integrations, go to One vault for every app, pick APP_ENGINE_GITHUB_TOKEN, paste the token and Save. It stays with the dashboard and is never copied into apps you build.",
+        "Open dashboard.unitedundergod.org/wording, tap a sentence and press Publish to try it. Every change has an Undo."
+      ],
+      "kind": "credential",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://github.com/settings/personal-access-tokens/new",
+      "source": "AppEngine PR: Edit a page",
+      "requestedBy": "Claude (Edit a page session)",
+      "verifiedOn": "2026-12-05",
+      "verifiedHow": "2026-12-05: the publish route reads APP_ENGINE_GITHUB_TOKEN (env or vault); no GitHub write token exists in the engine's code or env names; the Keys vault form lists catalog keys from env-vault KNOWN_KEYS, where this PR adds it, and resolveEnvForApp now skips it so it never reaches generated apps; the commit path (git trees, commits, refs) needs only Contents read/write; tap, find and the exact fi",
+      "app": "appengine",
+      "addedOn": "2026-12-05"
     }
   ]
 }

@@ -496,6 +496,20 @@
       "verifiedOn": "2026-12-03"
     },
     {
+      "id": "dashboard-edit-a-page",
+      "name": "Edit a page (change the words on our sites)",
+      "job": "run-the-businesses",
+      "does": "Opens any of our live sites. Tap a sentence, type the new wording, Publish: the site updates in a minute or two. Shows advice for the page and can suggest wording.",
+      "useIt": "Pick the site, open the page, tap the sentence. If the words appear on several pages it asks which. Every change has an Undo in Recent changes. For words you cannot tap (the page title, apps that draw in the browser), use Change words that aren’t on the page.",
+      "url": "/wording",
+      "audience": "owner",
+      "state": "partial",
+      "app": "appengine",
+      "pinned": true,
+      "sameJobAs": "",
+      "verifiedOn": "2026-12-05"
+    },
+    {
       "id": "dashboard-money",
       "name": "Money",
       "job": "run-the-businesses",

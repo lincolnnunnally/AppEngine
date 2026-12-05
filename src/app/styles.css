@@ -8868,3 +8868,87 @@ a.dx-chip {
     font-size: 0.8rem;
   }
 }
+
+/* ── Edit a page (/wording) ─────────────────────────────────────────────── */
+.wording-open {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+.wording-field { display: grid; gap: 6px; min-width: 220px; }
+.wording-field--grow { flex: 1 1 280px; }
+.wording-field select.desk-input { min-height: 48px; }
+.wording-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 18px;
+  align-items: start;
+}
+.wording-stage { display: grid; gap: 10px; min-width: 0; }
+.wording-frame {
+  width: 100%;
+  height: 78vh;
+  min-height: 520px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.wording-frame--empty {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background: var(--paper);
+}
+.wording-side { display: grid; gap: 14px; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+.wording-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  background: var(--paper);
+  display: grid;
+  gap: 10px;
+}
+.wording-card .dx-label { margin: 0; }
+.wording-draft, .wording-free textarea {
+  min-height: 0;
+  padding: 10px 12px;
+  line-height: 1.5;
+  resize: vertical;
+  font: inherit;
+}
+.wording-free { display: grid; gap: 8px; margin-top: 8px; }
+.wording-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.wording-suggest { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.wording-suggest .desk-input { min-height: 40px; }
+.wording-option {
+  text-align: left;
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+}
+.wording-option:hover { border-color: var(--teal); }
+.wording-option small { color: var(--muted); }
+.wording-status { margin: 0; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); }
+.wording-status--ok { border-color: color-mix(in srgb, var(--teal) 60%, transparent); }
+.wording-status--warn { border-color: color-mix(in srgb, var(--gold) 60%, transparent); }
+.wording-status--busy { color: var(--muted); }
+.wording-places { display: grid; gap: 8px; }
+.wording-place { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; }
+.wording-check { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 8px; align-items: start; }
+.wording-check p { margin: 2px 0; }
+.wording-group summary { cursor: pointer; padding: 6px 0; }
+.wording-history { border-top: 1px solid var(--line); padding-top: 8px; }
+.wording-history p { margin: 0 0 6px; overflow-wrap: anywhere; }
+@media (max-width: 1100px) {
+  .wording-layout { grid-template-columns: minmax(0, 1fr); }
+  .wording-side { position: static; max-height: none; }
+  .wording-frame { height: 70vh; min-height: 420px; }
+}
