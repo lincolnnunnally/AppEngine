@@ -3426,19 +3426,19 @@
     {
       "id": "laser-engrave-market-send-vidalia-cvb-a-w-9-and-where-to-mail-a-check",
       "title": "Send Vidalia CVB a W-9 and where to mail a check",
-      "why": "On Nov 18 Jennifer Smith (Vidalia Convention & Visitor's Bureau finance) wrote to orders@emails.unitedundergod.org asking for a W-9 and a mailing address so she can pay the Vidalia Onion Museum invoice (order ORD-20261113-6AE356) by check. Mail sent there now reaches your inbox (ChurchConnect PR #800).",
+      "why": "On Nov 18 Jennifer Smith (Vidalia Convention & Visitor's Bureau finance) wrote to orders@emails.unitedundergod.org asking for a W-9 and a mailing address so she can pay the Vidalia Onion Museum invoice (order ORD-20261113-6AE356) by check. Your W-9 shows your Social Security number, so send it to her directly, not through the website.",
       "steps": [
-        "Do the task 'Put your check mailing address and W-9 on every invoice' first.",
-        "Open order ORD-20261113-6AE356 in Admin and press 'Email invoice and pay link' on the delivery again. The new email has the mailing address and a link to your W-9. Or reply to her forwarded email with the W-9 attached."
+        "Reply to her Nov 18 email with your signed W-9 attached and the address where she should mail the check (write order ORD-20261113-6AE356 on it).",
+        "Optional: do 'Put your check mailing address on every invoice' too, so the next invoice carries the address on its own."
       ],
       "kind": "money",
       "priority": "blocker",
       "status": "open",
       "link": null,
-      "source": "ChurchConnect PR #800, LaserEngraving PR #224",
+      "source": "ChurchConnect PR #800, LaserEngraving PR #224, LaserEngraving PR #229",
       "requestedBy": "Claude (LaserEngraving session)",
-      "verifiedOn": "2026-12-04",
-      "verifiedHow": "Her email is in Resend receiving (2026-11-18 19:31 UTC). The museum's delivery invoice page loads live and its order still owes; resending from the order's Deliveries box now includes the Pay by check box once the settings are filled in (LaserEngraving #224, live).",
+      "verifiedOn": "2026-12-07",
+      "verifiedHow": "Her request is in Resend receiving (2026-11-18 19:31 UTC); order ORD-20261113-6AE356 still shows a balance. LaserEngraving #229 (live) makes the site W-9 optional, so emailing it directly is the safe route.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-03"
     },
@@ -3464,21 +3464,21 @@
     },
     {
       "id": "laser-engrave-market-put-your-check-mailing-address-and-w-9-on-every-invoice",
-      "title": "Put your check mailing address and W-9 on every invoice",
-      "why": "A customer could not pay because our invoice had no mailing address and no W-9. Every invoice can now show a Pay by check box (who to make it out to, where to mail it, the order number) and a link to your W-9. It stays blank until you fill it in, because only you know your legal business name and only you can sign a W-9.",
+      "title": "Put your check mailing address on every invoice",
+      "why": "A customer could not pay because our invoice had no mailing address. Every invoice can show a Pay by check box: who to make the check out to, where to mail it, and the order number. It stays blank until you fill it in. The W-9 upload is now optional: while you are a sole proprietor your W-9 shows your Social Security number, and every invoice would link to it.",
       "steps": [
         "Open laser.engrave.market/admin, Orders tab, and open the box called 'Customers who pay by check'.",
-        "Type the name checks should be made out to (the name on your W-9) and the mailing address for checks, then press Save.",
-        "Press 'Upload the W-9 (PDF)' and choose your signed W-9. It stays private: customers can open it only from their own invoice link."
+        "Type the name checks should be made out to and the mailing address for checks, then press Save.",
+        "Do not upload a W-9 that shows your Social Security number. Upload one only once it shows an EIN (optional)."
       ],
       "kind": "other",
-      "priority": "blocker",
+      "priority": "recommended",
       "status": "open",
       "link": "https://laser.engrave.market/admin",
-      "source": "LaserEngraving PR #224",
+      "source": "LaserEngraving PR #224, LaserEngraving PR #229",
       "requestedBy": "Claude (LaserEngraving session)",
-      "verifiedOn": "2026-12-04",
-      "verifiedHow": "PR #224 merged and deployed (19df3b5, Vercel success). Live: /api/payments/remit answers 401 without sign-in, the W-9 link on the museum's invoice answers 404 'not available' because none is uploaded, and platform_settings has no remit_to row yet. The card is on the Orders tab for staff (AdminDashboard, not helper-only).",
+      "verifiedOn": "2026-12-07",
+      "verifiedHow": "LaserEngraving #229 merged and live (bce03fb, Vercel success): the W-9 no longer counts as missing, and the live bundle has the new upload warning. platform_settings still has no remit_to row, so the address is not on invoices yet.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-04"
     },
@@ -3931,6 +3931,26 @@
       "verifiedOn": "2026-12-07",
       "verifiedHow": "2026-12-07: Vercel project local-beef-club has no STRIPE_SECRET_KEY (env list read today); live /api/stripe/webhook returns 400 without a secret; ticket page falls back to pay-the-rancher when cards are closed (tested).",
       "app": "local-beef-club",
+      "addedOn": "2026-12-07"
+    },
+    {
+      "id": "laser-engrave-market-decide-get-a-free-ein-or-wait-for-the-new-company",
+      "title": "Decide: get a free EIN now, or wait for the new company",
+      "why": "An EIN goes on a W-9 in place of your Social Security number, so customers who ask for a W-9 never see your SSN. The IRS issues one free online. Your new company in the new year will get its own EIN, so this is only worth doing if more customers ask for a W-9 before then.",
+      "steps": [
+        "If you want one now: open the IRS page below and apply online as a sole proprietor (free).",
+        "Fill in a new W-9 with the EIN. Then you can upload it in Admin under 'Customers who pay by check'.",
+        "If you would rather wait, dismiss this and email your W-9 directly to anyone who asks until the new company's EIN arrives."
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+      "source": "LaserEngraving PR #229",
+      "requestedBy": "Claude (LaserEngraving session)",
+      "verifiedOn": "2026-12-07",
+      "verifiedHow": "The IRS page opened (HTTP 200) and says the online application is free. The admin upload box (LaserEngraving #229, live) now asks for a W-9 with an EIN.",
+      "app": "laser-engrave-market",
       "addedOn": "2026-12-07"
     }
   ]
