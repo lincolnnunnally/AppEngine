@@ -3846,6 +3846,26 @@
       "verifiedHow": "2026-12-07: the report link returns 200 and shows her report (fetched live). Lincoln confirmed in person she is open Wed to Fri for lunch. Live Google data via OpenSEO the same day: her listing at 200 Broadfoot Blvd is unclaimed with no hours or reviews; the Tappas listing is marked permanently closed. Exact times, phone and name spelling are still unknown; agents contact no one and Google verifies the owner in person.",
       "app": "we-succeed",
       "addedOn": "2026-12-07"
+    },
+    {
+      "id": "groundwork-allow-deep-dive-runner",
+      "title": "Allow deep dive runner",
+      "why": "The Deep dives screen now takes a business and waits for an agent to make its report. Nothing works that line on a timer, because an agent may not set up a recurring task without your yes. Until you say yes, a business you add waits until you ask an agent to work the line.",
+      "steps": [
+        "Decide: may a scheduled task check the deep dive line every four hours and make the reports? It only spends lookup credits when you have added a business (about 25 to 60 credits each; 7,900 left today).",
+        "If yes: tell any Claude session 'yes, create the Groundwork deep dive runner'. It creates the task from docs/DEEP_DIVE_AGENT.md in the groundwork repo and runs it once to prove it.",
+        "If no: tell it so; reports are then made only when you ask an agent to work the line."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://groundwork.unitedundergod.org/desk/deep-dives",
+      "source": "groundwork PR #7, #8",
+      "requestedBy": "Claude (Ms. Caramels campaign session)",
+      "verifiedOn": "2026-12-07",
+      "verifiedHow": "2026-12-07: creating the scheduled task was refused in this session (recurring task needs the owner's own ask). The line works: job job-a1c2e3f4a5b6 was worked by hand from the written instruction and its report dd-4e7a91c03b5d returns 200 on the live site. /api/deep-dives answers 401 signed out, so the screen is deployed. OpenSEO shows 7,966 credits. The screen itself needs the owner's sign-in, w",
+      "app": "groundwork",
+      "addedOn": "2026-12-07"
     }
   ]
 }
