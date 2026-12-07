@@ -3899,7 +3899,7 @@
       ],
       "kind": "decision",
       "priority": "blocker",
-      "status": "open",
+      "status": "done",
       "link": "https://beef.unitedundergod.org/desk",
       "source": "local-beef-club PR #7",
       "requestedBy": "Claude Code",
