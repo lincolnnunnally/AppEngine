@@ -3866,6 +3866,27 @@
       "verifiedHow": "2026-12-07: creating the scheduled task was refused in this session (recurring task needs the owner's own ask). The line works: job job-a1c2e3f4a5b6 was worked by hand from the written instruction and its report dd-4e7a91c03b5d returns 200 on the live site. /api/deep-dives answers 401 signed out, so the screen is deployed. OpenSEO shows 7,966 credits. The screen itself needs the owner's sign-in, w",
       "app": "groundwork",
       "addedOn": "2026-12-07"
+    },
+    {
+      "id": "kevin-handyman-report-visit",
+      "title": "Kevin's handyman business: show him his report and help him get on Google Maps",
+      "why": "His report is ready. Google shows no listing for his business, so people searching 'handyman Vidalia GA' see three other handymen on the map, and his request page at handyman.vidalia.pro has had no real requests since it went up on November 5. Only he can create his Google listing.",
+      "steps": [
+        "Show Kevin his report: https://groundwork.unitedundergod.org/deep-dive/dd-7c2e91b4a6f0 and ask if he wants the help.",
+        "With him, on his phone: open business.google.com, add the business, choose that he goes to his customers (no street address shown), pick the towns he covers, and finish Google's owner check.",
+        "Get from him: the business name as he wants it shown, the phone number for customers, and 10 photos of finished jobs (before and after).",
+        "Send those to a Claude session. It fills in his listing text and puts his real photos on handyman.vidalia.pro in place of the stock ones."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://groundwork.unitedundergod.org/deep-dive/dd-7c2e91b4a6f0",
+      "source": "groundwork PR #11",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-07",
+      "verifiedHow": "2026-12-07: Google listing lookup for the name returned none; searches for handyman Vidalia GA and handyman near Lyons GA showed other businesses; operate_leads has one request for the handyman site and it is a test; report page built from those lookups.",
+      "app": "groundwork",
+      "addedOn": "2026-12-07"
     }
   ]
 }
