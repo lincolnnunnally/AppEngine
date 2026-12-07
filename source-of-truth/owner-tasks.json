@@ -3887,6 +3887,51 @@
       "verifiedHow": "2026-12-07: Google listing lookup for the name returned none; searches for handyman Vidalia GA and handyman near Lyons GA showed other businesses; operate_leads has one request for the handyman site and it is a test; report page built from those lookups.",
       "app": "groundwork",
       "addedOn": "2026-12-07"
+    },
+    {
+      "id": "local-beef-club-read-and-approve-the-local-beef-club-seller-terms-and-set-the-co",
+      "title": "Read and approve the Local Beef Club seller terms and set the commission",
+      "why": "The sale is now built in the app but closed. No rancher can be sent a seller page until you approve the terms he accepts. They are a plain-language draft written by an agent, not a lawyer; they say the rancher is the seller, the Club never owns meat or holds money, and the Club earns a commission (the app defaults to 10 percent).",
+      "steps": [
+        "Read the eight terms in the attached doc (same text as src/lib/terms.ts in local-beef-club).",
+        "Decide the commission percent, and whether you want a lawyer to read the terms first. Tell an agent any wording or percent changes.",
+        "When you are happy, sign in at https://beef.unitedundergod.org/desk and tick 'Seller terms approved' under 'Before the first sale'."
+      ],
+      "kind": "decision",
+      "priority": "blocker",
+      "status": "open",
+      "link": "https://beef.unitedundergod.org/desk",
+      "source": "local-beef-club PR #7",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-07",
+      "verifiedHow": "2026-12-07: PR #7 merged and deployed; live /api/rancher refuses until the seller_terms gate is ticked (tested with test rows, then removed); lbc_gates all false in the database; /desk returns 200.",
+      "app": "local-beef-club",
+      "addedOn": "2026-12-07",
+      "doc": {
+        "title": "Seller terms (draft)",
+        "text": "# Local Beef Club seller terms (draft, 2026-12-07)\n\nWhat a rancher accepts on his private seller page. Draft until you approve it. Commission in the app defaults to 10%.\n\n1. **You are the seller.** You sell your meat to the buyer. Local Beef Club finds the buyers, takes the orders and keeps the records. The Club never owns the animal or the meat and never holds your money.\n\n2. **Your animal, inspected processing.** You own the animal until it is slaughtered. It is slaughtered, cut, packed and labeled at a state or federally inspected plant, and every package carries the inspection mark. Meat processed any other way cannot be sold through the Club.\n\n3. **Where it can be sold.** Meat from a Georgia state-inspected plant is sold only to buyers in Georgia. Meat with the federal mark can be sold in other states.\n\n4. **What we say about your farm.** The site says only what you have confirmed in writing about how you raise your animals. You tell us if anything changes.\n\n5. **Price and the Club's commission.** You and the Club agree the price of each animal's boxes before buyers are asked to pay. The Club's commission is a percentage of each sale, agreed in writing before the first order. When a buyer pays by card, the money goes to your own Stripe account and the commission is taken out of that payment. When a buyer pays you directly, the Club sends you an invoice for the commission.\n\n6. **Problems, refunds and recalls.** If a buyer has a problem with the meat, you and the Club work it out with the buyer, and a refund comes from the seller. If the plant or the state recalls a lot, you and the plant handle the recall and the Club gives you the buyer list for that lot the same day.\n\n7. **Pickup.** Buyers pick up their boxes at the plant, by name and ticket number, unless a delivery has been agreed with someone licensed to make it.\n\n8. **Ending this.** Either of us can stop at any time. Orders already paid are still filled.\n\n",
+        "from": "local-beef-club src/lib/terms.ts"
+      }
+    },
+    {
+      "id": "local-beef-club-decide-the-stripe-account-for-local-beef-club-card-payments-and-",
+      "title": "Decide the Stripe account for Local Beef Club card payments and turn on Connect",
+      "why": "Card payment is built so the buyer's money goes straight to the rancher's own Stripe account and the Club's commission comes out of it. It needs a Stripe account in the Club's business name with Connect turned on. Not urgent: without it buyers pay the rancher by check or cash and you record it on the desk. It has never been run against Stripe, so an agent must test it with test keys before it opens.",
+      "steps": [
+        "After the business and bank account exist, open a Stripe account in the business name (or say which existing account to use).",
+        "In that account open Connect and turn it on (platform profile: buyers pay the seller, platform takes a fee).",
+        "Tell an agent it is ready. The agent adds the keys to Vercel, tests with test keys on a preview, and only then asks you to tick 'Card payments set up' on the desk."
+      ],
+      "kind": "account",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://dashboard.stripe.com/connect",
+      "source": "local-beef-club PR #7",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-07",
+      "verifiedHow": "2026-12-07: Vercel project local-beef-club has no STRIPE_SECRET_KEY (env list read today); live /api/stripe/webhook returns 400 without a secret; ticket page falls back to pay-the-rancher when cards are closed (tested).",
+      "app": "local-beef-club",
+      "addedOn": "2026-12-07"
     }
   ]
 }
