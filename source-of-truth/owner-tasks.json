@@ -3952,6 +3952,27 @@
       "verifiedHow": "The IRS page opened (HTTP 200) and says the online application is free. The admin upload box (LaserEngraving #229, live) now asks for a W-9 with an EIN.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-07"
+    },
+    {
+      "id": "laser-engrave-market-country-kottage-website-get-the-owner-s-details-so-we-can-h",
+      "title": "Country Kottage website: get the owner's details so we can hand it over",
+      "why": "A preview of the Country Kottage website is live at countrykottage.easypeazy.site (free first year). It is built on a holding account with no real contact email, and has stock photos and no store hours. Before we hand it to the store, it needs their real details. Only you are talking with the store.",
+      "steps": [
+        "Open https://countrykottage.easypeazy.site and look it over (desktop and phone).",
+        "Ask the store for: the email the owner wants to log in with (it is also shown on the site), their store hours, and a few photos of the shop and their products.",
+        "Ask what they want to charge for the engraved boards (the site shows no prices yet), and decide UGA/GT licensed marks vs. fan designs.",
+        "Send those details in chat. An agent will add them, then transfer the site to the owner's email."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://countrykottage.easypeazy.site/",
+      "source": "Country Kottage preview build, 2026-12-08",
+      "requestedBy": "Claude (LaserEngraving session)",
+      "verifiedOn": "2026-12-08",
+      "verifiedHow": "Built and opened the site live 2026-12-08: home, In the Store, Engraved Boards and Contact pages load at desktop and phone width; no email shown; phone and address are the store's own from their Facebook page.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-08"
     }
   ]
 }
