@@ -3973,6 +3973,29 @@
       "verifiedHow": "Built and opened the site live 2026-12-08: home, In the Store, Engraved Boards and Contact pages load at desktop and phone width; no email shown; phone and address are the store's own from their Facebook page.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-08"
+    },
+    {
+      "id": "churchconnect-add-4-email-records-for-hello-churchconnect-cloud-in-cloudflare",
+      "title": "Add 4 email records for hello.churchconnect.cloud in Cloudflare",
+      "why": "Church outreach (buying program + directory listing check) will send from hello.churchconnect.cloud so a spam report can't hurt ChurchConnect's sign-up and password emails. Resend has the subdomain ready; it needs these DNS records, and the churchconnect.cloud zone is in a Cloudflare account agents can't reach.",
+      "steps": [
+        "Sign in at dash.cloudflare.com, open churchconnect.cloud (nameservers aida / donald), then DNS > Records > Add record, set each one to DNS only (grey cloud).",
+        "TXT  name: resend._domainkey.hello  content: p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCbtwrUMusAHPsjjWG11IttyA65kjn8c053vQnEgcBzsiNbngyp0np7lWdQ+YpcFmubtqU3Xgnr4EZ2Gn83TLQ/xKo0vAox8zDIDWfC/bEPNeP7OzXkZHZohTjCDAQGkn+JB1gOIwlnVYsAgPss/dXngbBpZFoiSj2lhIa7OZgBYQIDAQAB",
+        "MX  name: send.hello  mail server: feedback-smtp.us-east-1.amazonses.com  priority: 10",
+        "TXT  name: send.hello  content: v=spf1 include:amazonses.com ~all",
+        "CNAME  name: rsend.hello  target: send.forge.rmta.net",
+        "Say done in the chat; an agent clicks Verify in Resend and confirms."
+      ],
+      "kind": "account",
+      "priority": "blocker",
+      "status": "open",
+      "link": "https://dash.cloudflare.com/",
+      "source": "Church buying + directory outreach 2026-12-08",
+      "requestedBy": "Claude Code (ChurchConnect outreach session)",
+      "verifiedOn": "2026-12-08",
+      "verifiedHow": "2026-12-08: created hello.churchconnect.cloud in Resend (status not_started) and copied its four records above exactly. churchconnect.cloud's nameservers are aida/donald.ns.cloudflare.com (RDAP); no agent holds a Cloudflare token for that zone (ChurchConnect has no Cloudflare integration; the Nov 19 outage also needed Lincoln). None of the four names exist yet, so adding them can't overwrite anyth",
+      "app": "churchconnect",
+      "addedOn": "2026-12-08"
     }
   ]
 }
