@@ -4039,6 +4039,24 @@
       "verifiedHow": "Ran poletree.py today at pole widths 32, 38, 48 and 51 mm; each passes its checks, so only the real measurement is missing. No agent can measure the pole.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-09"
+    },
+    {
+      "id": "laser-engrave-market-measure-your-led-channel-so-the-swirl-lamp-s-hole-fits-it",
+      "title": "Measure your LED channel so the swirl lamp's hole fits it",
+      "why": "The swirl lamp holds the LED channel in a hole through every slice. I guessed 17.5 mm wide by 8 mm deep; if yours differs it will be loose or will not go in.",
+      "steps": [
+        "Measure the channel across its lit face and front to back, in mm, and tell Claude both numbers and how many channels you want in the lamp (1 lights one side, 3 lights all round)."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving PR #234",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-09",
+      "verifiedHow": "Read swirllamp.py on the PR branch today: the channel hole is drawn from --channel, default 17.5 x 8, and no measurement of the owner's channel exists in the repo or chat",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-09"
     }
   ]
 }
