@@ -3996,6 +3996,29 @@
       "verifiedHow": "2026-12-08: created hello.churchconnect.cloud in Resend (status not_started) and copied its four records above exactly. churchconnect.cloud's nameservers are aida/donald.ns.cloudflare.com (RDAP); no agent holds a Cloudflare token for that zone (ChurchConnect has no Cloudflare integration; the Nov 19 outage also needed Lincoln). None of the four names exist yet, so adding them can't overwrite anyth",
       "app": "churchconnect",
       "addedOn": "2026-12-08"
+    },
+    {
+      "id": "laser-engrave-market-cut-the-joint-test-comb-on-the-p2s-and-tell-me-which-slot-g",
+      "title": "Cut the joint test comb on the P2S and tell me which slot grips",
+      "why": "The new 3D lampshade files are checked on screen but nothing has been cut. The comb tells us the slot size that grips your plywood, so the lampshade fits the first time.",
+      "steps": [
+        "Open the Claude chat at the link and download joint-calibration.svg from the files Claude sent there.",
+        "Measure your 3 mm plywood with calipers and write the number down.",
+        "Import the file into xTool Creative Space. Set red lines to cut and blue lines to score. Turn any kerf offset off.",
+        "Cut it. Measure the scored bar in the middle: it should be 50 mm.",
+        "Push an offcut of the same sheet into each slot. Find the one that holds firmly without forcing.",
+        "Tell Claude three things in that chat: the sheet thickness, the bar length, and the number under the slot that grips."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://claude.ai/code/session_01JiHrgEeZPzvk6376fa4JGJ",
+      "source": "LaserEngraving PR #234",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-09",
+      "verifiedHow": "2026-12-09: joint-calibration.svg was delivered as a file in this chat (delivery confirmed by the tool); rendered it and confirmed 15 labelled slots 2.50-3.20 mm and a 50 mm bar; cutting wood is a hand step no agent can do. Import into xTool Creative Space not tested.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-09"
     }
   ]
 }
