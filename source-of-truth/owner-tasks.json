@@ -4019,6 +4019,26 @@
       "verifiedHow": "2026-12-09: joint-calibration.svg was delivered as a file in this chat (delivery confirmed by the tool); rendered it and confirmed 15 labelled slots 2.50-3.20 mm and a 50 mm bar; cutting wood is a hand step no agent can do. Import into xTool Creative Space not tested.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-09"
+    },
+    {
+      "id": "laser-engrave-market-measure-the-umbrella-pole-at-the-restaurant-so-the-tree-fit",
+      "title": "Measure the umbrella pole at the restaurant so the tree fits round it",
+      "why": "The Christmas tree that closes round a patio umbrella pole is drawn for a 38 mm (1.5 in) pole. If the real pole is a different size the hole is wrong.",
+      "steps": [
+        "At the restaurant, measure the pole's width where it comes out of the table (calipers or a tape across it).",
+        "Note anything on the pole in the first 16 inches above the table: a crank, a tilt joint, a collar.",
+        "Tell Claude the width and what is on the pole; the tree is redrawn to fit in a minute."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving PR #234",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-09",
+      "verifiedHow": "Ran poletree.py today at pole widths 32, 38, 48 and 51 mm; each passes its checks, so only the real measurement is missing. No agent can measure the pole.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-09"
     }
   ]
 }
