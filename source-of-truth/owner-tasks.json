@@ -4166,6 +4166,26 @@
       "verifiedHow": "2026-12-10: https://jeepmeetup.unitedundergod.org answers 200 and shows the badge, the duck and the footer line Not affiliated with or endorsed by Jeep or Stellantis; a search of the site's source finds United Under God only inside web addresses (the site's own and the JeepFix link), never as words on a page. Domain availability and prices were not looked up, and the step says so.",
       "app": "jeep-meetup",
       "addedOn": "2026-12-10"
+    },
+    {
+      "id": "laser-engrave-market-buy-loose-leaf-book-rings-for-the-wood-sample-book-and-tell",
+      "title": "Buy loose-leaf book rings for the wood sample book, and tell Claude which woods to make pages for",
+      "why": "The sample book's wood pages are held by three rings so pages can be swapped per customer. Twelve 3 mm pages stack 36 mm thick, so the rings must be bigger than that. Each wood you stock gets its own page with its name engraved.",
+      "steps": [
+        "Buy at least 3 hinged loose-leaf book rings, 2 inch (50 mm) inside size; the holes in the pages are 7 mm.",
+        "Tell Claude the woods you want in the book (name and thickness of each) and any pages to add or drop.",
+        "Cut the 'wood' page first on one wood and check the smallest lettering you can still read."
+      ],
+      "kind": "money",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://claude.ai/artifact/2TrqdgwTsPEgCqhRg6YLjf",
+      "source": "lincolnnunnally/LaserEngraving#234",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-10",
+      "verifiedHow": "Ran scripts/fabrication/book.py on 2026-12-10: 12 pages, 7 mm ring holes, report says 36 mm stack at 3 mm a page. No agent can buy rings or know which woods are in stock.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-10"
     }
   ]
 }
