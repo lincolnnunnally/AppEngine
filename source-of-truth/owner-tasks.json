@@ -4088,7 +4088,7 @@
       "steps": [
         "Decide yes or no. vidalia.best is free to register at 20 dollars a year, the same price every year. Addresses would read mscaramels.vidalia.best.",
         "Other names open today: vidalia.place 27.99 a year; eatvidalia.com 11.90 a year; vidalia.cafe 7.99 first year then 42; vidalia.kitchen 14.99 then 61. Taken: vidalia.menu, vidalia.restaurant, bestofvidalia.com.",
-        "If yes: buy it at Spaceship and set its nameservers to melinda.ns.cloudflare.com and chance.ns.cloudflare.com, the same as vidalia.pro.",
+        "If yes: buy it at Spaceship, then tell any Claude session. It adds the domain to Cloudflare and tells you the two nameservers to set at Spaceship (Cloudflare picks them for each domain).",
         "Tell any Claude session it is bought. It adds the domain to the shared list so sites can use it."
       ],
       "kind": "money",
@@ -4098,7 +4098,7 @@
       "source": "chat request 2026-12-10",
       "requestedBy": "Claude (Ms. Caramels website session)",
       "verifiedOn": "2026-12-10",
-      "verifiedHow": "2026-12-10: Vercel registry lookup shows vidalia.best, vidalia.place, vidalia.cafe, vidalia.kitchen and eatvidalia.com available and vidalia.menu, vidalia.restaurant and bestofvidalia.com taken; prices are Vercel's and Spaceship's may differ. Nameservers copied from LPL HANDOFF_SHARED_DOMAIN_DNS.md. The Spaceship link answers this container with a bot check (403), so it was not seen open; it is Sp",
+      "verifiedHow": "2026-12-10: Vercel registry lookup shows vidalia.best available at 20 dollars a year; prices are Vercel's and Spaceship's may differ. Cloudflare's API shows vidalia.pro on alfred and sue nameservers, not the pair the LPL handoff doc names, so the step no longer names nameservers. mscaramels.vidalia.pro was built today on vidalia.pro and answers 200, so this purchase stays optional. The Spaceship link answers this container with a bot check (403), so it was not seen open.",
       "app": "easy-peasy-website",
       "addedOn": "2026-12-10"
     },
