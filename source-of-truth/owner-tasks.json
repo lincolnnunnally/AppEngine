@@ -4101,6 +4101,70 @@
       "verifiedHow": "2026-12-10: Vercel registry lookup shows vidalia.best, vidalia.place, vidalia.cafe, vidalia.kitchen and eatvidalia.com available and vidalia.menu, vidalia.restaurant and bestofvidalia.com taken; prices are Vercel's and Spaceship's may differ. Nameservers copied from LPL HANDOFF_SHARED_DOMAIN_DNS.md. The Spaceship link answers this container with a bot check (403), so it was not seen open; it is Sp",
       "app": "easy-peasy-website",
       "addedOn": "2026-12-10"
+    },
+    {
+      "id": "jeep-meetup-sign-in-as-the-jeep-club-organizer-and-set-the-first-meetup",
+      "title": "Sign in as the Jeep club organizer and set the first meetup",
+      "why": "The club site is live but has no organizer account and no meetup yet. Your address is the only one that can become the first organizer, and it does so through an emailed link, so no agent can do it.",
+      "steps": [
+        "Open the link and enter lincoln@unitedundergod.org, then tap Email me a link.",
+        "Open the email from South Georgia Jeep Meetup, tap the link, enter your name and choose a password. You land on the Organizer desk.",
+        "Tap Set a meetup, fill in what, when, where and the ZIP code of the place, and publish it.",
+        "Open My garage, add your ZIP code, your Jeep and a photo so the Lineup is not empty when you share the site.",
+        "Optional: once a helper has joined, tap Make organizer beside their name on the Organizer desk."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://jeepmeetup.unitedundergod.org/reset",
+      "source": "jeep-meetup PR #1",
+      "requestedBy": "Claude (Jeep Meetup session)",
+      "verifiedOn": "2026-12-10",
+      "verifiedHow": "2026-12-10: https://jeepmeetup.unitedundergod.org/reset answers 200 and /api/health reports email true; two club emails to the owner address show status sent in jm_sends; the owner first-sign-in path (reset link creates the organizer account, lands on /organize, Set a meetup publishes) was walked in a browser against a local copy of the same code. jm_members is empty, so no organizer exists yet.",
+      "app": "jeep-meetup",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "id": "jeep-meetup-create-a-private-photo-store-for-the-jeep-club-in-vercel",
+      "title": "Create a private photo store for the Jeep club in Vercel",
+      "why": "Vercel refused to let an agent create the store (403 forbidden). Until it exists, members' Jeep photos are kept in the shared database under a 120 MB cap, about 300 photos. Past that, uploads say the photo space is full.",
+      "steps": [
+        "Open the link (project jeep-meetup, Storage tab) and choose Create Database, then Blob.",
+        "Name it jeep-meetup-photos, set access to Private, region Washington D.C. (iad1), and create it.",
+        "Connect it to the jeep-meetup project for Production. Vercel adds BLOB_READ_WRITE_TOKEN by itself.",
+        "Tell any Claude session it is done. It redeploys, checks a photo upload, and removes the PHOTOS_IN_DB_MB stopgap."
+      ],
+      "kind": "account",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://vercel.com/life-produces-life/jeep-meetup/stores",
+      "source": "jeep-meetup PR #1",
+      "requestedBy": "Claude (Jeep Meetup session)",
+      "verifiedOn": "2026-12-10",
+      "verifiedHow": "2026-12-10: Vercel API POST /storage/stores/blob for team life-produces-life returned 403 forbidden to the agent connection; project jeep-meetup (prj_PAE3grRxKqsf0a964IvPQAxZxNCk) exists and has no BLOB_READ_WRITE_TOKEN; live /api/health reports photos true through PHOTOS_IN_DB_MB=120 and a live upload and delete was walked in a browser. Existing photos keep working after the store is connected be",
+      "app": "jeep-meetup",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "id": "jeep-meetup-decide-the-jeep-club-s-name-address-and-how-it-ties-to-united-under-",
+      "title": "Decide: the Jeep club's name, address and how it ties to United Under God",
+      "why": "I chose sensible defaults so the site could go live. These three are yours to change: they are product direction and one costs money.",
+      "steps": [
+        "Address: it is live at jeepmeetup.unitedundergod.org. If you want its own name (for stickers and duck tags), pick one and say so; a .com is about 12 dollars a year. Not checked: which names are free.",
+        "Name and logo: the site says South Georgia Jeep Meetup and uses your badge and duck. Jeep and the seven-slot grille are Stellantis trademarks; owners clubs commonly use the word, and the footer says the club is not affiliated. Say if you want a version of the logo without the grille.",
+        "United Under God: apart from the web address, the site does not mention it or any ministry today; it reads as a plain local club. Say if you want a line or link about who runs it and why.",
+        "Tell any Claude session your answers. No answer means the defaults stay."
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://jeepmeetup.unitedundergod.org/",
+      "source": "jeep-meetup PR #1",
+      "requestedBy": "Claude (Jeep Meetup session)",
+      "verifiedOn": "2026-12-10",
+      "verifiedHow": "2026-12-10: https://jeepmeetup.unitedundergod.org answers 200 and shows the badge, the duck and the footer line Not affiliated with or endorsed by Jeep or Stellantis; a search of the site's source finds United Under God only inside web addresses (the site's own and the JeepFix link), never as words on a page. Domain availability and prices were not looked up, and the step says so.",
+      "app": "jeep-meetup",
+      "addedOn": "2026-12-10"
     }
   ]
 }
