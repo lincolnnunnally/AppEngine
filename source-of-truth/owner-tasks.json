@@ -4068,6 +4068,7 @@
         "Ask what people may order ahead (cinnamon rolls by the dozen, whole cakes, trays, bread), how much notice she needs, the earliest pick-up time, and the most she can make for one morning.",
         "Ask who will change the menu and soup of the day each morning, and whether they would do it from a phone.",
         "Get the menu with prices (a photo of the board is enough) and the name spelled her way.",
+        "Get the email address she wants to sign in with. The sample at mscaramels.vidalia.pro is under a test account until it is moved to her email (or yours).",
         "Send the answers to a Claude session. It builds the site on Easy Peazy at mscaramels.vidalia.pro, which costs nothing."
       ],
       "kind": "other",
@@ -4077,7 +4078,7 @@
       "source": "chat request 2026-12-10; uug-succeed docs/MS_CARAMELS_AWARENESS_CAMPAIGN.md",
       "requestedBy": "Claude (Ms. Caramels website session)",
       "verifiedOn": "2026-12-10",
-      "verifiedHow": "2026-12-10: her report link returns 200. ai-website.design/api/health?zone=vidalia.pro shows the zone found and active, so a vidalia.pro address can be attached today. Read easypeazy backend commerce.py (menu items with a pay button to her own Venmo, Cash App, Square or PayPal), updates.py (post from a phone) and ai-website-design ImagePicker and images route (photo upload). No scheduled pick-up o",
+      "verifiedHow": "2026-12-10: the sample is live at mscaramels.vidalia.pro (all four pages 200, seen at desktop and phone width) with stock photos marked as stock. The site row belongs to the Easy Peazy QA test account, and ai-website-design src/lib/owner.ts lets only the owning account or an added editor change a site, so her email is needed before she can sign in. Her report link returned 200 earlier today. Agents contact no one.",
       "app": "easy-peasy-website",
       "addedOn": "2026-12-10"
     },
