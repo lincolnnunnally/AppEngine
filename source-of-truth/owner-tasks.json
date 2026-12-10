@@ -4078,7 +4078,7 @@
       "requestedBy": "Claude (Ms. Caramels website session)",
       "verifiedOn": "2026-12-10",
       "verifiedHow": "2026-12-10: her report link returns 200. ai-website.design/api/health?zone=vidalia.pro shows the zone found and active, so a vidalia.pro address can be attached today. Read easypeazy backend commerce.py (menu items with a pay button to her own Venmo, Cash App, Square or PayPal), updates.py (post from a phone) and ai-website-design ImagePicker and images route (photo upload). No scheduled pick-up o",
-      "app": "easypeazy",
+      "app": "easy-peasy-website",
       "addedOn": "2026-12-10"
     },
     {
@@ -4099,7 +4099,7 @@
       "requestedBy": "Claude (Ms. Caramels website session)",
       "verifiedOn": "2026-12-10",
       "verifiedHow": "2026-12-10: Vercel registry lookup shows vidalia.best, vidalia.place, vidalia.cafe, vidalia.kitchen and eatvidalia.com available and vidalia.menu, vidalia.restaurant and bestofvidalia.com taken; prices are Vercel's and Spaceship's may differ. Nameservers copied from LPL HANDOFF_SHARED_DOMAIN_DNS.md. The Spaceship link answers this container with a bot check (403), so it was not seen open; it is Sp",
-      "app": "easypeazy",
+      "app": "easy-peasy-website",
       "addedOn": "2026-12-10"
     }
   ]
