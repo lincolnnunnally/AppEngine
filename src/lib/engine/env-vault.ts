@@ -19,6 +19,10 @@ function hasDatabase(): boolean {
 
 // Keys the engine provisions per app — the vault must never override these.
 const RESERVED_KEYS = new Set(["DATABASE_URL", "AUTH_SECRET"]);
+// Keys only the engine itself may hold. A generated app never receives them,
+// even when saved as shared: a token that can change our own repositories does
+// not belong in a customer's app.
+const ENGINE_ONLY_KEYS = new Set(["APP_ENGINE_GITHUB_TOKEN"]);
 const KEY_PATTERN = /^[A-Z][A-Z0-9_]{1,63}$/;
 
 // The catalog shown to users: what each standard key does, WHERE to find it, and
@@ -47,6 +51,7 @@ export const KNOWN_KEYS: readonly KnownKey[] = [
   { key: "WORDPRESS_APP_PASSWORD", scope: "universal", usedFor: "Authenticates the push to WordPress — NOT the login password", whereToFind: "WordPress → Users → your profile → Application Passwords → Add New. Copy it with or without spaces; both work." },
   { key: "ELEGANT_THEMES_USERNAME", scope: "universal", usedFor: "Licences and updates Divi on the network. One membership covers unlimited client sites.", whereToFind: "elegantthemes.com → Account" },
   { key: "ELEGANT_THEMES_API_KEY", scope: "universal", usedFor: "Paired with the Elegant Themes username to licence Divi", whereToFind: "elegantthemes.com → Account → API Key" },
+  { key: "APP_ENGINE_GITHUB_TOKEN", scope: "universal", engineRuntime: true, usedFor: "Lets the dashboard's Edit a page tool save your wording changes to our own sites' code on GitHub, which then rebuild. It stays with the dashboard and is never copied into apps you build.", whereToFind: "github.com → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Resource owner: lincolnnunnally. Repository access: All repositories. Permissions → Repository permissions → Contents: Read and write. Pick the longest expiration offered and put the renewal date on your calendar." },
   { key: "VERCEL_TEAM_ID", scope: "universal", usedFor: "Scopes Vercel API calls to your team. Without it a valid token is applied to a personal scope and your projects aren't found.", whereToFind: "vercel.com → your team → Settings → General → Team ID" },
   { key: "SUPABASE_DB_URL", scope: "universal", usedFor: "Direct database connection for app backends (EasyPeazy, snip.show) — full access, keep secret", whereToFind: "supabase.com → your project → Connect (top of page) → Connection String → URI (use the Session pooler one; includes your database password)" },
   { key: "NEXT_PUBLIC_SUPABASE_URL", scope: "universal", usedFor: "Your Supabase project's URL (safe in the browser)", whereToFind: "supabase.com → your project → Project Settings → API → Project URL" },
@@ -399,10 +404,23 @@ export async function resolveEnvForApp(userEmail: string, appScope: string): Pro
   const env: Record<string, string> = {};
   for (const row of rows) {
     const key = String(row.key);
-    if (RESERVED_KEYS.has(key)) continue;
+    if (RESERVED_KEYS.has(key) || ENGINE_ONLY_KEYS.has(key)) continue;
     const value = decrypt(String(row.value_encrypted));
     // Later rows (app scope sorts after '') override shared values.
     if (value !== null) env[key] = value;
   }
   return env;
+}
+
+// One shared (not app-scoped) value from a user's vault, for the engine's own use.
+export async function readVaultValue(userEmail: string, key: string): Promise<string | null> {
+  if (!hasDatabase() || !userEmail) return null;
+  await ensureTable();
+  const sql = getDatabase();
+  const rows = await sql`
+    select value_encrypted from app_user_env_vars
+    where user_email = ${userEmail} and key = ${key} and app_scope = ''
+    limit 1
+  `;
+  return rows[0] ? decrypt(String(rows[0].value_encrypted)) : null;
 }

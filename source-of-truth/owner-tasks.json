@@ -3312,7 +3312,7 @@
       ],
       "kind": "decision",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": "https://console.twilio.com/",
       "source": "commons PR #28",
       "requestedBy": "Claude (Commons communications session)",
@@ -3331,7 +3331,7 @@
       ],
       "kind": "decision",
       "priority": "optional",
-      "status": "open",
+      "status": "done",
       "link": "https://console.anthropic.com/settings/keys",
       "source": "commons PR #28",
       "requestedBy": "Claude (Commons communications session)",
@@ -3394,7 +3394,7 @@
       ],
       "kind": "decision",
       "priority": "blocker",
-      "status": "open",
+      "status": "done",
       "link": "https://www.unitedundergod.org/buying",
       "source": "united-under-god PR #76",
       "requestedBy": "Claude (buying catalogs session)",
@@ -3426,19 +3426,19 @@
     {
       "id": "laser-engrave-market-send-vidalia-cvb-a-w-9-and-where-to-mail-a-check",
       "title": "Send Vidalia CVB a W-9 and where to mail a check",
-      "why": "On Nov 18 Jennifer Smith (Vidalia Convention & Visitor's Bureau finance) wrote to orders@emails.unitedundergod.org asking for a W-9 and a mailing address so she can pay the Vidalia Onion Museum invoice (order ORD-20261113-6AE356) by check. Mail sent there now reaches your inbox (ChurchConnect PR #800).",
+      "why": "On Nov 18 Jennifer Smith (Vidalia Convention & Visitor's Bureau finance) wrote to orders@emails.unitedundergod.org asking for a W-9 and a mailing address so she can pay the Vidalia Onion Museum invoice (order ORD-20261113-6AE356) by check. Your W-9 shows your Social Security number, so send it to her directly, not through the website.",
       "steps": [
-        "Do the task 'Put your check mailing address and W-9 on every invoice' first.",
-        "Open order ORD-20261113-6AE356 in Admin and press 'Email invoice and pay link' on the delivery again. The new email has the mailing address and a link to your W-9. Or reply to her forwarded email with the W-9 attached."
+        "Reply to her Nov 18 email with your signed W-9 attached and the address where she should mail the check (write order ORD-20261113-6AE356 on it).",
+        "Optional: do 'Put your check mailing address on every invoice' too, so the next invoice carries the address on its own."
       ],
       "kind": "money",
       "priority": "blocker",
       "status": "open",
       "link": null,
-      "source": "ChurchConnect PR #800, LaserEngraving PR #224",
+      "source": "ChurchConnect PR #800, LaserEngraving PR #224, LaserEngraving PR #229",
       "requestedBy": "Claude (LaserEngraving session)",
-      "verifiedOn": "2026-12-04",
-      "verifiedHow": "Her email is in Resend receiving (2026-11-18 19:31 UTC). The museum's delivery invoice page loads live and its order still owes; resending from the order's Deliveries box now includes the Pay by check box once the settings are filled in (LaserEngraving #224, live).",
+      "verifiedOn": "2026-12-07",
+      "verifiedHow": "Her request is in Resend receiving (2026-11-18 19:31 UTC); order ORD-20261113-6AE356 still shows a balance. LaserEngraving #229 (live) makes the site W-9 optional, so emailing it directly is the safe route.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-03"
     },
@@ -3464,23 +3464,707 @@
     },
     {
       "id": "laser-engrave-market-put-your-check-mailing-address-and-w-9-on-every-invoice",
-      "title": "Put your check mailing address and W-9 on every invoice",
-      "why": "A customer could not pay because our invoice had no mailing address and no W-9. Every invoice can now show a Pay by check box (who to make it out to, where to mail it, the order number) and a link to your W-9. It stays blank until you fill it in, because only you know your legal business name and only you can sign a W-9.",
+      "title": "Put your check mailing address on every invoice",
+      "why": "A customer could not pay because our invoice had no mailing address. Every invoice can show a Pay by check box: who to make the check out to, where to mail it, and the order number. It stays blank until you fill it in. The W-9 upload is now optional: while you are a sole proprietor your W-9 shows your Social Security number, and every invoice would link to it.",
       "steps": [
         "Open laser.engrave.market/admin, Orders tab, and open the box called 'Customers who pay by check'.",
-        "Type the name checks should be made out to (the name on your W-9) and the mailing address for checks, then press Save.",
-        "Press 'Upload the W-9 (PDF)' and choose your signed W-9. It stays private: customers can open it only from their own invoice link."
+        "Type the name checks should be made out to and the mailing address for checks, then press Save.",
+        "Do not upload a W-9 that shows your Social Security number. Upload one only once it shows an EIN (optional)."
       ],
       "kind": "other",
-      "priority": "blocker",
+      "priority": "recommended",
       "status": "open",
       "link": "https://laser.engrave.market/admin",
-      "source": "LaserEngraving PR #224",
+      "source": "LaserEngraving PR #224, LaserEngraving PR #229",
       "requestedBy": "Claude (LaserEngraving session)",
-      "verifiedOn": "2026-12-04",
-      "verifiedHow": "PR #224 merged and deployed (19df3b5, Vercel success). Live: /api/payments/remit answers 401 without sign-in, the W-9 link on the museum's invoice answers 404 'not available' because none is uploaded, and platform_settings has no remit_to row yet. The card is on the Orders tab for staff (AdminDashboard, not helper-only).",
+      "verifiedOn": "2026-12-07",
+      "verifiedHow": "LaserEngraving #229 merged and live (bce03fb, Vercel success): the W-9 no longer counts as missing, and the live bundle has the new upload warning. platform_settings still has no remit_to row, so the address is not on invoices yet.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-04"
+    },
+    {
+      "id": "commons-reactivate-the-twilio-account-churchconnect-and-commons-texts-both-use-i",
+      "title": "Reactivate the Twilio account (ChurchConnect and Commons texts both use it)",
+      "why": "You chose ChurchConnect's Twilio account for Commons, and its keys are now on the commons project. But Twilio refuses those keys: 'account is not active' (error 20003, account status 4). It isn't a wrong key: the account itself is suspended or closed, usually for an unpaid balance or an ended trial. Until it's active again, no number can be bought and no text can go out, for Commons, for ChurchConnect's church texts, or for the Kid Safe number on your list. Nothing has been sent or charged.",
+      "steps": [
+        "Sign in to the Twilio console and read the notice on why the account is inactive",
+        "Reactivate it (usually: pay the balance or add a card and upgrade from trial)",
+        "Tell an agent. It runs a read-only check with the existing keys; no Vercel change is needed if it's the same account. If the account was closed for good, open a new one and an agent puts its keys on church-connect and commons"
+      ],
+      "kind": "account",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://console.twilio.com/",
+      "source": "commons PR #28",
+      "requestedBy": "Claude (Commons communications session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: read-only GET api.twilio.com/2010-04-01/Accounts/<sid>.json with church-connect's TWILIO_ACCOUNT_SID and TWILIO_AUTH_TOKEN returned 401, code 20003 'account ... with status 4 is not active'; same for IncomingPhoneNumbers and Balance",
+      "app": "commons",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "we-succeed-connect-the-uug-succeed-vercel-project-to-github-one-click",
+      "title": "Connect the uug-succeed Vercel project to GitHub (one click)",
+      "why": "we-succeed.org does not update when a change is merged. Its Vercel project is not connected to GitHub, so every page change has to be pushed live by hand, and a merged fix can sit unpublished. Agent tools can connect a new project but cannot connect an existing one. A new project would also need the domains moved, and agent tools cannot remove a domain.",
+      "steps": [
+        "Open the uug-succeed project's Git settings (link below)",
+        "Click Connect Git Repository, choose GitHub, then lincolnnunnally/uug-succeed (it is already in the list)",
+        "Leave the production branch as main. Nothing redeploys and no domain changes until the next merge",
+        "Tell an agent; it confirms the connection and that the next merge goes live on its own"
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://vercel.com/life-produces-life/uug-succeed/settings/git",
+      "source": "AppEngine #634",
+      "requestedBy": "Claude (Commons communications session 2026-12-04)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: Vercel create_git_project for lincolnnunnally/uug-succeed on project uug-succeed returned 409 (exists, not linked); the same probe on commons and united-under-god returned 'linked'. Vercel search_repo lists lincolnnunnally/uug-succeed, so the GitHub app can see it. Merge of uug-succeed #16 made no deployment; it was deployed by hand (dpl_5M8KH5EMjtd5itmRAJw7BhW4zakE). Vercel MCP has no",
+      "app": "we-succeed",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-say-yes-or-no-merge-churchconnect-743-claim-lands-on-the-church-s-",
+      "title": "Say yes or no: merge ChurchConnect #743 (claim lands on the church's own page) and #748 (devotional pages, fast sitemap); close #728 and #695",
+      "why": "Today a church that claims its listing lands on the app sign-in screen, not its page; /sitemap.xml takes about 68 seconds; devotional links show the home page. #743 and #748 fix these and are tested and ready. #728 and #695 are already live through later changes, so closing them keeps older copies from coming back. Recommended: yes to all four. 'You decide' is also an answer.",
+      "steps": [
+        "Read the short summary attached here",
+        "Reply 'yes' (or say which to hold). An agent then merges #743 and #748, deploys the newest main, checks the claim and devotional pages live, and closes #728 and #695."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "done",
+      "link": null,
+      "doc": {
+        "title": "ChurchConnect: four held changes, checked 2026-12-04",
+        "text": "## ChurchConnect: four held changes, checked 2026-12-04\n\nNothing below has been merged. Each one waits for your yes.\n\n### #743: after a church claims its listing (recommend: merge)\n\n**Today, live:** a church that claims its listing and sets a password lands on the app's sign-in screen (`/app?from=claim`). It never sees its own page.\n\n**With #743:** the last step is a \"Your page\" screen. It shows:\n- a link to the church's own public page\n- how many people looked at that page\n- an optional Pro upgrade ($49 a month)\n\nThe count is hidden when it is zero.\n\n**What held it, and what was fixed:**\n1. The visit count counted page loads, not people. It now uses the same people count as the rest of the directory: a touch, a tap or a form. Test visits are left out.\n2. The Pro button sent no return address, so checkout would have failed. It now sends one.\n3. \"See your church page\" looked like plain blue text. It is now a full-width button.\n\n**Checked:**\n- All 1,383 owner-desk tests and GitHub CI pass.\n- A realistic church was walked through confirm, password and its page on a phone-size screen.\n- The new step answers on the preview.\n\nNo payment was made.\n\n### #748: devotionals and the sitemap (recommend: merge)\n\n**Today, live:**\n- /sitemap.xml took 68 seconds to answer.\n- A devotional link like /devotional/8682c293 shows the home page.\n\n**With #748:**\n- The sitemap index counts instead of loading every church, and the count can never come out short.\n- Each published devotional is its own page in the site's style. It links to its church, short and long links both work, and it is listed for Google.\n- Library items still open in the reader as before.\n\n**What held it, and what was fixed:**\n1. The fast count could have left churches out of Google. It now counts every page a state lists.\n2. Short devotional links returned \"not found.\"\n3. Library links lost their reader.\n4. The page did not look like the site.\n\n**Checked:**\n- All 1,393 owner-desk tests and GitHub CI pass.\n- On the preview, /devotional/8682c293 opens styled and links to Milstead Church.\n\n### #728 (recommend: close, do not merge)\n\nIts owner dashboard is already live through #729 and #733. Merging it now would put back older copies of the same screens.\n\n### #695 (recommend: close, do not merge)\n\nThe gentle follow-up email it adds is already live through #696, in the form you asked for: three days after the click, no more than 30 a day.\n\n### Left alone\n\n#394, #387, #471 and #475 were not opened or changed.",
+        "from": "ChurchConnect PRs #743 #748 #728 #695"
+      },
+      "source": "ChurchConnect PRs #743, #748, #728, #695",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: #743 and #748 merged with current main without conflicts; owner-desk tests pass (1383 and 1393, 0 failed) and GitHub CI is green on heads 5360a43 and 3c0e8d3; both Vercel previews answer (/api/claim/x/ready; /devotional/8682c293 styled with church link). Live today: /sitemap.xml took 68s, /devotional/{id} answers with the home page, claim redirects to /app?from=claim. #728's dashboard ",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-say-go-for-churchconnect-802-new-churches-start-on-free-0-month-no",
+      "title": "Say go for ChurchConnect #802: new churches start on Free ($0/month), no 30-day Pro trial",
+      "why": "Your decision today. The change is built and tested but not live: signup puts a new church on Free, and the start-free page, pricing, letters and emails no longer promise Pro free for 30 days. Seven related offers were left alone and need a keep-or-remove from you (listed in the attached note).",
+      "steps": [
+        "Read the note attached here",
+        "Reply 'go' (and keep/remove for items 1-7). An agent merges, deploys the newest main and walks the live signup",
+        "Then open churchconnect.cloud/pricing and /start-free and confirm Free shows $0/month with no trial"
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "done",
+      "link": null,
+      "doc": {
+        "title": "No 30-day Pro trial: what changes and seven open questions",
+        "text": "## ChurchConnect: no 30-day Pro trial (#802, not live yet)\n\n**What changes when you say go**\n- A new church signs up on the Free plan: $0/month, free forever. It is no longer put on Pro for 30 days.\n- The start-free page says \"Start free — $0/month\".\n- Pricing shows Free as $0/month next to Pro at $49/month.\n- The outreach letters, the website report email, the claimed-church note and the demo all offer the Free plan instead of \"Pro free for 30 days\".\n- Pro stays $49/month. No price changed.\n- Churches already on a trial keep it until it ends.\n\n**Checked so far**\n- All 1,382 owner-desk tests pass.\n- A new test signs a church up through the real signup and confirms it lands on Free with no trial.\n- A final search found no trial offer left for a new church.\n\n**After it is live, your check:** open churchconnect.cloud/pricing and churchconnect.cloud/start-free. Both should show Free at $0/month and no trial.\n\n**Not changed. Please say keep or remove for each:**\n1. Associations still get a 30-day trial at signup.\n2. Discount codes can still give \"N free months\".\n3. Feature of the Week still offers a 7-day try of one Pro tool.\n4. The $12 website invite can offer a first month free. It is switched off today.\n5. The upgrade box promises a \"30-day money-back guarantee\". Do we honor that?\n6. One upgrade prompt says \"first month at 50% off\". Is there a real code behind it?\n7. The start-free page's main paragraph still describes Pro tools (texting, website, Facebook post). Should it describe Free instead?",
+        "from": "ChurchConnect PR #802"
+      },
+      "source": "ChurchConnect PR #802",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: #802 updated with main; owner-desk tests 1,382 passed (same as main); new signup test passes (fails on old code); live /start-free still offers 'Pro free for your first 30 days' and backend auth_custom.py on main still sets subscription_status trial on every new church.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-decide-when-a-church-adds-someone-already-in-another-church-s-dire",
+      "title": "Decide: when a church adds someone already in another church's directory, what do they get?",
+      "why": "Today's fix (#771) stopped churches seeing each other's people in the Add Person search. One path is still open: saving a person by another church's member's email or phone links them in and hands back the first church's notes, birth date and address, and can fill blanks on that record. The link is on purpose; sharing the details is not. Recommended: A.",
+      "steps": [
+        "Read the three choices attached here",
+        "Reply A, B or C"
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "done",
+      "link": null,
+      "doc": {
+        "title": "Adding a person another church already has",
+        "text": "## Adding a person who is already in another church's directory\n\nSince today (#771), a church searching Add Person no longer sees anyone from another church.\n\n**One path is still open.** A church can type someone's email or phone and press Save. If that person already belongs to another church, they are linked into the saving church, and the saving church gets their whole record: the first church's notes, birth date and address.\n\nIt can also fill in any blank fields on the first church's record.\n\nThat link is on purpose. One person can belong to two churches without being a duplicate. Showing the first church's details was never intended.\n\n**Pick one:**\n- **A (recommended).** Keep the link, but the saving church gets only what it typed. Everything else stays with the first church.\n- **B.** Don't link across churches. The saving church gets its own new record for that person.\n- **C.** Leave it as it is.",
+        "from": "ChurchConnect backend/routes/people.py create_person"
+      },
+      "source": "ChurchConnect PR #771 (merged)",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: read main backend/routes/people.py create_person: on an email/phone match it upserts people_church_links for the caller's church, fills blank fields on the existing row, and returns the full existing record (line ~724). #771 (merged today) scoped only /api/people/match.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-say-how-the-buying-group-emails-to-churches-go-out",
+      "title": "Say how the buying-group emails to churches go out",
+      "why": "The mailbox half is settled: on 2026-12-04 DreamHost was removed from churchconnect.cloud, so every reply goes to your Spacemail mailbox. What is left is how the church notes are sent. Automatic church email has been paused since Nov 18, and churchconnect.cloud is also the app's own mail domain, so if Google marks it as spam, password and notice emails suffer too.",
+      "steps": [
+        "Tell an agent one: by hand from your churchconnect.cloud mailbox a few a day (safest), or turn the automatic ChurchConnect sender (Resend) back on for this one note."
+      ],
+      "kind": "decision",
+      "priority": "blocker",
+      "status": "open",
+      "link": "https://www.unitedundergod.org/buying",
+      "source": "united-under-god PR #76",
+      "requestedBy": "Claude (buying catalogs session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: dns.google shows churchconnect.cloud MX = mx1/mx2.spacemail.com only and SPF v=spf1 include:spf.spacemail.com ~all after the DreamHost records were deleted in Cloudflare today; outreach_paused still recorded in ChurchConnect docs/outreach/LEARNINGS.md 2026-11-18.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-decide-when-someone-asks-in-privacy-settings-to-be-disconnected-fr",
+      "title": "Optional: the privacy disconnect is live and keeps the person as a past member. Say B only if the church should stop seeing them at all",
+      "why": "The privacy screen went live on 2026-12-04 (merged after the Muse review asked to merge it unless it was unsafe). It uses A, the recommended choice: the church stops all contact and keeps the person listed as a past member, the same as Leave church. Nothing is deleted.",
+      "steps": [
+        "Nothing to do if A is right.",
+        "If you want B instead (the church can no longer see the person at all), reply B and an agent changes it."
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "done",
+      "link": null,
+      "source": "ChurchConnect PR #387 (merged 2026-12-04)",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: #387 merged as e6ba03be; table cc_account_deletion_requests applied (RLS on, 11 QA rows only); disconnect calls main's Leave-church code.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "laser-engrave-market-engrave-one-move-in-cutting-board-for-simple-moving-solutio",
+      "title": "Engrave one move-in cutting board for Simple Moving Solutions and mail it back",
+      "why": "Their postcard came to your house. Movers, HVAC, roofers and solar companies already pay to reach every household; a cutting board their customers keep beats a postcard. Their catalog page is ready at laser.engrave.market/simple-moving, but a sample only you can make is what starts the conversation.",
+      "steps": [
+        "Open laser.engrave.market/admin, go to the Drops tab, find Simple Moving Solutions and press Edit.",
+        "Paste their logo address in 'Or paste an image address' (it is in the note on their card on the board) and Save.",
+        "Engrave one Welcome Home cutting board: Welcome Home on the front, their logo and (478) 246-3232 on the back, the catalog QR (Print QR on their card) on a hang tag.",
+        "Mail or drop it at their office with one line: 'Your postcard came to our house. This is what your customers could keep instead.' Then press 'Left samples' on their card.",
+        "Do the same for the next mailer that reaches the house: start a catalog with kind Movers, Home services, Bank or Real Estate."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://laser.engrave.market/simple-moving",
+      "source": "LaserEngraving #225",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "Opened laser.engrave.market/simple-moving on the preview of #225 at desktop and phone width: mover heading, saying picker, move-in gift pieces, their phone on the back; the drop_places row p-smsmover and its board note exist in the live database. Engraving and mailing a piece is a hand step no agent can do.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-say-yes-or-no-to-the-calmer-first-login-dashboard-churchconnect-pr",
+      "title": "Say yes or no to the calmer first-login dashboard (ChurchConnect PR 728)",
+      "why": "The review said not to merge it without your yes. Most of it is already live: a new church sees 'Hello, name. What would you like to do?' with six task buttons, then one 'Your next step' box. What 728 still adds is a clearer 'View all setup steps' link and a note in the pricing doc. Recommended: yes, keep only the clearer setup link.",
+      "steps": [
+        "Open the review page and look at section 2.",
+        "Reply \"dashboard yes\" (add the clearer setup link) or \"dashboard no\" (close it)."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://claude.ai/artifact/Fp2tByT8P7tjHQaVjQZ7tb#dashboard",
+      "source": "ChurchConnect PR #728",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: helper merged main into 728 (b59e35fd), build passes, backend 1413 passed; screenshots of home on desktop and phone with the sample church against production; HomeTasks.tsx on main already has the six-card home",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-pick-the-pace-of-the-one-follow-up-email-after-someone-clicks-30-a",
+      "title": "Pick the pace of the one follow-up email after someone clicks: 30 a day (your Nov 7 word) or 10 a day (the review)",
+      "why": "When a person at a church clicks a link in our email and does nothing else, ChurchConnect sends one quiet check-in. On Nov 7 you said 3 days after the click and it runs at up to 30 a day. The Muse review asked for 10 a day. Outreach is paused (since Nov 18), so nothing sends either way until you turn it back on.",
+      "steps": [
+        "Reply 30 or 10. Nothing else changes, and outreach stays paused until you say otherwise."
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": null,
+      "source": "ChurchConnect PR #695 (closed, already on main via #696)",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: main routes/church_claim_outreach.py GENTLE_FOLLOWUP_DAILY_CAP=30, AFTER_DAYS=3; round returns early when outreach_paused; last cc_outreach_followup_runs row 2026-11-23, none since",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-decide-the-association-prices-keep-50-standard-and-15-bulk-on-the-",
+      "title": "Decide the association prices: keep $50 Standard and $15 Bulk on the pricing page, or take them off?",
+      "why": "The pricing page lists an association workspace at $50 a month and a bulk option at $15 per church. There is no checkout for either, and the association page (Nov 12) says churches pay on their own with no bulk purchase. A visitor sees two different stories. The pricing page now explains who pays what, but the prices themselves are yours to set.",
+      "steps": [
+        "Reply keep (we build checkouts for $50 and $15) or remove (the pricing page drops them and matches the association page)."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://www.churchconnect.cloud/pricing",
+      "source": "ChurchConnect PR #807",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: PricingPage.tsx association card lists $50 and $15 from stripe-config of 2025-11; no checkout route or Stripe price for them in backend; /association page copy from #733 says churches pay individually, no bulk purchase requirement",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "churchconnect-look-at-the-new-church-directory-pages-and-say-yes-churchconnect-7",
+      "title": "Look at the new church directory pages and say yes (ChurchConnect 741)",
+      "why": "The town and church pages families find on Google get a big Call button, directions, service times near the top, normal phone formatting, and larger text and buttons. Nothing is made up. The review asked that a person approves the look before it goes live.",
+      "steps": [
+        "Open the review page and look at section 1 (before and after, phone size).",
+        "Reply \"directory yes\" to put it live, or say what looks off."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://claude.ai/artifact/Fp2tByT8P7tjHQaVjQZ7tb#directory",
+      "source": "ChurchConnect issue #741",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-04",
+      "verifiedHow": "2026-12-04: built on local-741 (public_profile_page.py), tests pass except one that also fails on main; screenshots taken at 390px and 1280px against production data; no sideways scroll at 390px",
+      "app": "churchconnect",
+      "addedOn": "2026-12-04"
+    },
+    {
+      "id": "appengine-save-a-github-key-so-edit-a-page-can-publish-wording",
+      "title": "Save a GitHub key so Edit a page can publish wording",
+      "why": "The dashboard's new Edit a page tool (dashboard.unitedundergod.org/wording) lets you tap a sentence on any of our sites and publish new wording yourself. It saves each change to that site's code on GitHub, and that needs a key only you can create. Until then you can open pages, tap sentences, see the advice and suggestions, but Publish can't save.",
+      "steps": [
+        "On a computer, signed in to GitHub as lincolnnunnally, open github.com/settings/personal-access-tokens/new (the link below).",
+        "Token name: Dashboard Edit a page. Expiration: the longest offered; put the renewal date on your calendar.",
+        "Repository access: All repositories.",
+        "Permissions → Repository permissions → Contents: Read and write. Leave everything else as it is. Press Generate token and copy it.",
+        "Open dashboard.unitedundergod.org/integrations, go to One vault for every app, pick APP_ENGINE_GITHUB_TOKEN, paste the token and Save. It stays with the dashboard and is never copied into apps you build.",
+        "Open dashboard.unitedundergod.org/wording, tap a sentence and press Publish to try it. Every change has an Undo."
+      ],
+      "kind": "credential",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://github.com/settings/personal-access-tokens/new",
+      "source": "AppEngine PR: Edit a page",
+      "requestedBy": "Claude (Edit a page session)",
+      "verifiedOn": "2026-12-05",
+      "verifiedHow": "2026-12-05: the publish route reads APP_ENGINE_GITHUB_TOKEN (env or vault); no GitHub write token exists in the engine's code or env names; the Keys vault form lists catalog keys from env-vault KNOWN_KEYS, where this PR adds it, and resolveEnvForApp now skips it so it never reaches generated apps; the commit path (git trees, commits, refs) needs only Contents read/write; tap, find and the exact fi",
+      "app": "appengine",
+      "addedOn": "2026-12-05"
+    },
+    {
+      "id": "we-succeed-pick-the-phone-number-we-succeed-org-should-show-tap-to-call",
+      "title": "Pick the phone number and hours we-succeed.org should show",
+      "why": "The free website checkup now scores we-succeed.org 89 (B, one point short of A). Its only two must-fix items are one-tap calling and posted hours, and no page has either today. Which number the public calls, and when, is yours to choose.",
+      "steps": [
+        "Reply with the number to show (a Google Voice number is fine), or say email-only on purpose.",
+        "Reply with the hours to post, or say \"by appointment\".",
+        "An agent then adds a tap-to-call link and the hours to every we-succeed.org page and reruns the checkup."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://www.we-succeed.org/",
+      "source": "uug-succeed PR 19",
+      "requestedBy": "Claude (Edit a page session)",
+      "verifiedOn": "2026-12-05",
+      "verifiedHow": "2026-12-05: live checkup rescan (scan-63cf7d5478e6qbs2) scores 89 B with only phone and hours as must-fix; grep of every uug-succeed page finds no tel: link, phone number or hours; the live home page shows only email (lincoln@unitedundergod.org); no open owner task covers this number.",
+      "app": "we-succeed",
+      "addedOn": "2026-12-05"
+    },
+    {
+      "id": "churchconnect-say-yes-or-no-to-a-plan-your-visit-form-on-church-pages-that-tells",
+      "title": "Say yes or no to a Plan your visit form on church pages that tells the church who is coming",
+      "why": "You asked how a visit to a church's page can win a paying church. A visitor who leaves their name and email to plan a visit is the strongest reason a church has to sign up: the church can see who is coming only through ChurchConnect. The email that tells churches about it is stopped by your own November 18 pause on cold email (Google marked the sending address as spam), so that part is your call.",
+      "steps": [
+        "Reply in chat: visit form yes (build it; the visitor gets a welcome email with times and directions, and a church that uses ChurchConnect sees the visitor in its list right away).",
+        "Or reply: visit form yes, and tell churches too (also email a church not yet using ChurchConnect, once, that a named visitor is waiting, which restarts one kind of email to churches).",
+        "Or reply: visit form no."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "done",
+      "link": "https://claude.ai/artifact/Fp2tByT8P7tjHQaVjQZ7tb",
+      "source": "ChurchConnect PR #808",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-05",
+      "verifiedHow": "Checked 2026-12-05: church pages have no form that collects a visitor's details (only an Email this church button); the 'People are already finding your church' email exists and was approved 2026-11-13, but outreach_paused stops it and every other church email since 2026-11-18; the paused switch is the owner's by his own ruling.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-05"
+    },
+    {
+      "id": "local-beef-club-register-local-beef-club-as-a-georgia-meat-broker-and-get-the-st",
+      "title": "File the meat handlers form for Local Beef Club and send the state three follow-up questions",
+      "why": "The Director of Meat Inspection answered you on November 30: no license from her section, but the Club needs the Meat and Poultry Handlers form (5020-1) and, for carrying meat, a mobile meat license from Food Safety. Her answer assumed you drive the meat and did not say whether a share of a live animal processed custom is covered. A second pass through the law (December 7) found that the form is the federal and state meat broker registration, with no fee or bond named in the rule, and that shares of live animals fall under Georgia's livestock dealer license. Paid orders and shares stay off until the form is filed and those are answered. The form needs your signature and the emails must come from you.",
+      "steps": [
+        "Open the form Andrea linked in her email (Form 5020-1; it is also on the page below). Fill it in under the name the Club will trade as and send it as the form says.",
+        "Reply to Andrea's email with the three follow-up questions. The text is ready to copy in the attached page, under 'Questions for the state'.",
+        "Email foodsafetyinfo@agr.georgia.gov questions 4 to 7 from the same section (cost of the mobile meat license, and who holds it if you never drive).",
+        "Only if you want to offer shares of a live animal: email chad.drew@agr.georgia.gov (livestock dealer licensing, 404-656-3676) questions 9 and 10 from the attached page. Georgia's dealer law covers anyone who helps sell livestock online for someone else, so shares would need a dealer license and a surety he sets. Also ask burrel.jones@agr.georgia.gov for the custom-exempt guidance document.",
+        "Send the replies to any agent (screenshots are fine). It will update the plan and turn on only what the answers allow."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://agr.georgia.gov/meat-inspection",
+      "doc": {
+        "title": "Local Beef Club: what it really needs, the state's answer and the questions to send",
+        "text": "# Local Beef Club: how the brokerage works and what it needs\n\nChecked December 6, 2026 against the sources at the bottom, and updated December 7, 2026 with the state's\nown email (next section) and a second pass through the statutes (\"What the Club really needs\"). This is research, not legal advice. Get the remaining answers in writing before\nthe first paid order (see \"Questions for the state\").\n\nBuilds on `docs/MARKETPLACE-LAUNCH.md`. That document's gates stay in force: no orders, deposits or\npayouts until Lincoln confirms regulatory and contractual readiness.\n\n## What the state told us (email, November 30, 2026)\n\nLincoln wrote to the Georgia Department of Agriculture and said the Club connects ranchers and buyers,\nsometimes for a share before processing and sometimes for meat after, and will not handle beef at any stage.\nAndrea Smith, Director of Meat Inspection, answered:\n\n1. **Inspected meat to individuals needs no license from the Meat Inspection Section.** It needs two things:\n   the Meat and Poultry Handlers form (FSIS Form 5020-1) and a **mobile meat license** from the Food Safety\n   Division (foodsafetyinfo@agr.georgia.gov).\n2. **The same mobile meat license also covers** carrying inspected meat to farmers markets, fairs,\n   restaurants and businesses.\n3. **\"Helping someone get a share of beef: same as #1.\"**\n4. **For plant rules**, the New Facility Coordinator, Burrel \"Gus\" Jones (burrel.jones@agr.georgia.gov), sends\n   the guidance documents for custom-exempt and inspected facilities.\n\nWhat this settles:\n\n- There is no separate \"beef broker license\" to apply for. The paperwork for the Club is Form 5020-1.\n- Restaurants are open on the same footing as families, as long as the meat is inspected.\n- The contact for delivery is the Food Safety Division, not Meat Inspection.\n\nWhat it leaves open (her answer was written as if the Club drives the meat, and it stressed \"inspected\"):\n\n- **Who needs the mobile meat license if the Club never carries meat?** If buyers pick up at the plant, or\n  the rancher or plant delivers, the license may belong to whoever drives, or to no one.\n- **Does \"share\" mean a share of inspected meat, or a share of a live animal processed custom?** Her answer\n  only speaks of inspected meat. A custom-processed share is stamped \"Not for Sale\" and is not inspected, so\n  \"same as #1\" may not cover it. The livestock dealer license sits in a different division and she did not\n  mention it.\n- **Florida.** Not addressed. The rule below still holds: McLemore's meat stays in Georgia.\n\nThe follow-up email that closes these is under \"Questions for the state\".\n\n## What the Club really needs (second pass, December 7, 2026)\n\nLincoln asked for the whole picture, because each office answers only for itself. Four offices touch this:\n\n| Office | What it controls | Does the Club need it? |\n|---|---|---|\n| USDA Food Safety and Inspection Service (federal) | **Meat broker registration**, Form 5020-1. This is the \"broker\" paperwork people mean. It is a registration, not a license. The rule names no fee and no bond (9 CFR 320.5). | **Yes.** File it. Georgia uses the same form for in-state brokers. |\n| Georgia Meat Inspection (Andrea Smith) | Plants and the meat broker registration | Nothing beyond the form above. |\n| Georgia Food Safety Division, Retail Food Program | Mobile Meat Sales License; Food Sales Establishment License | **Mobile license: only if the Club sells or delivers from a vehicle.** **Food Sales Establishment License: open question.** The state's FAQ says the Food Act covers \"retail (including internet sales)\". Whether an order-taking site that never holds meat counts must be asked (question 6). |\n| Georgia Livestock dealers (Warehouse and Bonding, Chad Drew, 404-656-3676, chad.drew@agr.georgia.gov) | **Livestock dealer license and surety** | **Only if the Club helps sell live animals or shares of them.** See below. |\n| USDA Packers and Stockyards Division (federal) | Registration and bond for selling livestock on commission | **Probably not for Georgia-only shares; not confirmed.** See below. |\n\n**The correction.** The first version of this document quoted Georgia's old dealer definition (buying livestock\nfor resale) and said a Club that buys no livestock is outside it. The law was rewritten in 2017. The current\ntext: a dealer is any person \"who engages in or facilitates, including by electronic means, the business of\nbuying, selling, exchanging, or otherwise transferring ownership of livestock within this state for his or her\nown account or for that of another\" (O.C.G.A. § 4-6-1(2)). A website that connects a family with a rancher to\nbuy a share of a live steer fits those words, whether the Club is paid a commission or a flat fee. The only\nways out are the listed exclusions; the one that matters is \"persons selling only livestock of their own\nproduction\", which is the rancher, not the Club.\n\nSo, in plain terms:\n\n- **Inspected meat (boxes, cuts), buyer picks up at the plant:** Form 5020-1, plus the answer to the Food\n  Sales Establishment question. **No bond.** No livestock license. No mobile license.\n- **Shares of a live animal, arranged through the Club's site:** a Georgia livestock dealer license (fee no\n  more than $25 for three years, § 4-6-3(b)) with a surety. The surety amount is \"established in a memorandum\n  of agreement with the department\" (§ 4-6-43(a)), so there is no fixed number in the law any more. The law\n  sizes it to livestock the dealer purchases, and the Club purchases none, so the amount may be small. Only\n  the department can say. Records for five years and a yearly financial statement (Rule 40-13-7-.01).\n- **Federal bond for shares:** the Packers and Stockyards Act reaches selling livestock on commission \"in\n  commerce\". A Georgia steer sold to a Georgia family and killed in Georgia for that family's own table,\n  with no meat leaving the state, looks outside that. The online-platform clause applies only when the\n  platform handles the money and averages over $250,000 a year (7 U.S.C. § 201(c)). If it did apply, the\n  minimum bond is $10,000 (9 CFR 201.30). Reading only; ask the Division before the first share sale.\n- **Picking up your own meat** needs no license. That is the buyer's own product.\n- **Delivering it yourself:** a cooler is not enough for a licensed vehicle. The application says frozen\n  packages need \"mechanical refrigeration\" and are sold \"by the unbroken box or package\"; fresh meat must be\n  held at 41°F or below and sold from an enclosed vehicle. Whether a paid delivery of meat the rancher already\n  sold counts as \"sales\" from the vehicle is question 5.\n\n## The two ways to sell, in plain words\n\nThere is no single \"beef broker license\". What the Club needs depends on what the family is buying.\n\n| | Path 1: buy the cuts | Path 2: buy a share of the animal |\n|---|---|---|\n| What the family buys | Packaged, labeled meat (a box, ground, steaks) | Part of a live animal, before it is killed |\n| How it is processed | Under inspection: an inspector checks every animal and the meat gets a stamp | \"Custom\": no inspector on each animal; the plant is processing it for its owners |\n| Stamp on the package | Georgia or USDA inspection mark | \"Not for Sale\" |\n| Who can eat it | Anyone. Can be sold to families, restaurants, stores | Only the owners, their household and guests. Never resold, never to a restaurant |\n| What the Club is | A **meat broker** | A **livestock broker** (it is helping sell live animals) |\n| What the Club must have | FSIS Form 5020-1, and a mobile meat license for whoever delivers (state email, Nov. 30) | Not confirmed by the state. From the statute: a Georgia livestock dealer license with a surety (amount set by the department). Federal Packers and Stockyards registration and bond probably do not apply to Georgia-only shares; not confirmed |\n| Can it reach restaurants | Yes | No |\n\n\"State-inspected\" and \"USDA-inspected\" are both Path 1. The only difference is where the meat may be sold:\nstate-inspected stays in Georgia; USDA-marked can cross state lines.\n\n**Recommendation: start with Path 1.** It serves families and restaurants with one registration, and\nMcLemore's is already an inspected plant. Path 2 is legal, but it carries a bond and tighter rules, and one\nmistake (selling a share after slaughter, or passing the meat on) makes it illegal meat. Add it later if\nfamilies ask for whole, half or quarter animals at a lower price per pound.\n\n## Path 1: the structure that works\n\n**The rancher keeps the animal and sells the meat. The Club finds the buyers and takes a commission.**\n\n1. The rancher owns the animal all the way through slaughter.\n2. McLemore's kills, cuts, packs and labels it under inspection, and holds it frozen.\n3. The rancher is the seller. The buyer (a family or a restaurant) buys inspected, labeled meat.\n4. The Club takes the order, takes its commission, and never owns the animal or the meat.\n5. The buyer picks up at the plant, or the meat rides straight from the plant to the buyer.\n\nUnder Georgia law that makes the Club a **meat broker**: a business \"buying or selling, on commission,\ncarcasses, parts of carcasses, meat, or meat food products ... or otherwise negotiating purchases or sales\nof such articles other than for his or her own account\" (O.C.G.A. § 26-2-62(11)). A meat broker registers\nwith the state. It is a registration, not an inspection or a facility license.\n\nThe same registration covers both sides of the business: families and restaurants.\n\n## What the Club needs\n\n| What | Who issues it | Why | Status |\n|---|---|---|---|\n| FSIS Form 5020-1, Registration of Meat and Poultry Handlers | Linked from the Georgia Meat Inspection page; the Director of Meat Inspection named it as the form the Club needs | Georgia requires every meat broker to register within 90 days of starting (O.C.G.A. § 26-2-131; Rule 40-10-1-.22(5)); the state's email points to this form and says no other license comes from Meat Inspection. Report a name or address change within 15 days. | Not filed |\n| Mobile meat license | Georgia Food Safety Division, foodsafetyinfo@agr.georgia.gov | Needed to carry inspected meat to homes, markets, restaurants and businesses (state email). Whether the Club needs it when someone else drives is not answered yet. | Not applied for; ask first |\n| Transaction records | Kept by the Club | Brokers must keep records that \"fully and correctly disclose all transactions\" (Rule 40-10-1-.22(1)). The desk already stores every reservation; add the rancher, plant, lot and buyer per sale. | Partly built |\n| Business entity, EIN, bank account, Vidalia/Toombs business license | Lincoln | Already an owner decision in the launch document. The registrations go in the entity's name, so this comes first. | Open |\n| Georgia sales tax number | Georgia Dept. of Revenue | A marketplace that takes payment for its sellers must collect and remit once Georgia sales pass $100,000 in a year. Before that the rancher, as seller, collects. | Open |\n| Product liability insurance | Private | Not a license. A restaurant will ask for a certificate. | Open |\n\n### What the Club does not need, as long as it stays a broker\n\n- **A meat plant or inspection license.** The plant holds it.\n- **A livestock dealer license and surety.** Georgia's dealer law covers anyone who \"engages in or\n  facilitates, including by electronic means\" the sale of livestock for another (O.C.G.A. § 4-6-1(2)). Packaged\n  meat is not livestock, so brokering inspected meat stays outside it.\n- **Packers and Stockyards registration and bond.** Those are for businesses that sell live animals on\n  commission or buy them. Ranchers \"marketing their own livestock\" are not covered.\n\nThe Georgia dealer license comes back the moment the Club's site helps sell a live animal or a share of one,\nhowever the Club is paid. The federal one comes back if those sales are \"in commerce\" (see the second-pass\nsection above).\n\n### What changes if the Club touches the meat\n\n- **Delivering boxes (\"short local run\").** Selling frozen meat from a vehicle takes a Georgia **Mobile Meat\n  Sales License** (Food Safety Division, 12 months). The vehicle needs mechanical refrigeration and frozen\n  packages must be sold unbroken. Until that license exists, offer pickup at the plant only.\n- **Storing meat anywhere but the plant.** A freezer the Club runs is a food sales establishment or a\n  warehouse and needs its own license. Keep the product on McLemore's floor.\n- **Buying the meat and reselling it.** The Club becomes a wholesaler (same registration) and the seller of\n  record, with the liability, the sales tax and the storage licensing that go with it.\n\n## Where the meat can go\n\nMcLemore's Abattoir, 1912 Center Drive, Vidalia is **Georgia state-inspected, Establishment 53**, slaughter\nand processing, cattle and hogs (Georgia Directory of Licensed Meat Plants, June 2026). It is not on the\nfederal list.\n\n| Buyer | State-inspected (McLemore's today) | Federal mark |\n|---|---|---|\n| Georgia family | Yes | Yes |\n| Georgia restaurant, caterer, venue, grocery | Yes | Yes |\n| Anyone in Florida | **No** | Yes |\n| Shipped across any state line | **No** | Yes |\n\nTwo ways to reach Florida later:\n\n1. **Cooperative Interstate Shipment.** Georgia joined on July 28, 2026. A state-inspected plant that\n   applies and meets federal requirements can ship across state lines under the USDA mark. McLemore's would\n   have to apply; nothing found says it has.\n2. **A federally marked plant.** Nearest ones with cattle slaughter in the June 2026 directory: Circle F\n   Farms Meat Processing, Baxley (T/A 1155) and 920 Fries Frozen Foods, Millen (T/A 46622).\n\nFlorida has no state meat inspection program, so only federally marked meat can be sold there.\n\n## Selling to restaurants\n\nSame broker structure, with these additions:\n\n- **Inspected only.** A restaurant may serve only meat that passed state or federal inspection and carries\n  the legend. Custom-exempt meat is stamped \"Not for Sale\" and can never go to a restaurant or store.\n- **The label is the proof.** Each case must carry the plant's inspection legend and establishment number.\n  Give the restaurant an invoice naming the rancher, the plant and the lot. Health inspectors ask for it.\n- **Claims.** \"Grass-fed\", \"no hormones\" and similar claims on a label go through the plant's label\n  approval. On the site, publish only what the rancher has signed (already the rule in `catalog.ts`).\n- **Sales tax.** A restaurant buying to resell gives a Georgia resale certificate (form ST-5); keep it on file.\n  Sales to families: food for home use is exempt from the 4% state tax, but local sales tax still applies.\n- **Delivery.** Restaurants expect delivery. Either the plant or rancher delivers, or the Club gets the\n  Mobile Meat license first.\n- **Payment terms.** Restaurants pay on invoice. Decide who carries the wait: the rancher or the Club.\n\n## Live animal shares: keep disabled\n\nSelling a family a share of a live animal, processed custom-exempt, is a different business:\n\n- Every share must be sold **before** slaughter and the owners recorded at the plant.\n- The meat is \"Not for Sale\". It cannot be resold, split after the fact, or sold to a restaurant.\n- Helping sell live animals for a rancher makes the Club a livestock dealer under Georgia law (license and\n  surety; \"anyone who buys or sells livestock on commission must be licensed with the state\"). Federal\n  Packers and Stockyards registration, bond and custodial account apply only if the sales are \"in commerce\";\n  for Georgia-only shares that is doubtful but not confirmed.\n\nThe inspected-meat brokerage above needs none of that. Leave shares off.\n\nA flat advertising fee instead of a commission does **not** clearly avoid the Georgia license: the statute\nsays \"facilitates\", not \"on commission\". The one arrangement the words leave out is the rancher selling his\nown animals himself (\"persons selling only livestock of their own production\"), with the Club's site only\npointing families to him and taking no part in the sale or the money. Whether the department agrees is\nquestion 9 below.\n\n## Money\n\n- Use Stripe Connect with each rancher as a connected account. The buyer pays the rancher; the Club's\n  commission is the application fee. The Club never holds the rancher's money.\n- The 10% fee with 3 points to a host (launch document) fits the broker definition. Host rewards stay off\n  until the referral and tax questions in the launch document are answered.\n\n## Questions for the state (get the answers by email)\n\nQuestions 1 and 2 of the first version are answered by the November 30 email. These remain.\n\n**Reply to Andrea Smith, Director of Meat Inspection (office 404-656-3673).** Ready to send:\n\n> Thank you, this helps a great deal. Three follow-ups so I set it up correctly:\n>\n> 1. I will not carry or store any meat myself. Buyers will pick up at the plant, or the rancher or the plant\n>    will deliver. In that case, is Form 5020-1 the only thing I need, and does the mobile meat license belong\n>    to whoever does the driving?\n> 2. On shares: if a family buys a share of a live steer from the rancher before slaughter and it is processed\n>    custom-exempt (not inspected, stamped \"Not for Sale\"), is that also \"same as #1\"? Or does your answer\n>    apply only to shares of inspected meat? If I am paid for connecting the family and the rancher in the\n>    custom case, do I need a livestock dealer or broker license, and who should I ask?\n> 3. Where do I send the completed Form 5020-1, and is there a fee?\n\n**Food Safety Division, foodsafetyinfo@agr.georgia.gov:**\n\n4. What does the mobile meat license cost, and what must the vehicle have?\n5. If the rancher or the plant delivers and the Club only takes the orders online, who holds the license?\n6. Does a website that takes orders but never holds meat need a Food Sales Establishment License?\n7. If buyers pick up frozen boxes at the plant, is any license needed beyond the plant's own?\n\n**Gus Jones, New Facility Coordinator, burrel.jones@agr.georgia.gov** (only if shares stay on the table):\n\n8. Please send the custom-exempt guidance document. It will show what the plant must record about each owner\n   before slaughter.\n\n**Livestock dealers, Chad Drew, Manager, Warehouse and Bonding (chad.drew@agr.georgia.gov, 404-656-3676)**\n(only if shares stay on the table). Ready to send:\n\n> I am setting up a website in Vidalia that connects Georgia families with Georgia ranchers. One option is a\n> family buying a share of a live steer from the rancher before slaughter, processed custom-exempt for that\n> family. I never buy, own or haul the animal, and the family pays the rancher. I would be paid a fee for\n> the connection.\n>\n> 9. Does that make me a livestock dealer under O.C.G.A. § 4-6-1 (\"facilitates, including by electronic\n>    means\")? If so, what surety amount would the department set for someone who purchases no livestock?\n> 10. If the rancher makes the sale himself and my site only lists his animals for an advertising fee, am I\n>     still a dealer?\n\n**USDA Packers and Stockyards Division** (only if shares stay on the table): are Georgia-only share sales\nfor custom slaughter \"in commerce\", so that the Club must register and post a bond as a market agency?\n\n## Order of work\n\n1. Entity, EIN, bank account.\n2. Calls already on the list: McLemore's and Semiema. Add: will McLemore's hold boxes and release them to\n   named buyers, and would it apply for interstate shipment.\n3. File FSIS Form 5020-1. Send the follow-up to Meat Inspection and the questions to Food Safety.\n4. Written rancher agreement: rancher is seller, owns the animal through slaughter, signs raising claims,\n   carries recall duty with the plant; Club's commission and payment timing.\n5. Stripe Connect, sales tax number, insurance.\n6. One Georgia-only drop, pickup at the plant. Restaurants in the same drop for ground and steaks.\n7. Later: Mobile Meat license for delivery; Florida through interstate shipment or a federal plant.\n\n## Not verified\n\n- Whether Form 5020-1 carries a fee and where it is sent (follow-up question 3).\n- Who must hold the mobile meat license when the Club does not drive, and its fee (questions 1, 4, 5).\n- Whether a custom-processed share of a live animal is allowed on the same footing as inspected meat\n  (question 2). The Georgia livestock dealer license does appear to apply by the statute's words; the surety\n  amount and any way around it are questions 9 and 10. Until answered, shares stay off.\n- Whether the federal Packers and Stockyards rules reach Georgia-only shares. The reading here says no.\n- Whether Form 5020-1 is still sent to the address on the form; the FSIS site refused the agent's request, so\n  the form itself was not re-read on December 7.\n- The Georgia Code copy read is \"current through the 2022 Regular Session\"; later amendments not checked.\n- Whether a site that never holds product needs a Food Sales Establishment License (question 6).\n- The $100,000 marketplace threshold is from a Georgia Department of Revenue bulletin summary; confirm with\n  the Department or an accountant before relying on it.\n- Florida's permit for selling packaged meat there (a mobile food permit is named in University of Florida\n  material; not confirmed with the Florida Department of Agriculture).\n- Host referral pay, fundraising rules and income reporting (still open in the launch document).\n\n## Sources\n\n- Email from Andrea Smith, Director of Meat Inspection, Georgia Department of Agriculture, to Lincoln, November 30, 2026 (screenshot given to the agent December 7, 2026)\n- O.C.G.A. § 26-2-62(11) (meat broker defined), § 26-2-131 (registration), read at law.onecle.com (its copy of § 4-6-1 is the pre-2017 text and is no longer relied on)\n- Ga. Comp. R. & Regs. 40-10-1-.22 (records and registration), 40-10-1-.04 (exemptions): https://www.law.cornell.edu/regulations/georgia/Ga-Comp-R-Regs-R-40-10-1-.22\n- 9 CFR 320.5 (registration), 301.2 (meat broker defined), 320.1 (records): https://www.law.cornell.edu/cfr/text/9/320.5\n- O.C.G.A. Title 4, the state's own copy, current through the 2022 session (§ 4-6-1, § 4-6-3, § 4-6-43 as rewritten by 2017 HB 49): https://agr.georgia.gov/sites/default/files/documents/assets/legal/ocga/title-4.pdf\n- Ga. Comp. R. & Regs. 40-13-7 (livestock dealer licensing and surety): https://rules.sos.ga.gov/gac/40-13-7\n- 7 U.S.C. § 201 and § 183 (market agency, dealer, \"in commerce\"): https://www.law.cornell.edu/uscode/text/7/201\n- 9 CFR 201.10, 201.29, 201.30 (federal registration and bond): https://www.law.cornell.edu/cfr/text/9/201.30\n- Georgia custom exemption guidelines: https://agr.georgia.gov/custom-exemption-guidelines\n- Georgia Directory of Licensed Meat Plants, June 2026: https://www.agr.georgia.gov/sites/default/files/documents/meat-inspections/directory-of-licensed-meat-plants.pdf\n- Georgia Meat Inspection Section: https://agr.georgia.gov/meat-inspection\n- Georgia meat license types: https://www.agr.georgia.gov/meat-processing-license-types\n- Mobile Meat Sales License application: https://agr.georgia.gov/sites/default/files/documents/food-safety/mobile-meat-license-application.pdf\n- Georgia retail farmers market FAQ (mobile sales, inspection legends): https://agr.georgia.gov/retail-farmers-market-faq\n- Georgia Warehouse and Bonding (livestock commission licensing): https://www.agr.georgia.gov/warehouse-bonding\n- USDA Packers and Stockyards, who is regulated: https://www.ams.usda.gov/rules-regulations/packers-and-stockyards-act/regulated-entities/faq\n- USDA market agency duties: https://www.ams.usda.gov/rules-regulations/packers-and-stockyards-act/regulated-entities/market-agency\n- Georgia joins Cooperative Interstate Shipment, July 28, 2026: https://www.ncat.org/news/georgia-joins-cooperative-interstate-shipment-program/\n",
+        "from": "local-beef-club docs/LICENSING.md"
+      },
+      "source": "local-beef-club PR #6",
+      "requestedBy": "Claude (Local Beef Club licensing session)",
+      "verifiedOn": "2026-12-07",
+      "verifiedHow": "2026-12-07: read the screenshot of Andrea Smith's November 30 email to Lincoln, which names Form 5020-1, the mobile meat license, foodsafetyinfo@agr.georgia.gov and burrel.jones@agr.georgia.gov; agr.georgia.gov/meat-inspection returns 200 and links the 5020-1 form; her answer does not say who holds the mobile license when the Club does not drive, nor address custom-processed shares; no filed form is recorded in the local-beef-club repo. Second pass 2026-12-07: read 9 CFR 320.5 and 301.2 (meat broker registration, no fee or bond in the rule), O.C.G.A. 4-6-1, 4-6-3 and 4-6-43 in the state's own Title 4 copy (dealer includes anyone who facilitates livestock sales by electronic means), and agr.georgia.gov/warehouse-bonding, which names Chad Drew, chad.drew@agr.georgia.gov, 404-656-3676.",
+      "app": "local-beef-club",
+      "addedOn": "2026-12-06"
+    },
+    {
+      "id": "ms-caramels-owner-visit",
+      "title": "Ms. Caramels: show her the report, get her yes and photos, and have her claim her Google listing",
+      "why": "Google tells people Tappas is permanently closed, and her own listing is unclaimed, misspelled and shows no hours. Her report is ready to show her. Nothing can be corrected or posted until she says yes and gives the exact facts.",
+      "steps": [
+        "On a Wednesday, Thursday or Friday lunch, show her the report on your phone: https://groundwork.unitedundergod.org/deep-dive/dd-8b510c170b2c and ask if she wants the campaign.",
+        "Get what one visit could not confirm: the exact lunch times, the name spelled her way, the phone number customers should call (Google shows 912-403-3012, Facebook shows 912-245-4610), what is on the menu, holiday orders, and whether the Tappas story may be told. The full list is section 2 of the attached plan.",
+        "Take 15 to 20 photos: the way in from the road, the sign, the counter, her at work, the best items, the menu. Add a 15-second video walking from the road to her door.",
+        "On her phone: open business.google.com, search for the shop at 200 Broadfoot Blvd, claim the listing named 'Ms. CARMELS Bakey and Sandwiches' and finish Google's owner check (a call, a text or a short video of the shop). Do not create a second listing.",
+        "Ask who holds the logins for the Tappas Facebook page, Instagram and Google listing (likely her son), and whether he will pin the 'Mom is still cooking' post from section 3 of the plan.",
+        "Send the answers and photos to a Claude session; it fills in the post drafts and listing text."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://groundwork.unitedundergod.org/deep-dive/dd-8b510c170b2c",
+      "doc": {
+        "title": "Ms. Caramels awareness campaign plan",
+        "text": "# Ms. Caramels: \"still open, same recipes\" awareness campaign\n\nPrivate working file (never deployed). Checked against live search results on 2026-12-07.\nFollows `CLIENT_CAMPAIGN_RUNBOOK.md` and LPL `17_DISCOVERABILITY_PLAYBOOK.md`: no invented facts,\nno promised rankings, agents contact no one. Nothing here is priced or offered as a paid service\n(owner ruling 2026-11-13).\n\nAnything in [brackets] is a fact only the owner can give. Do not post a draft with a bracket in it.\n\n## 1. What a person finds today when they look for her\n\n| They search | What they see | Problem |\n|---|---|---|\n| \"tappas vidalia ga\" | Tappas Google listing: 4.7 stars, 129 reviews, **Permanently closed**. Top result is the Tappas Facebook page: \"After the end of June, we will no longer be open at this location.\" | Everyone who loved the food is told it is gone. Nothing points to her. |\n| \"ms caramels vidalia ga\" | Her Facebook page (4 reviews, \"Closed now\", no hours listed). A Google listing named **\"Ms. CARMELS Bakey and Sandwiches\"**: unclaimed, misspelled twice, no hours, no reviews, one street-view photo, and the old Tappas phone number (912-403-3012). | Looks abandoned. The phone may ring nowhere. |\n| \"bakery vidalia ga\" | Map shows Bill's Donuts and Highly Flavored Sweets. Her Facebook page is the 3rd regular result. | She is not on the map at all. |\n| \"sandwich shop vidalia ga\" | The Sandwiche Shoppe everywhere. Tappas still listed on Yelp, Tripadvisor, Explore Georgia and Visit Vidalia. | She does not appear. |\n\nOther facts found:\n\n- Address on every source: 200 Broadfoot Blvd (some say \"N Broadfoot\"), Vidalia, GA 30474. Same building Tappas was in.\n- Her Facebook page gives a different phone: (912) 245-4610. Its description: \"We are a bakery! We make\n  everything from scratch including pastries, cinnamon rolls, cakes, pastas and bread.\"\n- Her last Facebook post that search engines show says she was taking a break and reopening August 18th.\n  No year is shown. A public video post by a customer says she is open **Thursdays and Fridays only**\n  and praises her Italian cream cake. Neither is confirmed.\n- The name is spelled three ways in public: \"Ms. Caramels\" (her Facebook), \"Ms. Caramel's\" (a customer),\n  \"Ms. CARMELS\" (Google).\n- No public source connects Ms. Caramels to Tappas or says the recipes are the same. That link exists\n  only in people's memory.\n- What Tappas reviewers on Google mentioned most: homemade bread, chicken salad, muffuletta, the trio\n  sandwich, crab soup, roast beef sandwich.\n- Not readable from here: her Facebook posts (login wall), Yelp and Tripadvisor review text.\n\n**So the problem is not that she is hard to find. It is that the internet says she closed.** The fix is\nmostly correcting five or six places, then telling the story for a month.\n\n## 1a. Confirmed by Lincoln, who has been there (2026-12-07)\n\n- She is open **Wednesday, Thursday and Friday for lunch**. Exact times still to get from her.\n- She is a **sandwich shop and bakery**.\n- It is mostly **pick up and to go**. There are a few tables outside.\n- **The shop is hard to find even when you are almost there.** It sits in the corner behind another\n  building, and nothing tells you it is back there. This is a second problem beside the listings, and\n  section 3 item 5 (the sign) moves up because of it.\n- The message leans on **very high-quality ingredients and delicious food**.\n- Delivery is an idea for later. It is not offered now; say nothing about it.\n- We are doing this for her as a gift and as our own test. Nothing is charged.\n\nHer report: `docs/ms-caramels-deep-dive.json` holds the facts; the page is on Groundwork (`/deep-dive/{id}`).\n\n## 2. What to get from her first (one visit)\n\nNothing below can be posted or corrected until she answers these and says yes to the campaign.\n\n1. The exact lunch hours on Wednesday, Thursday and Friday. Any Christmas-week changes?\n2. The exact name on the sign, spelled her way. (One spelling is then used everywhere.)\n3. The phone number customers should call. Is 912-403-3012 still hers?\n4. What she sells today: sandwiches, soups, breads, pastries, cakes. Which Tappas favourites are still on\n   the menu? Prices, or a photo of the menu board.\n5. Does she take orders ahead (whole cakes, cinnamon rolls, holiday trays)? How much notice? Last day to\n   order for Christmas?\n6. Is she comfortable with the story being told: her recipes, her son ran Tappas, he moved, she stayed?\n   May her first name and photo be used? (Her surname is not in any public source; leave it out unless she asks.)\n7. Who has the logins: her Facebook page, the Tappas Facebook page and Instagram (@tappas4), and the Google\n   account that owns the Tappas listing? (Probably her son.)\n8. Photos: take 15 to 20 on the visit. The storefront from the road, the sign, the counter, her at work,\n   six to eight best items up close, the menu. Real photos only.\n9. What one thing counts as a win for her: more walk-ins on open days, more cake orders, catering?\n\n## 3. Week 1: fix what says she is closed (before any posts)\n\nIn order of how many people each one reaches:\n\n1. **Tappas Facebook page and Instagram (her son).** One pinned post and an updated bio. This is the first\n   thing people see when they search Tappas. Draft:\n   > Tappas closed in [month year] when [son's first name] moved, but the kitchen did not. Mom is still\n   > baking and making sandwiches in the same building, from the same recipes (they were hers all along).\n   > It is now called [Ms. Caramels]. 200 Broadfoot Blvd, Vidalia. Open [days, hours]. [phone]. Follow her here: [link]\n2. **Google listing for her shop (she must do this; Google verifies the owner by phone, text or a short\n   video at the shop).** At business.google.com, search the shop, claim \"Ms. CARMELS Bakey and Sandwiches\",\n   then fix the name, phone and hours, set categories Bakery and Sandwich shop, add the photos, the menu and\n   a description that says \"the recipes Vidalia knew at Tappas\".\n3. **The old Tappas Google listing (her son's account).** It holds 129 reviews. Ask Google Business Profile\n   support, from the owning account, whether it can be updated to the new name as the same family kitchen at\n   the same address, or marked as moved to her listing. If Google says no, it stays closed and the reviews\n   stay there. Do not create a second listing for her; one already exists.\n4. **Her Facebook page.** Add hours and phone, pin a \"yes, we are open\" post (section 5, post 1), set the\n   cover photo to the storefront.\n5. **Make the door findable.** The shop is behind another building and people miss it. A sign the road\n   can see, with an arrow: \"Ms. Caramels: sandwiches and bakery, behind [the building in front]. Wed to\n   Fri lunch.\" On the Google listing, check the map pin sits on her door and add a photo of the way in\n   from the street. Every post and listing gives directions by landmark: \"behind [building], back corner\".\n6. **Other listings that still say Tappas:** Visit Vidalia (visitvidaliaga.com lists Tappas and named it in\n   \"Best 5 Locally Owned Restaurants\"), Explore Georgia, Yelp, Tripadvisor. Ask the Vidalia visitors bureau\n   to change its listing; add her shop on Yelp and Tripadvisor; add Bing Places and Apple Maps (both free).\n   Same name, address and phone on every one.\n\n## 4. The message\n\nOne line, everywhere: **\"Still here. Same recipes. New name.\"**\n\nOne action: come in on [open days], or call [phone] to order ahead.\n\nWhat every post may say, because she can stand behind it: very high-quality ingredients; everything made\nfrom scratch; the recipes are the ones people ate at Tappas; open Wednesday to Friday for lunch, pick up\nand to go, a few tables outside; and how to find the door (behind [building], back corner).\n\n## 5. Four weeks of posts (her Facebook page; three a week)\n\nShort videos beat photos where there is footage. She reads and approves all of it before week 1.\n\n**Week 1: \"Yes, she's open\"**\n1. Photo of her at the counter. \"If you have been wondering whether we are still here: we are. Same\n   building, same recipes, new name. [Days, hours]. 200 Broadfoot Blvd.\" (Pin this.)\n2. The story. \"The sandwiches and bread you had at Tappas were [Carmen]'s recipes. When [son] moved, she\n   kept cooking.\" Photo of the two of them if she has one.\n3. If she takes orders: Christmas order post with the last day to order and the phone number.\n\n**Week 2: the favourites**\n4. One Tappas favourite that is still on the menu, close up. \"[Chicken salad on homemade bread]. Still made\n   the same way.\"\n5. 20-second video: bread or cinnamon rolls coming out of the oven. Caption is the hours.\n   Also this week: a 15-second video walking from the road to her door, \"This is how you find us.\"\n   It answers the question that stops people in the parking lot.\n6. \"What do you miss most from Tappas? Tell us and we'll tell you if it's on this week.\" (Answers show\n   what to feature next.)\n\n**Week 3: the bakery side**\n7. The case this morning: one photo, list what is in it.\n8. A whole cake (the Italian cream cake a customer raved about, if she still makes it) and how to order one.\n9. A customer's own words, with their permission.\n\n**Week 4: make it a habit**\n10. This week's hours and one special.\n11. \"Bring someone who has not been in since it was Tappas.\"\n12. Thank-you post: what the month looked like, in her words.\n\n## 6. Beyond her own page\n\n- **Lincoln, as a customer:** one honest post in the Vidalia community Facebook groups and on his own\n  profile, with a photo of what he ate and her hours. A real customer saying \"she is open and it is as good\n  as ever\" is the most believable thing in this plan.\n- **Reviews:** a small card at the register with a QR code to her Google listing: \"Glad you found us? Tell\n  the next person.\" Only real customers, never written for them, nothing offered in return.\n- **Local news:** the story (mother's recipes, son's restaurant, she stayed) is a natural short feature for\n  the Vidalia paper and local radio. She or Lincoln makes the call; agents contact no one.\n- **Vidalia Pro directory:** once her facts are confirmed, add her free listing in her own words.\n- **A simple one-page site** (EasyPeazy) with hours, menu, map and phone, only after week 1 is done and\n  only if she wants one. Google and Facebook matter more for a lunch counter.\n\n## 7. How we will know it worked\n\n- Before starting, write down a normal week: customers per open day and cake orders.\n- For the four weeks, a tally sheet by the register: \"How did you hear we're open?\" (Facebook / Google /\n  a friend / drove by / the paper).\n- After she claims the Google listing it reports calls, direction requests and searches each month.\n- Report real numbers at the end, slow weeks included. Keep what brought people in; drop the rest.\n\n## 8. Sources checked 2026-12-07\n\n- Google Business listings (via OpenSEO): Tappas, cid 7928429595002596471; Ms. CARMELS Bakey and\n  Sandwiches, cid 5304295273431420749.\n- Google results for: ms caramels vidalia ga · tappas vidalia ga · is tappas in vidalia still open ·\n  bakery vidalia ga · sandwich shop vidalia ga.\n- facebook.com/p/Ms-Caramels-61558298758790 (search snippet only) · facebook.com/TappasVidalia (search\n  snippet only) · visitvidaliaga.com/restaurants/tappas · exploregeorgia.org/vidalia/food-drink/bakeries/tappas.\n",
+        "from": "uug-succeed docs/MS_CARAMELS_AWARENESS_CAMPAIGN.md"
+      },
+      "source": "uug-succeed PR #20",
+      "requestedBy": "Claude (Ms. Caramels campaign session)",
+      "verifiedOn": "2026-12-07",
+      "verifiedHow": "2026-12-07: the report link returns 200 and shows her report (fetched live). Lincoln confirmed in person she is open Wed to Fri for lunch. Live Google data via OpenSEO the same day: her listing at 200 Broadfoot Blvd is unclaimed with no hours or reviews; the Tappas listing is marked permanently closed. Exact times, phone and name spelling are still unknown; agents contact no one and Google verifies the owner in person.",
+      "app": "we-succeed",
+      "addedOn": "2026-12-07"
+    },
+    {
+      "id": "groundwork-allow-deep-dive-runner",
+      "title": "Allow deep dive runner",
+      "why": "The Deep dives screen now takes a business and waits for an agent to make its report. Nothing works that line on a timer, because an agent may not set up a recurring task without your yes. Until you say yes, a business you add waits until you ask an agent to work the line.",
+      "steps": [
+        "Decide: may a scheduled task check the deep dive line every four hours and make the reports? It only spends lookup credits when you have added a business (about 25 to 60 credits each; 7,900 left today).",
+        "If yes: tell any Claude session 'yes, create the Groundwork deep dive runner'. It creates the task from docs/DEEP_DIVE_AGENT.md in the groundwork repo and runs it once to prove it.",
+        "If no: tell it so; reports are then made only when you ask an agent to work the line."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://groundwork.unitedundergod.org/desk/deep-dives",
+      "source": "groundwork PR #7, #8",
+      "requestedBy": "Claude (Ms. Caramels campaign session)",
+      "verifiedOn": "2026-12-07",
+      "verifiedHow": "2026-12-07: creating the scheduled task was refused in this session (recurring task needs the owner's own ask). The line works: job job-a1c2e3f4a5b6 was worked by hand from the written instruction and its report dd-4e7a91c03b5d returns 200 on the live site. /api/deep-dives answers 401 signed out, so the screen is deployed. OpenSEO shows 7,966 credits. The screen itself needs the owner's sign-in, w",
+      "app": "groundwork",
+      "addedOn": "2026-12-07"
+    },
+    {
+      "id": "kevin-handyman-report-visit",
+      "title": "Kevin's handyman business: show him his report and help him get on Google Maps",
+      "why": "His report is ready. Google shows no listing for his business, so people searching 'handyman Vidalia GA' see three other handymen on the map, and his request page at handyman.vidalia.pro has had no real requests since it went up on November 5. Only he can create his Google listing.",
+      "steps": [
+        "Show Kevin his report: https://groundwork.unitedundergod.org/deep-dive/dd-7c2e91b4a6f0 and ask if he wants the help.",
+        "With him, on his phone: open business.google.com, add the business, choose that he goes to his customers (no street address shown), pick the towns he covers, and finish Google's owner check.",
+        "Get from him: the business name as he wants it shown, the phone number for customers, and 10 photos of finished jobs (before and after).",
+        "Send those to a Claude session. It fills in his listing text and puts his real photos on handyman.vidalia.pro in place of the stock ones."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://groundwork.unitedundergod.org/deep-dive/dd-7c2e91b4a6f0",
+      "source": "groundwork PR #11",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-07",
+      "verifiedHow": "2026-12-07: Google listing lookup for the name returned none; searches for handyman Vidalia GA and handyman near Lyons GA showed other businesses; operate_leads has one request for the handyman site and it is a test; report page built from those lookups.",
+      "app": "groundwork",
+      "addedOn": "2026-12-07"
+    },
+    {
+      "id": "local-beef-club-read-and-approve-the-local-beef-club-seller-terms-and-set-the-co",
+      "title": "Read and approve the Local Beef Club seller terms and set the commission",
+      "why": "The sale is now built in the app but closed. No rancher can be sent a seller page until you approve the terms he accepts. They are a plain-language draft written by an agent, not a lawyer; they say the rancher is the seller, the Club never owns meat or holds money, and the Club earns a commission (the app defaults to 10 percent).",
+      "steps": [
+        "Read the eight terms in the attached doc (same text as src/lib/terms.ts in local-beef-club).",
+        "Decide the commission percent, and whether you want a lawyer to read the terms first. Tell an agent any wording or percent changes.",
+        "When you are happy, sign in at https://beef.unitedundergod.org/desk and tick 'Seller terms approved' under 'Before the first sale'."
+      ],
+      "kind": "decision",
+      "priority": "blocker",
+      "status": "done",
+      "link": "https://beef.unitedundergod.org/desk",
+      "source": "local-beef-club PR #7",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-07",
+      "verifiedHow": "2026-12-07: PR #7 merged and deployed; live /api/rancher refuses until the seller_terms gate is ticked (tested with test rows, then removed); lbc_gates all false in the database; /desk returns 200.",
+      "app": "local-beef-club",
+      "addedOn": "2026-12-07",
+      "doc": {
+        "title": "Seller terms (draft)",
+        "text": "# Local Beef Club seller terms (draft, 2026-12-07)\n\nWhat a rancher accepts on his private seller page. Draft until you approve it. Commission in the app defaults to 10%.\n\n1. **You are the seller.** You sell your meat to the buyer. Local Beef Club finds the buyers, takes the orders and keeps the records. The Club never owns the animal or the meat and never holds your money.\n\n2. **Your animal, inspected processing.** You own the animal until it is slaughtered. It is slaughtered, cut, packed and labeled at a state or federally inspected plant, and every package carries the inspection mark. Meat processed any other way cannot be sold through the Club.\n\n3. **Where it can be sold.** Meat from a Georgia state-inspected plant is sold only to buyers in Georgia. Meat with the federal mark can be sold in other states.\n\n4. **What we say about your farm.** The site says only what you have confirmed in writing about how you raise your animals. You tell us if anything changes.\n\n5. **Price and the Club's commission.** You and the Club agree the price of each animal's boxes before buyers are asked to pay. The Club's commission is a percentage of each sale, agreed in writing before the first order. When a buyer pays by card, the money goes to your own Stripe account and the commission is taken out of that payment. When a buyer pays you directly, the Club sends you an invoice for the commission.\n\n6. **Problems, refunds and recalls.** If a buyer has a problem with the meat, you and the Club work it out with the buyer, and a refund comes from the seller. If the plant or the state recalls a lot, you and the plant handle the recall and the Club gives you the buyer list for that lot the same day.\n\n7. **Pickup.** Buyers pick up their boxes at the plant, by name and ticket number, unless a delivery has been agreed with someone licensed to make it.\n\n8. **Ending this.** Either of us can stop at any time. Orders already paid are still filled.\n\n",
+        "from": "local-beef-club src/lib/terms.ts"
+      }
+    },
+    {
+      "id": "local-beef-club-decide-the-stripe-account-for-local-beef-club-card-payments-and-",
+      "title": "Decide the Stripe account for Local Beef Club card payments and turn on Connect",
+      "why": "Card payment is built so the buyer's money goes straight to the rancher's own Stripe account and the Club's commission comes out of it. It needs a Stripe account in the Club's business name with Connect turned on. Not urgent: without it buyers pay the rancher by check or cash and you record it on the desk. It has never been run against Stripe, so an agent must test it with test keys before it opens.",
+      "steps": [
+        "After the business and bank account exist, open a Stripe account in the business name (or say which existing account to use).",
+        "In that account open Connect and turn it on (platform profile: buyers pay the seller, platform takes a fee).",
+        "Tell an agent it is ready. The agent adds the keys to Vercel, tests with test keys on a preview, and only then asks you to tick 'Card payments set up' on the desk."
+      ],
+      "kind": "account",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://dashboard.stripe.com/connect",
+      "source": "local-beef-club PR #7",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-07",
+      "verifiedHow": "2026-12-07: Vercel project local-beef-club has no STRIPE_SECRET_KEY (env list read today); live /api/stripe/webhook returns 400 without a secret; ticket page falls back to pay-the-rancher when cards are closed (tested).",
+      "app": "local-beef-club",
+      "addedOn": "2026-12-07"
+    },
+    {
+      "id": "laser-engrave-market-decide-get-a-free-ein-or-wait-for-the-new-company",
+      "title": "Decide: get a free EIN now, or wait for the new company",
+      "why": "An EIN goes on a W-9 in place of your Social Security number, so customers who ask for a W-9 never see your SSN. The IRS issues one free online. Your new company in the new year will get its own EIN, so this is only worth doing if more customers ask for a W-9 before then.",
+      "steps": [
+        "If you want one now: open the IRS page below and apply online as a sole proprietor (free).",
+        "Fill in a new W-9 with the EIN. Then you can upload it in Admin under 'Customers who pay by check'.",
+        "If you would rather wait, dismiss this and email your W-9 directly to anyone who asks until the new company's EIN arrives."
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
+      "source": "LaserEngraving PR #229",
+      "requestedBy": "Claude (LaserEngraving session)",
+      "verifiedOn": "2026-12-07",
+      "verifiedHow": "The IRS page opened (HTTP 200) and says the online application is free. The admin upload box (LaserEngraving #229, live) now asks for a W-9 with an EIN.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-07"
+    },
+    {
+      "id": "laser-engrave-market-country-kottage-website-get-the-owner-s-details-so-we-can-h",
+      "title": "Country Kottage website: get the owner's details so we can hand it over",
+      "why": "A preview of the Country Kottage website is live at countrykottage.easypeazy.site (free first year). It is built on a holding account with no real contact email, and has stock photos and no store hours. Before we hand it to the store, it needs their real details. Only you are talking with the store.",
+      "steps": [
+        "Open https://countrykottage.easypeazy.site and look it over (desktop and phone).",
+        "Ask the store for: the email the owner wants to log in with (it is also shown on the site), their store hours, and a few photos of the shop and their products.",
+        "Ask what they want to charge for the engraved boards (the site shows no prices yet), and decide UGA/GT licensed marks vs. fan designs.",
+        "Send those details in chat. An agent will add them, then transfer the site to the owner's email."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://countrykottage.easypeazy.site/",
+      "source": "Country Kottage preview build, 2026-12-08",
+      "requestedBy": "Claude (LaserEngraving session)",
+      "verifiedOn": "2026-12-08",
+      "verifiedHow": "Built and opened the site live 2026-12-08: home, In the Store, Engraved Boards and Contact pages load at desktop and phone width; no email shown; phone and address are the store's own from their Facebook page.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-08"
+    },
+    {
+      "id": "churchconnect-add-4-email-records-for-hello-churchconnect-cloud-in-cloudflare",
+      "title": "Add 4 email records for hello.churchconnect.cloud in Cloudflare",
+      "why": "Church outreach (buying program + directory listing check) will send from hello.churchconnect.cloud so a spam report can't hurt ChurchConnect's sign-up and password emails. Resend has the subdomain ready; it needs these DNS records, and the churchconnect.cloud zone is in a Cloudflare account agents can't reach.",
+      "steps": [
+        "Sign in at dash.cloudflare.com, open churchconnect.cloud (nameservers aida / donald), then DNS > Records > Add record, set each one to DNS only (grey cloud).",
+        "TXT  name: resend._domainkey.hello  content: p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCbtwrUMusAHPsjjWG11IttyA65kjn8c053vQnEgcBzsiNbngyp0np7lWdQ+YpcFmubtqU3Xgnr4EZ2Gn83TLQ/xKo0vAox8zDIDWfC/bEPNeP7OzXkZHZohTjCDAQGkn+JB1gOIwlnVYsAgPss/dXngbBpZFoiSj2lhIa7OZgBYQIDAQAB",
+        "MX  name: send.hello  mail server: feedback-smtp.us-east-1.amazonses.com  priority: 10",
+        "TXT  name: send.hello  content: v=spf1 include:amazonses.com ~all",
+        "CNAME  name: rsend.hello  target: send.forge.rmta.net",
+        "Say done in the chat; an agent clicks Verify in Resend and confirms."
+      ],
+      "kind": "account",
+      "priority": "blocker",
+      "status": "done",
+      "link": "https://dash.cloudflare.com/",
+      "source": "Church buying + directory outreach 2026-12-08",
+      "requestedBy": "Claude Code (ChurchConnect outreach session)",
+      "verifiedOn": "2026-12-08",
+      "verifiedHow": "2026-12-08: created hello.churchconnect.cloud in Resend (status not_started) and copied its four records above exactly. churchconnect.cloud's nameservers are aida/donald.ns.cloudflare.com (RDAP); no agent holds a Cloudflare token for that zone (ChurchConnect has no Cloudflare integration; the Nov 19 outage also needed Lincoln). None of the four names exist yet, so adding them can't overwrite anyth",
+      "app": "churchconnect",
+      "addedOn": "2026-12-08"
+    },
+    {
+      "id": "laser-engrave-market-cut-the-joint-test-comb-on-the-p2s-and-tell-me-which-slot-g",
+      "title": "Cut the joint test comb on the P2S and tell me which slot grips",
+      "why": "The new 3D lampshade files are checked on screen but nothing has been cut. The comb tells us the slot size that grips your plywood, so the lampshade fits the first time.",
+      "steps": [
+        "Open the Claude chat at the link and download joint-calibration.svg from the files Claude sent there.",
+        "Measure your 3 mm plywood with calipers and write the number down.",
+        "Import the file into xTool Creative Space. Set red lines to cut and blue lines to score. Turn any kerf offset off.",
+        "Cut it. Measure the scored bar in the middle: it should be 50 mm.",
+        "Push an offcut of the same sheet into each slot. Find the one that holds firmly without forcing.",
+        "Tell Claude three things in that chat: the sheet thickness, the bar length, and the number under the slot that grips."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "done",
+      "link": "https://claude.ai/code/session_01JiHrgEeZPzvk6376fa4JGJ",
+      "source": "LaserEngraving PR #234",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-09",
+      "verifiedHow": "2026-12-09: joint-calibration.svg was delivered as a file in this chat (delivery confirmed by the tool); rendered it and confirmed 15 labelled slots 2.50-3.20 mm and a 50 mm bar; cutting wood is a hand step no agent can do. Import into xTool Creative Space not tested.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-09"
+    },
+    {
+      "id": "laser-engrave-market-measure-the-umbrella-pole-at-the-restaurant-so-the-tree-fit",
+      "title": "Measure the umbrella pole at the restaurant so the tree fits round it",
+      "why": "The Christmas tree that closes round a patio umbrella pole is drawn for a 38 mm (1.5 in) pole. If the real pole is a different size the hole is wrong.",
+      "steps": [
+        "At the restaurant, measure the pole's width where it comes out of the table (calipers or a tape across it).",
+        "Note anything on the pole in the first 16 inches above the table: a crank, a tilt joint, a collar.",
+        "Tell Claude the width and what is on the pole; the tree is redrawn to fit in a minute."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving PR #234",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-09",
+      "verifiedHow": "Ran poletree.py today at pole widths 32, 38, 48 and 51 mm; each passes its checks, so only the real measurement is missing. No agent can measure the pole.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-09"
+    },
+    {
+      "id": "laser-engrave-market-measure-your-led-channel-so-the-swirl-lamp-s-hole-fits-it",
+      "title": "Measure your LED channel so the swirl lamp's hole fits it",
+      "why": "The swirl lamp holds the LED channel in a hole through every slice. I guessed 17.5 mm wide by 8 mm deep; if yours differs it will be loose or will not go in.",
+      "steps": [
+        "Measure the channel across its lit face and front to back, in mm, and tell Claude both numbers and how many channels you want in the lamp (1 lights one side, 3 lights all round)."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving PR #234",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-09",
+      "verifiedHow": "Read swirllamp.py on the PR branch today: the channel hole is drawn from --channel, default 17.5 x 8, and no measurement of the owner's channel exists in the repo or chat",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-09"
+    },
+    {
+      "id": "easypeazy-ms-caramels-website-ask-her-five-things-so-it-can-be-built",
+      "title": "Ms. Caramels website: ask her five things so it can be built",
+      "why": "You asked for a site with a menu she can change, order-ahead pick-up, online payment and a photo library. Three of those depend on answers only she has. Nothing is built until she says she wants it.",
+      "steps": [
+        "Ask which register she uses at the counter (Square, Clover, Toast, a plain cash drawer?). Take a photo of the screen or card reader. This decides whether stock can be shared with the website.",
+        "Ask how she wants to be paid for orders placed ahead: at pick-up, or online before. If online, does she already have Square, Venmo, Cash App or PayPal?",
+        "Ask what people may order ahead (cinnamon rolls by the dozen, whole cakes, trays, bread), how much notice she needs, the earliest pick-up time, and the most she can make for one morning.",
+        "Ask who will change the menu and soup of the day each morning, and whether they would do it from a phone.",
+        "Get the menu with prices (a photo of the board is enough) and the name spelled her way.",
+        "Send the answers to a Claude session. It builds the site on Easy Peazy at mscaramels.vidalia.pro, which costs nothing."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://groundwork.unitedundergod.org/deep-dive/dd-8b510c170b2c",
+      "source": "chat request 2026-12-10; uug-succeed docs/MS_CARAMELS_AWARENESS_CAMPAIGN.md",
+      "requestedBy": "Claude (Ms. Caramels website session)",
+      "verifiedOn": "2026-12-10",
+      "verifiedHow": "2026-12-10: her report link returns 200. ai-website.design/api/health?zone=vidalia.pro shows the zone found and active, so a vidalia.pro address can be attached today. Read easypeazy backend commerce.py (menu items with a pay button to her own Venmo, Cash App, Square or PayPal), updates.py (post from a phone) and ai-website-design ImagePicker and images route (photo upload). No scheduled pick-up o",
+      "app": "easy-peasy-website",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "id": "easypeazy-decide-buy-vidalia-best-for-restaurants-and-best-of-places",
+      "title": "Decide: buy vidalia.best for restaurants and best-of places?",
+      "why": "You asked for one domain to offer addresses from for restaurants and special places. vidalia.pro already does this for trades and works today, so this is optional. It costs money, so it is your call.",
+      "steps": [
+        "Decide yes or no. vidalia.best is free to register at 20 dollars a year, the same price every year. Addresses would read mscaramels.vidalia.best.",
+        "Other names open today: vidalia.place 27.99 a year; eatvidalia.com 11.90 a year; vidalia.cafe 7.99 first year then 42; vidalia.kitchen 14.99 then 61. Taken: vidalia.menu, vidalia.restaurant, bestofvidalia.com.",
+        "If yes: buy it at Spaceship and set its nameservers to melinda.ns.cloudflare.com and chance.ns.cloudflare.com, the same as vidalia.pro.",
+        "Tell any Claude session it is bought. It adds the domain to the shared list so sites can use it."
+      ],
+      "kind": "money",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://www.spaceship.com/domain-search/?query=vidalia.best&tab=domains",
+      "source": "chat request 2026-12-10",
+      "requestedBy": "Claude (Ms. Caramels website session)",
+      "verifiedOn": "2026-12-10",
+      "verifiedHow": "2026-12-10: Vercel registry lookup shows vidalia.best, vidalia.place, vidalia.cafe, vidalia.kitchen and eatvidalia.com available and vidalia.menu, vidalia.restaurant and bestofvidalia.com taken; prices are Vercel's and Spaceship's may differ. Nameservers copied from LPL HANDOFF_SHARED_DOMAIN_DNS.md. The Spaceship link answers this container with a bot check (403), so it was not seen open; it is Sp",
+      "app": "easy-peasy-website",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "id": "jeep-meetup-sign-in-as-the-jeep-club-organizer-and-set-the-first-meetup",
+      "title": "Sign in as the Jeep club organizer and set the first meetup",
+      "why": "The club site is live but has no organizer account and no meetup yet. Your address is the only one that can become the first organizer, and it does so through an emailed link, so no agent can do it.",
+      "steps": [
+        "Open the link and enter lincoln@unitedundergod.org, then tap Email me a link.",
+        "Open the email from South Georgia Jeep Meetup, tap the link, enter your name and choose a password. You land on the Organizer desk.",
+        "Tap Set a meetup, fill in what, when, where and the ZIP code of the place, and publish it.",
+        "Open My garage, add your ZIP code, your Jeep and a photo so the Lineup is not empty when you share the site.",
+        "Optional: once a helper has joined, tap Make organizer beside their name on the Organizer desk."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://jeepmeetup.unitedundergod.org/reset",
+      "source": "jeep-meetup PR #1",
+      "requestedBy": "Claude (Jeep Meetup session)",
+      "verifiedOn": "2026-12-10",
+      "verifiedHow": "2026-12-10: https://jeepmeetup.unitedundergod.org/reset answers 200 and /api/health reports email true; two club emails to the owner address show status sent in jm_sends; the owner first-sign-in path (reset link creates the organizer account, lands on /organize, Set a meetup publishes) was walked in a browser against a local copy of the same code. jm_members is empty, so no organizer exists yet.",
+      "app": "jeep-meetup",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "id": "jeep-meetup-create-a-private-photo-store-for-the-jeep-club-in-vercel",
+      "title": "Create a private photo store for the Jeep club in Vercel",
+      "why": "Vercel refused to let an agent create the store (403 forbidden). Until it exists, members' Jeep photos are kept in the shared database under a 120 MB cap, about 300 photos. Past that, uploads say the photo space is full.",
+      "steps": [
+        "Open the link (project jeep-meetup, Storage tab) and choose Create Database, then Blob.",
+        "Name it jeep-meetup-photos, set access to Private, region Washington D.C. (iad1), and create it.",
+        "Connect it to the jeep-meetup project for Production. Vercel adds BLOB_READ_WRITE_TOKEN by itself.",
+        "Tell any Claude session it is done. It redeploys, checks a photo upload, and removes the PHOTOS_IN_DB_MB stopgap."
+      ],
+      "kind": "account",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://vercel.com/life-produces-life/jeep-meetup/stores",
+      "source": "jeep-meetup PR #1",
+      "requestedBy": "Claude (Jeep Meetup session)",
+      "verifiedOn": "2026-12-10",
+      "verifiedHow": "2026-12-10: Vercel API POST /storage/stores/blob for team life-produces-life returned 403 forbidden to the agent connection; project jeep-meetup (prj_PAE3grRxKqsf0a964IvPQAxZxNCk) exists and has no BLOB_READ_WRITE_TOKEN; live /api/health reports photos true through PHOTOS_IN_DB_MB=120 and a live upload and delete was walked in a browser. Existing photos keep working after the store is connected be",
+      "app": "jeep-meetup",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "id": "jeep-meetup-decide-the-jeep-club-s-name-address-and-how-it-ties-to-united-under-",
+      "title": "Decide: the Jeep club's name, address and how it ties to United Under God",
+      "why": "I chose sensible defaults so the site could go live. These three are yours to change: they are product direction and one costs money.",
+      "steps": [
+        "Address: it is live at jeepmeetup.unitedundergod.org. If you want its own name (for stickers and duck tags), pick one and say so; a .com is about 12 dollars a year. Not checked: which names are free.",
+        "Name and logo: the site says South Georgia Jeep Meetup and uses your badge and duck. Jeep and the seven-slot grille are Stellantis trademarks; owners clubs commonly use the word, and the footer says the club is not affiliated. Say if you want a version of the logo without the grille.",
+        "United Under God: apart from the web address, the site does not mention it or any ministry today; it reads as a plain local club. Say if you want a line or link about who runs it and why.",
+        "Tell any Claude session your answers. No answer means the defaults stay."
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://jeepmeetup.unitedundergod.org/",
+      "source": "jeep-meetup PR #1",
+      "requestedBy": "Claude (Jeep Meetup session)",
+      "verifiedOn": "2026-12-10",
+      "verifiedHow": "2026-12-10: https://jeepmeetup.unitedundergod.org answers 200 and shows the badge, the duck and the footer line Not affiliated with or endorsed by Jeep or Stellantis; a search of the site's source finds United Under God only inside web addresses (the site's own and the JeepFix link), never as words on a page. Domain availability and prices were not looked up, and the step says so.",
+      "app": "jeep-meetup",
+      "addedOn": "2026-12-10"
     }
   ]
 }

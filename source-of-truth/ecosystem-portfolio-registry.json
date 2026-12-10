@@ -1,31 +1,31 @@
 {
   "kind": "app_portfolio_registry",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T00:00:00.000Z",
+  "generatedAt": "2026-11-04T18:40:00.000Z",
   "owner": "Lincoln",
   "summary": {
-    "totalApps": 48,
+    "totalApps": 49,
     "reviewReadyApps": 0,
-    "productionLiveApps": 37,
+    "productionLiveApps": 38,
     "blockedApps": 11,
     "byDeploymentState": {
-      "production_live": 37,
+      "production_live": 38,
       "production_blocked": 11
     },
     "byBuildState": {
-      "ready_for_vnext": 34,
+      "ready_for_vnext": 35,
       "review_blocked": 1,
       "ready_for_build": 1,
       "planned": 12
     },
     "nextSafeActions": {
-      "create_vnext_packet": 34,
+      "create_vnext_packet": 35,
       "stop_for_owner_approval": 2,
       "create_implementation_issue": 1,
       "create_planning_issue": 11
     },
     "byUrlStatus": {
-      "live": 37,
+      "live": 38,
       "awaiting_url": 8,
       "deployed_awaiting_domain": 1,
       "domain_owned_not_serving": 2
@@ -1771,6 +1771,49 @@
         "https://groundwork.unitedundergod.org/api/health"
       ],
       "lastUpdated": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "name": "South Georgia Jeep Meetup",
+      "slug": "jeep-meetup",
+      "reviewUrl": "https://jeepmeetup.unitedundergod.org",
+      "productionUrl": "https://jeepmeetup.unitedundergod.org",
+      "currentVersion": "production",
+      "deploymentState": "production_live",
+      "buildState": "ready_for_vnext",
+      "nextSafeAction": "create_vnext_packet",
+      "domain": {
+        "intendedDomain": "jeepmeetup.unitedundergod.org",
+        "urlStatus": "live",
+        "servingUrl": "https://jeepmeetup.unitedundergod.org",
+        "nextStep": "None — live. Photos sit in the database under a 120 MB cap until the owner connects a private Blob store (owner task).",
+        "note": "Free local Jeep club: members join with a ZIP (no street address), add Jeeps and photos, choose who sees them, and get one invite email when a meetup is set inside their own distance; organizers set meetups and work Jeep Day requests. Built from the Commons base and its event sign-ups block plus Operate's private-photo pattern. Repo lincolnnunnally/jeep-meetup, Vercel project jeep-meetup, schema jeepmeetup on LPL Supabase.",
+        "factsFrom": "verified-2026-12-10"
+      },
+      "sourceOfTruthFiles": [
+        "lincolnnunnally/jeep-meetup:README.md",
+        "lincolnnunnally/jeep-meetup:docs/DEPLOY.md"
+      ],
+      "linkedIssues": [],
+      "linkedPRs": [
+        {
+          "number": 1,
+          "title": "Build the club site: garage, Lineup, meetups, invites and Jeep Days",
+          "url": "https://github.com/lincolnnunnally/jeep-meetup/pull/1",
+          "state": "merged"
+        },
+        {
+          "number": 2,
+          "title": "Never let a shared cache hold a member's photo",
+          "url": "https://github.com/lincolnnunnally/jeep-meetup/pull/2",
+          "state": "merged"
+        }
+      ],
+      "blockers": [],
+      "evidenceLinks": [
+        "https://jeepmeetup.unitedundergod.org",
+        "https://jeepmeetup.unitedundergod.org/api/health"
+      ],
+      "lastUpdated": "2026-12-10T22:00:00.000Z"
     },
     {
       "name": "Sanctuary AVL",

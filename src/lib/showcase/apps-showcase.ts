@@ -343,6 +343,14 @@ const DISPLAY: Record<string, DisplayMeta> = {
     group: "Church & community",
     liveUrl: "https://sanctuaryavl.unitedundergod.org"
   },
+  "jeep-meetup": {
+    publicName: "South Georgia Jeep Meetup",
+    // Condensed from the app's own live site description (2026-12-10).
+    tagline:
+      "A free club for Jeep owners across South Georgia — add your Jeep, see who's nearby, and get invited to meetups, trail rides, and Jeep Days.",
+    group: "Church & community",
+    liveUrl: "https://jeepmeetup.unitedundergod.org"
+  },
   selah: {
     publicName: "Selah",
     tagline: "A cinematic mind-movie studio for the futures you are hoping for.",
