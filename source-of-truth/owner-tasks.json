@@ -4057,6 +4057,50 @@
       "verifiedHow": "Read swirllamp.py on the PR branch today: the channel hole is drawn from --channel, default 17.5 x 8, and no measurement of the owner's channel exists in the repo or chat",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-09"
+    },
+    {
+      "id": "easypeazy-ms-caramels-website-ask-her-five-things-so-it-can-be-built",
+      "title": "Ms. Caramels website: ask her five things so it can be built",
+      "why": "You asked for a site with a menu she can change, order-ahead pick-up, online payment and a photo library. Three of those depend on answers only she has. Nothing is built until she says she wants it.",
+      "steps": [
+        "Ask which register she uses at the counter (Square, Clover, Toast, a plain cash drawer?). Take a photo of the screen or card reader. This decides whether stock can be shared with the website.",
+        "Ask how she wants to be paid for orders placed ahead: at pick-up, or online before. If online, does she already have Square, Venmo, Cash App or PayPal?",
+        "Ask what people may order ahead (cinnamon rolls by the dozen, whole cakes, trays, bread), how much notice she needs, the earliest pick-up time, and the most she can make for one morning.",
+        "Ask who will change the menu and soup of the day each morning, and whether they would do it from a phone.",
+        "Get the menu with prices (a photo of the board is enough) and the name spelled her way.",
+        "Send the answers to a Claude session. It builds the site on Easy Peazy at mscaramels.vidalia.pro, which costs nothing."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://groundwork.unitedundergod.org/deep-dive/dd-8b510c170b2c",
+      "source": "chat request 2026-12-10; uug-succeed docs/MS_CARAMELS_AWARENESS_CAMPAIGN.md",
+      "requestedBy": "Claude (Ms. Caramels website session)",
+      "verifiedOn": "2026-12-10",
+      "verifiedHow": "2026-12-10: her report link returns 200. ai-website.design/api/health?zone=vidalia.pro shows the zone found and active, so a vidalia.pro address can be attached today. Read easypeazy backend commerce.py (menu items with a pay button to her own Venmo, Cash App, Square or PayPal), updates.py (post from a phone) and ai-website-design ImagePicker and images route (photo upload). No scheduled pick-up o",
+      "app": "easypeazy",
+      "addedOn": "2026-12-10"
+    },
+    {
+      "id": "easypeazy-decide-buy-vidalia-best-for-restaurants-and-best-of-places",
+      "title": "Decide: buy vidalia.best for restaurants and best-of places?",
+      "why": "You asked for one domain to offer addresses from for restaurants and special places. vidalia.pro already does this for trades and works today, so this is optional. It costs money, so it is your call.",
+      "steps": [
+        "Decide yes or no. vidalia.best is free to register at 20 dollars a year, the same price every year. Addresses would read mscaramels.vidalia.best.",
+        "Other names open today: vidalia.place 27.99 a year; eatvidalia.com 11.90 a year; vidalia.cafe 7.99 first year then 42; vidalia.kitchen 14.99 then 61. Taken: vidalia.menu, vidalia.restaurant, bestofvidalia.com.",
+        "If yes: buy it at Spaceship and set its nameservers to melinda.ns.cloudflare.com and chance.ns.cloudflare.com, the same as vidalia.pro.",
+        "Tell any Claude session it is bought. It adds the domain to the shared list so sites can use it."
+      ],
+      "kind": "money",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://www.spaceship.com/domain-search/?query=vidalia.best&tab=domains",
+      "source": "chat request 2026-12-10",
+      "requestedBy": "Claude (Ms. Caramels website session)",
+      "verifiedOn": "2026-12-10",
+      "verifiedHow": "2026-12-10: Vercel registry lookup shows vidalia.best, vidalia.place, vidalia.cafe, vidalia.kitchen and eatvidalia.com available and vidalia.menu, vidalia.restaurant and bestofvidalia.com taken; prices are Vercel's and Spaceship's may differ. Nameservers copied from LPL HANDOFF_SHARED_DOMAIN_DNS.md. The Spaceship link answers this container with a bot check (403), so it was not seen open; it is Sp",
+      "app": "easypeazy",
+      "addedOn": "2026-12-10"
     }
   ]
 }
