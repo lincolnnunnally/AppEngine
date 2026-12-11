@@ -79,7 +79,7 @@ Rule 3 rules out OpenRouter and gateways. Rule 4 rules out Gemini's free tier fo
 
 ## Evidence (2026-12-11)
 
-- Kindred: every AI call failed from 2026-12-01 with `404 model: claude-sonnet-4-5-20250929`. The id was
+- Kindred: every logged AI call in December 2026 failed with `404 model: claude-sonnet-4-5-20250929`. The id was
   written at 13 call sites. Fixed in the wrapper (Kindred-Connection #18, aligned-souls #11).
 - ChurchConnect `cc_ai_usage`: about 460 calls since July, cost guessed from character counts, no
   provider or model recorded.
