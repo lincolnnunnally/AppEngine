@@ -4178,7 +4178,7 @@
       ],
       "kind": "money",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": "https://claude.ai/artifact/2TrqdgwTsPEgCqhRg6YLjf",
       "source": "lincolnnunnally/LaserEngraving#234",
       "requestedBy": "Claude Code",
@@ -4186,6 +4186,26 @@
       "verifiedHow": "Ran scripts/fabrication/book.py on 2026-12-10: 12 pages, 7 mm ring holes, report says 36 mm stack at 3 mm a page. No agent can buy rings or know which woods are in stock.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-10"
+    },
+    {
+      "id": "laser-engrave-market-cut-the-wooden-book-spine-and-one-sample-page-and-tell-clau",
+      "title": "Cut the wooden book spine and one sample page, and tell Claude which woods to make pages for",
+      "why": "The sample book now binds with an all-wood spine (three open rings, two glued strips, a sliding key), so no rings need buying. It passed the computer checks but has never been cut. Each wood you stock gets its own page with its name engraved.",
+      "steps": [
+        "Open the workshop page, pick 'Sample book spine', and cut its one sheet on your 2.8 mm board; glue the two spine strips together and press in the three rings.",
+        "Cut the 'wood' page, thread it on, and check three things: the page turns all the way round the rings, the rings do not snap, and the key slides in and holds.",
+        "Tell Claude what happened, plus the woods you want in the book (name and thickness of each) and any pages to add or drop."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://claude.ai/artifact/2TrqdgwTsPEgCqhRg6YLjf",
+      "source": "lincolnnunnally/LaserEngraving#236",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-11",
+      "verifiedHow": "Ran scripts/fabrication/bookspine.py at 2.8 mm / 0.2 fit on 2026-12-11: 6 solids, 0 overlaps, one sheet, no problems; book.py pages pass with the matching 10 mm holes. Workshop page republished with the spine. No agent can cut wood or know which woods are in stock.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-11"
     }
   ]
 }
