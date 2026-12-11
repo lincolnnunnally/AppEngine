@@ -4206,6 +4206,26 @@
       "verifiedHow": "Ran scripts/fabrication/bookspine.py at 2.8 mm / 0.2 fit on 2026-12-11: 6 solids, 0 overlaps, one sheet, no problems; book.py pages pass with the matching 10 mm holes. Workshop page republished with the spine. No agent can cut wood or know which woods are in stock.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-11"
+    },
+    {
+      "id": "united-under-god-pick-the-first-two-vidalia-meetups-date-place-host",
+      "title": "Pick the first two Vidalia meetups (date, place, host)",
+      "why": "Meetups are built (unitedundergod.org/meetups): people near each other say they are in, and at two the desk emails you. The first gatherings need a real date and place so the page can name them and invites can go to Vidalia churches.",
+      "steps": [
+        "Pick a date, time and place for a first Coffee & connect in Vidalia (a coffee shop works).",
+        "Pick a date, place and project for a first Serve day (a cleanup, a repair, or a pantry shift).",
+        "Say who hosts each: you, or a partner church. Reply in the session with the four answers and the agent posts them and invites the churches."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://www.unitedundergod.org/meetups",
+      "source": "united-under-god PR #83",
+      "requestedBy": "Claude (United Under God session)",
+      "verifiedOn": "2026-12-11",
+      "verifiedHow": "PR #83 adds /meetups on the pastor fellowship engine (threshold 2), tested locally: a one-on-one sign-up confirms. No meetup has a date yet; uug_fellowship_interest has 0 rows and Commons /api/public/events returns 0 events (checked 2026-12-11).",
+      "app": "united-under-god",
+      "addedOn": "2026-12-11"
     }
   ]
 }
