@@ -4226,6 +4226,26 @@
       "verifiedHow": "PR #83 adds /meetups on the pastor fellowship engine (threshold 2), tested locally: a one-on-one sign-up confirms. No meetup has a date yet; uug_fellowship_interest has 0 rows and Commons /api/public/events returns 0 events (checked 2026-12-11).",
       "app": "united-under-god",
       "addedOn": "2026-12-11"
+    },
+    {
+      "id": "united-under-god-vendor-vetting-set-the-price-bar-and-decide-on-the-two-pending-",
+      "title": "Vendor vetting: set the price bar, and decide on the two pending vendors",
+      "why": "Two vendors signed up and are pending. Nothing today requires a program price to beat what a church can get on its own, and the ranking compares a vendor only with other quotes, so a lone vendor at retail scores as the best price while the program takes a 10% rebate.",
+      "steps": [
+        "Set the bar: how far below the best public price a program price must be (for example at least 10% below the manufacturer's own store), or what it must add instead.",
+        "WeDominate (AI phone answering, $229/$449 a month): its website was registered on Dec 10, 3.5 hours before it signed up, with no reviews found. Recommendation: decline for now.",
+        "Vivid Data Group (envelope and label printers, in business online since 2011): lists the Printronix LP654C at $1,149 while Printronix's own store sells it at $899. Recommendation: ask for program prices below the public price before approving."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://www.unitedundergod.org/buying/desk",
+      "source": "united-under-god vendor review 2026-12-11",
+      "requestedBy": "Claude (United Under God session)",
+      "verifiedOn": "2026-12-11",
+      "verifiedHow": "source_vendors has exactly two non-test vendors, both status pending (checked 2026-12-11). RDAP: wedominateai.com registered 2026-12-10T22:09Z; the sign-up was 2026-12-11T01:45Z. vividdatagroup.com registered 2011. Printronix store lists LP654C at $899; Vivid lists $1,149. vendor-terms.ts has the honor-the-price line and the 10% rebate, and no price-versus-public rule.",
+      "app": "united-under-god",
+      "addedOn": "2026-12-11"
     }
   ]
 }
