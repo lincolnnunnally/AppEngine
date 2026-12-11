@@ -89,6 +89,14 @@ ChurchConnect, Operate (charity), Live on Mission, Kindred and Rally is Commons 
 Neighborly reads every verified town's events from Commons `GET /api/public/events`. Reuse this shape;
 do not build another sign-up sheet.
 
+## AI calls (2026-12-11)
+
+Any feature that calls a model follows `source-of-truth/ai-runtime-standard.md`: one wrapper per app,
+the model id in one place, direct provider keys, the provider chosen by how personal the text is, a
+limit on open routes, and a real usage log. For storing and reusing what AI wrote, the block is
+ChurchConnect's Content Hub (`docs/CONTENT_HUB_ARCHITECTURE.md`). Do not build a second library or a
+shared response cache.
+
 ## Each block records
 
 - `slug`, `name`, `category`, `purpose`
