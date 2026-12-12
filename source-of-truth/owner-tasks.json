@@ -4307,6 +4307,26 @@
       "verifiedHow": "Listed the zip contents: no license or terms file; designs live on the page (2026-12-12)",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-12"
+    },
+    {
+      "id": "jeepfix-jeepfix-is-down-for-everyone-decide-whether-to-rebuild-it-or-take-it-off",
+      "title": "JeepFix is down for everyone: decide whether to rebuild it or take it offline",
+      "why": "jeepfix.unitedundergod.org opens but shows 'Unable to load data' to every visitor. Its own separate database no longer exists (the address does not resolve on public DNS), and it is not in the Supabase account. Google can still send people there. The build records say JeepFix should not be its own app yet (deployment queue row 15: DO_NOT_DEPLOY, convert to config). Until this is decided no guides are written for it, because they would send readers to a broken site.",
+      "steps": [
+        "Open the link on your phone and confirm you see 'Unable to load data'.",
+        "Reply with one choice: REBUILD (an agent moves its 21 tables and about 110 starter rows onto the shared database, renamed with a jf_ prefix, and corrects the 'thousands of community-verified fixes' line, which the starter data does not support), or OFFLINE (an agent points the address at the SGA Jeep meetup app or a short holding page).",
+        "Agent recommendation: OFFLINE now, and fold the fix library into the Jeep meetup app later, which matches the build records. No money either way."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://jeepfix.unitedundergod.org/",
+      "source": "JeepFix repo, no PR (nothing changed)",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-12",
+      "verifiedHow": "2026-12-12: loaded jeepfix.unitedundergod.org in a real browser, page showed 'Unable to load data'; dns.google returned NXDOMAIN for the database host in the site's build; Supabase account lists only the shared project; counted 21 tables and ~110 seed rows in the repo's supabase/migrations; read ecosystem-deployment-queue.md row 15. No step changes anything live.",
+      "app": "jeepfix",
+      "addedOn": "2026-12-12"
     }
   ]
 }
