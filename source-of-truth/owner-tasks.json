@@ -4267,6 +4267,46 @@
       "verifiedHow": "2026-12-12: read cc_social_media_connections (two Facebook Pages and one Instagram connected under platform:churchconnect); read AdminSocialHub.tsx and meta_connect.py (the sign-in saves every Page chosen); churchconnect.cloud/admin answered 200. Not checked: which Pages already exist on Facebook.",
       "app": "churchconnect",
       "addedOn": "2026-12-12"
+    },
+    {
+      "id": "laser-engrave-market-send-country-kottage-s-family-wedding-and-anniversary-desig",
+      "title": "Send Country Kottage's family, wedding and anniversary designs",
+      "why": "Her shop page (laser.engrave.market/country-kottage) now lets customers tap a Hunting design and see it on every piece. She also asked for family, wedding and anniversary designs, and our library has none. An agent adds them as a second set as soon as it has the files.",
+      "steps": [
+        "Gather the design files you want her customers to choose from (SVG best; PNG on a clear background also works), like the hunting bundle you sent",
+        "Attach them in any agent session and say they are for Country Kottage, family/wedding/anniversary",
+        "Leave out team logos (UGA, Georgia Tech): those stay off"
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://laser.engrave.market/country-kottage",
+      "source": "LaserEngraving PR #254",
+      "requestedBy": "Claude (Country Kottage catalog session 2026-12-12)",
+      "verifiedOn": "2026-12-12",
+      "verifiedHow": "design_assets has 0 public designs in wedding/anniversary/family; page live with 20 Hunting designs (2026-12-12)",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-12"
+    },
+    {
+      "id": "laser-engrave-market-confirm-the-hunting-bundle-may-be-used-on-items-we-sell",
+      "title": "Confirm the hunting bundle may be used on items we sell",
+      "why": "The 20 Hunting designs on Country Kottage's page came from the Creative Meadow 'Hunting Season Bundle' you sent. The zip has no license file, and free bundles often allow personal use only. Selling engraved pieces with them needs commercial-use terms.",
+      "steps": [
+        "Open the page or email where you downloaded the bundle and find its license or terms",
+        "If it allows commercial use (or you buy a commercial license), tell an agent and it closes this",
+        "If it does not, tell an agent to take the Hunting set off the page (one change, nothing else is affected)"
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://laser.engrave.market/country-kottage",
+      "source": "LaserEngraving PR #254",
+      "requestedBy": "Claude (Country Kottage catalog session 2026-12-12)",
+      "verifiedOn": "2026-12-12",
+      "verifiedHow": "Listed the zip contents: no license or terms file; designs live on the page (2026-12-12)",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-12"
     }
   ]
 }
