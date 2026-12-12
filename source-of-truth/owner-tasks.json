@@ -4246,6 +4246,27 @@
       "verifiedHow": "2026-12-11: PR #84 merged and production deploy dpl_Ddpw3WcKJhxGgG8MiExh4tkETDit is READY on 589fd73; tables source_vendor_checks, source_vendor_research and uug_ai_calls exist in the live database; /buying/desk answers 200; ANTHROPIC_API_KEY is set on the project for production and preview; both vendors are still pending.",
       "app": "united-under-god",
       "addedOn": "2026-12-11"
+    },
+    {
+      "id": "churchconnect-connect-a-facebook-page-for-each-business-so-its-guides-post-to-it",
+      "title": "Connect a Facebook Page for each business so its guides post to its own Page",
+      "why": "Only two Pages are connected (Church Connect and United Under God). Guides for EasyPeazy, FurFriend, Engrave Market, KidSafe and Kids Need Dads now go out one a day on the United Under God Page; each would reach the right readers on its own Page.",
+      "steps": [
+        "On Facebook, make sure a Page exists for each business you want posts for (EasyPeazy, FurFriend, Engrave Market, Kids Need Dads). Create any that are missing.",
+        "Sign in at churchconnect.cloud/admin, open Social Media, and click Reconnect (Connect Facebook & Instagram).",
+        "In the Facebook window choose every Page you want posts on, keeping Church Connect and United Under God selected, then Continue.",
+        "Tell an agent the Page names. The agent adds each to the share list so that business's guides go to its own Page."
+      ],
+      "kind": "account",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://www.churchconnect.cloud/admin",
+      "source": "ChurchConnect PR #822",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-12",
+      "verifiedHow": "2026-12-12: read cc_social_media_connections (two Facebook Pages and one Instagram connected under platform:churchconnect); read AdminSocialHub.tsx and meta_connect.py (the sign-in saves every Page chosen); churchconnect.cloud/admin answered 200. Not checked: which Pages already exist on Facebook.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-12"
     }
   ]
 }
