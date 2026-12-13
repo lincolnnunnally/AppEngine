@@ -4423,6 +4423,27 @@
       "verifiedHow": "2026-12-13: five Amazon pages returned 503 to an automated fetch, twice; search snippets showed one 3 mm pack price and no 6 mm price. prices.json on main marks the 6 mm row as an estimate.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-13"
+    },
+    {
+      "id": "churchconnect-approve-the-wording-of-the-letter-an-association-gets-when-people-",
+      "title": "Approve the wording of the letter an association gets when people find its churches",
+      "why": "You asked that an association also hear when we write a church about people finding its page. The letter is built and switched off. It will not send until you approve the words, the same way you approved the three church notes.",
+      "steps": [
+        "Read the draft: Subject: People are looking for churches near you. Hello friends at [association], ChurchConnect is a directory people use to find a church near them. In the last 30 days, people found these churches' pages there: [Church, Town: 4 people] [Church, Town: 3 people]. We wrote to each church as well. We are telling you because your office is the closest one of its kind we know of to th",
+        "When the church's record names its association, the middle sentence reads instead: We are telling you because our records show these churches are part of your association.",
+        "Tell Claude 'approved' or what to change. Claude turns it on.",
+        "Note: outreach is still paused, so approving the words alone sends nothing. The separate ask about emailing churches on page visits decides that."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": null,
+      "source": "ChurchConnect PR 838",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-13",
+      "verifiedHow": "2026-12-13: read backend/utils/triggered_notes.py on the PR 838 branch: ASSOCIATION_RULE has enabled False and no approved_at or approved_by, and send_allowed requires all three, so it cannot send. Tests in test_association_visit_copy.py confirm no copy sends while unapproved. The draft text in the steps was printed from render_association_visits today. Live settings row claim-email-settings read ",
+      "app": "churchconnect",
+      "addedOn": "2026-12-13"
     }
   ]
 }
