@@ -4382,6 +4382,27 @@
       "verifiedHow": "2026-12-13: read backend/utils/public_profile_claim.py lines 85-109 on main f30b1db: the fallback says a person reviews by hand and 'be in touch', with no time stated.",
       "app": "churchconnect",
       "addedOn": "2026-12-13"
+    },
+    {
+      "id": "laser-engrave-market-vanity-desk-choose-how-much-of-it-to-laser-cut-and-get-6-mm",
+      "title": "Vanity desk: choose how much of it to laser cut, and get 6 mm plywood for a test unit",
+      "why": "The vanity desk design is drawn and passes its 3D check, but it needs thicker wood than your usual sheet, and the full desk is 65 sheets. Only you can pick the size of the build and buy the wood.",
+      "steps": [
+        "Look at the picture Claude sent in the chat on 2026-12-13 (two drawer towers under a desk top, with a mirror)",
+        "Pick one: whole desk with two drawer towers (65 sheets of 6 mm, 12 x 16), one drawer tower with plain legs on the other side (33 sheets), or a bought desk with a laser-cut drawer chest and mirror frame on top (your usual thin sheet)",
+        "For either desk: get a few sheets of 6 mm plywood, measure the thickness with calipers, and tell Claude the number so one test unit can be cut first",
+        "Tell Claude the size of the desk top board, mirror and chair you buy, so the design matches them"
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving PR #259",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-13",
+      "verifiedHow": "Ran vanity.py on 2026-12-13: default 116 pieces on 65 sheets, one tower 33 sheets, both 0 overlaps in the 3D check; PR #259 is merged. No agent can buy plywood or choose the build.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-13"
     }
   ]
 }
