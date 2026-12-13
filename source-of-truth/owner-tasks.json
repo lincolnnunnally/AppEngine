@@ -4403,6 +4403,26 @@
       "verifiedHow": "Ran vanity.py on 2026-12-13: default 116 pieces on 65 sheets, one tower 33 sheets, both 0 overlaps in the 3D check; PR #259 is merged. No agent can buy plywood or choose the build.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-13"
+    },
+    {
+      "id": "laser-engrave-market-tell-claude-what-you-pay-for-plywood-so-the-cost-of-each-de",
+      "title": "Tell Claude what you pay for plywood, so the cost of each design is right",
+      "why": "Every design now gets a wood cost, but Amazon blocks automated visits, so the 3 mm price is from a search snippet and the 6 mm price is a guess. Only you can open the listing or your order history.",
+      "steps": [
+        "On Amazon, open the plywood you buy (or your last order) for the 1/8 inch 12 x 16 sheets and note the pack price and how many sheets are in the pack",
+        "Do the same for a 1/4 inch 12 x 16 pack, if you plan to build the vanity desk",
+        "Tell Claude the two pack prices and pack sizes in chat"
+      ],
+      "kind": "other",
+      "priority": "optional",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving PR #260",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-13",
+      "verifiedHow": "2026-12-13: five Amazon pages returned 503 to an automated fetch, twice; search snippets showed one 3 mm pack price and no 6 mm price. prices.json on main marks the 6 mm row as an estimate.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-13"
     }
   ]
 }
