@@ -4464,6 +4464,27 @@
       "verifiedHow": "2026-12-13: vanity.py at 12 mm on 1219 x 406 mm strips gives 117 solids, 0 overlaps, 18 strips, 3 boards; xTool's pages give the feeder a 500 mm cutting width and a 14 mm thickness limit; Lowe's listing in search showed 1/2 inch birch 4 x 8 at $57.94. No agent can see his machine or the store shelf.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-13"
+    },
+    {
+      "id": "laser-engrave-market-gear-fidget-cut-one-and-tell-claude-whether-the-gears-turn",
+      "title": "Gear fidget: cut one and tell Claude whether the gears turn",
+      "why": "The fidget passes the 3D check but has never been cut. Whether the gears spin freely in real plywood can only be found by making one; it takes one small corner of a sheet.",
+      "steps": [
+        "Open the workshop page, choose Gear fidget, and save sheet-1.svg.",
+        "Cut it from 3 mm plywood (12 small pieces).",
+        "Glue each gear to its small disc and its wider disc through the top plate, lined up on a round toothpick. Glue the three plates together. Keep glue out of the round pockets.",
+        "Tell Claude: do the gears turn freely, bind, or wobble, and did any teeth chip."
+      ],
+      "kind": "other",
+      "priority": "optional",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving PR #268",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-13",
+      "verifiedHow": "Ran fidget.py today: 12 solids, 0 overlaps, 1 sheet; opened it on the workshop page in a browser and the cut sheet shows and saves. No agent can cut wood.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-13"
     }
   ]
 }
