@@ -4444,6 +4444,26 @@
       "verifiedHow": "2026-12-13: read backend/utils/triggered_notes.py on the PR 838 branch: ASSOCIATION_RULE has enabled False and no approved_at or approved_by, and send_allowed requires all three, so it cannot send. Tests in test_association_visit_copy.py confirm no copy sends while unapproved. The draft text in the steps was printed from render_association_visits today. Live settings row claim-email-settings read ",
       "app": "churchconnect",
       "addedOn": "2026-12-13"
+    },
+    {
+      "id": "laser-engrave-market-vanity-desk-in-lowe-s-plywood-confirm-your-pass-through-set",
+      "title": "Vanity desk in Lowe's plywood: confirm your pass-through setup and the shelf price, then test one unit",
+      "why": "The desk is now drawn for 1/2 inch Lowe's birch on 16 x 48 inch strips (three 4 x 8 boards, about $174). That only works if your P2S has the riser base and conveyor feeder, and if the laser cuts cleanly through that plywood. Only you can check the machine and the store.",
+      "steps": [
+        "Tell Claude whether your P2S has the riser base and the automatic conveyor feeder, or only the pass-through slot, and how long your feeder rails are",
+        "At Lowe's, note the price of 1/2 inch and 1/4 inch birch plywood in 4 x 8, and measure the real thickness of the 1/2 inch with calipers",
+        "Before buying three boards, get one small piece of that plywood and try a straight cut through it, then tell Claude how many passes it took"
+      ],
+      "kind": "other",
+      "priority": "optional",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving PR #261",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-13",
+      "verifiedHow": "2026-12-13: vanity.py at 12 mm on 1219 x 406 mm strips gives 117 solids, 0 overlaps, 18 strips, 3 boards; xTool's pages give the feeder a 500 mm cutting width and a 14 mm thickness limit; Lowe's listing in search showed 1/2 inch birch 4 x 8 at $57.94. No agent can see his machine or the store shelf.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-13"
     }
   ]
 }
