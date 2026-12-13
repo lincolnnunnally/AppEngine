@@ -4526,6 +4526,27 @@
       "verifiedHow": "Ran fidget.py --style top and --style spinner today: 3 and 4 solids, 0 overlaps each; opened both on the workshop page in a browser and the cut sheets show. No agent can cut wood.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-13"
+    },
+    {
+      "id": "laser-engrave-market-infinity-cube-cut-one-tape-it-and-tell-claude-how-it-folds",
+      "title": "Infinity cube: cut one, tape it and tell Claude how it folds",
+      "why": "The infinity cube fidget passes its computer checks but has never been cut. Only a real one shows whether the tape holds and the cubes fold cleanly.",
+      "steps": [
+        "Open the workshop page and pick Infinity cube. Set your measured board thickness, redraw and save the cut file.",
+        "Cut the 56 squares. Glue them into eight stacks of seven, each stack with one scored square on an end.",
+        "Lay the cubes flat in two rows of four and tape the eight hinges as the page describes (cloth or gaffer tape about 15 mm wide).",
+        "Tell Claude: does it fold all the way round, does the tape hold on the side faces, and are the cubes square enough."
+      ],
+      "kind": "other",
+      "priority": "optional",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving PR #271",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-13",
+      "verifiedHow": "PR #271 merged 2026-12-13; workshop page version 1797199587-7b35 lists Infinity cube and redraws it; out/infinity-fidget report shows 56 solids, 0 overlaps; nothing has been cut and no agent can cut wood",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-13"
     }
   ]
 }
