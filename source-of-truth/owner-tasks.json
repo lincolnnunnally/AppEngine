@@ -4506,6 +4506,26 @@
       "verifiedHow": "Ran fidget.py --style click today: 7 solids, 0 overlaps, 1 sheet; opened it on the workshop page in a browser and the cut sheet shows. No agent can cut wood.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-13"
+    },
+    {
+      "id": "laser-engrave-market-spinning-fidgets-cut-the-finger-top-and-the-hand-spinner-an",
+      "title": "Spinning fidgets: cut the finger top and the hand spinner and tell Claude how they spin",
+      "why": "Both pass the 3D check but have never been cut. How long the top spins, and whether a wood-on-wood spinner turns freely enough to be worth making, can only be found by cutting them.",
+      "steps": [
+        "Open the workshop page, choose Finger top, save sheet-1.svg and cut it from 3 mm plywood (3 pieces). Slide the two stem pieces together, press the disc down onto them, sand the point round.",
+        "Choose Hand spinner, save sheet-1.svg and cut it (4 pieces). Glue cap, small disc, cap in a stack through the body's hole, lined up on a round toothpick, with a paper washer each side of the body. No glue on the body.",
+        "Tell Claude: how many seconds the top spins and whether it wobbles; how many turns the spinner makes per flick."
+      ],
+      "kind": "other",
+      "priority": "optional",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving PR #270",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-13",
+      "verifiedHow": "Ran fidget.py --style top and --style spinner today: 3 and 4 solids, 0 overlaps each; opened both on the workshop page in a browser and the cut sheets show. No agent can cut wood.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-13"
     }
   ]
 }
