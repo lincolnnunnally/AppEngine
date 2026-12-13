@@ -4327,6 +4327,61 @@
       "verifiedHow": "2026-12-12: loaded jeepfix.unitedundergod.org in a real browser, page showed 'Unable to load data'; dns.google returned NXDOMAIN for the database host in the site's build; Supabase account lists only the shared project; counted 21 tables and ~110 seed rows in the repo's supabase/migrations; read ecosystem-deployment-queue.md row 15. No step changes anything live.",
       "app": "jeepfix",
       "addedOn": "2026-12-12"
+    },
+    {
+      "id": "churchconnect-decide-what-the-pricing-page-says-about-social-posting-and-hundred",
+      "title": "Decide what the pricing page says about social posting and 'hundreds of churches'",
+      "why": "The pricing page sells Facebook/Instagram posting as part of Ministry Pro, but our own Privacy and Terms pages say it is not working yet. A features page also says 'Join hundreds of churches' with no named church to back it. A church office that notices either will not trust the rest.",
+      "steps": [
+        "Social posting: tell Claude 'say coming soon' (recommended), 'take it off the page until it works', or 'leave it'.",
+        "'Hundreds of churches': tell Claude 'remove it' (recommended) or give the names of churches we may show instead."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://www.churchconnect.cloud/pricing",
+      "source": "ChurchConnect issue #833 (Muse funnel audit)",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-13",
+      "verifiedHow": "2026-12-13: read src/components/pricing/PricingPage.tsx lines 37-39 (Broadcast Hub, Social posting and streaming), public/privacy-policy.html line 209 and public/terms-of-service.html line 229 (publishing to Facebook or Instagram is not on), src/components/features/FeatureLayout.tsx line 298 (Join hundreds of churches) on main f30b1db.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-13"
+    },
+    {
+      "id": "churchconnect-decide-may-churchconnect-email-a-church-when-several-people-open-i",
+      "title": "Decide: may ChurchConnect email a church when several people open its page?",
+      "why": "A short note to a church saying people opened its page (after 3 or more real visitors) is built but switched off: it stopped with the cold-email pause on Nov 18. It is the email most likely to bring a church to claim its page, and it only goes to churches people are actually looking at. Today it would send from the unitedundergod.org sending names Gmail flagged in November.",
+      "steps": [
+        "Tell Claude 'yes, from the clean churchconnect.cloud address, after a Gmail inbox test' (recommended), or 'keep it off'."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://www.churchconnect.cloud/churches/ga/vidalia",
+      "source": "ChurchConnect issue #833 (Muse funnel audit)",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-13",
+      "verifiedHow": "2026-12-13: read backend/routes/church_claim_outreach.py lines 2452-2465 (outreach_paused sends nothing except paused_allow), backend/utils/triggered_notes.py rule directory_visits, and backend/utils/claim_outreach.py lines 65-75 (senders lincoln@emails.unitedundergod.org and lincoln@inform.unitedundergod.org) on main f30b1db. Live setting values were not read.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-13"
+    },
+    {
+      "id": "churchconnect-say-how-fast-a-hand-checked-church-claim-gets-an-answer",
+      "title": "Say how fast a hand-checked church claim gets an answer",
+      "why": "When a church claims its page and we cannot confirm by email, the page says a person will review it by hand, but not how long that takes. A church that hears nothing assumes it failed. You are the person who reviews, so the promise is yours to make.",
+      "steps": [
+        "Tell Claude the time you can keep, for example 'within 2 business days'. Claude will put it on the claim card."
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://www.churchconnect.cloud/churches/ga/vidalia",
+      "source": "ChurchConnect issue #833 (Muse funnel audit)",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-13",
+      "verifiedHow": "2026-12-13: read backend/utils/public_profile_claim.py lines 85-109 on main f30b1db: the fallback says a person reviews by hand and 'be in touch', with no time stated.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-13"
     }
   ]
 }
