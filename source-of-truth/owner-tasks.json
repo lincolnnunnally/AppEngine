@@ -4361,7 +4361,7 @@
       "source": "ChurchConnect issue #833 (Muse funnel audit)",
       "requestedBy": "Claude (ChurchConnect session)",
       "verifiedOn": "2026-12-13",
-      "verifiedHow": "2026-12-13: read backend/routes/church_claim_outreach.py lines 2452-2465 (outreach_paused sends nothing except paused_allow), backend/utils/triggered_notes.py rule directory_visits, and backend/utils/claim_outreach.py lines 65-75 (senders lincoln@emails.unitedundergod.org and lincoln@inform.unitedundergod.org) on main f30b1db. Live setting values were not read.",
+      "verifiedHow": "2026-12-13: read the live settings row (cc_av_outreach_settings, id claim-email-settings): outreach_paused is true and paused_allow is [buying_listing] only, so the three visit-triggered notes cannot send today. Code read on main f30b1db: backend/routes/church_claim_outreach.py lines 2452-2465, backend/utils/triggered_notes.py RULES, backend/utils/claim_outreach.py lines 65-75 (sender names).",
       "app": "churchconnect",
       "addedOn": "2026-12-13"
     },
