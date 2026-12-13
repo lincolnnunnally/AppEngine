@@ -4485,6 +4485,27 @@
       "verifiedHow": "Ran fidget.py today: 12 solids, 0 overlaps, 1 sheet; opened it on the workshop page in a browser and the cut sheet shows and saves. No agent can cut wood.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-13"
+    },
+    {
+      "id": "laser-engrave-market-clicky-fidget-cut-one-and-tell-claude-how-it-clicks",
+      "title": "Clicky fidget: cut one and tell Claude how it clicks",
+      "why": "The clicky fidget passes the 3D check but has never been cut. How loud the click is, and whether the thin wooden arm lasts, can only be found by making one.",
+      "steps": [
+        "Open the workshop page, choose Clicky fidget, and save sheet-1.svg.",
+        "Cut it from 3 mm plywood (7 small pieces), with the face grain running along the thin arm.",
+        "Glue the wheel to its small disc and its wider disc through the top plate, lined up on a round toothpick. Glue the three plates together. Glue only the square pad of the clicker piece, never the thin arm.",
+        "Tell Claude: does it click, how loud, does the wheel turn freely, and did the arm crack."
+      ],
+      "kind": "other",
+      "priority": "optional",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving PR #269",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-13",
+      "verifiedHow": "Ran fidget.py --style click today: 7 solids, 0 overlaps, 1 sheet; opened it on the workshop page in a browser and the cut sheet shows. No agent can cut wood.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-13"
     }
   ]
 }
