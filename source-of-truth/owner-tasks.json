@@ -4842,6 +4842,28 @@
       "verifiedHow": "2026-12-14: live /api/design-assets groups checked, none for Valentine's, Easter or Mother's Day; /stores is live and loads; the link opens the For stores page.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-14"
+    },
+    {
+      "id": "laser-engrave-market-invite-your-past-customers-to-the-new-email-list-after-the-",
+      "title": "Invite your past customers to the new email list (after the mailing address)",
+      "why": "The email list is live (LaserEngraving #299). Customers now join by ticking a box at checkout or signing up at the bottom of the site. Your past customers have never been asked. One invite reaches them, and they join only if they tap Yes. Marketing email goes out only when you press the button. Sending is locked until your mailing address is saved, because the law requires it at the bottom of every marketing email.",
+      "steps": [
+        "First finish the task to put your check mailing address on Admin → Payments.",
+        "Open Admin → Customers and scroll to Email list.",
+        "Under Invite past customers, open Who gets the invite and check the names.",
+        "Press Invite. Each person is asked once, ever.",
+        "Later, to announce something new, use Write a note: press Send me a test first, then Send."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://laser.engrave.market/admin",
+      "source": "lincolnnunnally/LaserEngraving#299",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "2026-12-14: PR #299 and #300 merged and deployed; /api/email-list/admin answers 401 without sign-in; unsubscribe and confirm pages render live; the checkout box is unticked on the live checkout at 390px and 1280px; the footer sign-up shows on the live home page. The database has no remit_to row yet, so sending stays locked. About 7 past customers can be invited (2 paid-order emails, 5 saved by han",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-14"
     }
   ]
 }
