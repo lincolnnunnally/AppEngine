@@ -17,7 +17,7 @@
       "source": "AppEngine/BUILD-LEDGER.md (last changed 2026-10-30)",
       "requestedBy": "Claude (owner-task sweep of all repos)",
       "addedOn": "2026-11-01",
-      "status": "open",
+      "status": "done",
       "verifiedOn": "2026-11-11",
       "verifiedHow": "2026-11-11: app_user_env_vars has no NEON_* entry; Vercel app-engine env has no NEON_* variable (41 names checked) — still not set"
     },
@@ -59,9 +59,9 @@
       "source": "operate/docs/PROSPECTS.md (last changed 2026-10-27)",
       "requestedBy": "Claude (owner-task sweep of all repos)",
       "addedOn": "2026-11-01",
-      "status": "open",
-      "verifiedOn": "2026-11-06",
-      "verifiedHow": "Vercel operate env list: PROSPECT_MAILING_ADDRESS absent (2026-11-06)"
+      "status": "done",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "Answered on the list (703 Green Street, Vidalia, GA 30474). Set as PROSPECT_MAILING_ADDRESS on Vercel project operate (Production) and deployed main 31a140c on 2026-12-14 (dpl_Bnuan2mmUPgzC9MJGsVdoNH67jCD, READY)."
     },
     {
       "id": "appengine-launch-terms-and-scope",
@@ -179,7 +179,7 @@
         "Later, when you have time: United Under God (nonprofit, 703 Green Street; add church sound, livestream and lighting as services on that profile) and ONE of We Succeed or Vidalia Pro. Overlapping profiles at one address can get suspended"
       ],
       "kind": "account",
-      "priority": "blocker",
+      "priority": "recommended",
       "link": "https://business.google.com/",
       "source": "HANDOFF_SEO_GROWTH.md; SEO session 2026-11-04 added the laser shop",
       "requestedBy": "Claude (SEO / discoverability session 2026-11-04)",
@@ -716,7 +716,7 @@
       ],
       "kind": "credential",
       "priority": "blocker",
-      "status": "open",
+      "status": "done",
       "link": "https://github.com/lincolnnunnally/easypeazy/settings/secrets/actions",
       "source": "easypeazy PR #144",
       "requestedBy": "Claude (EasyPeazy / WP Easy Peazy session 2026-11-03)",
@@ -1834,13 +1834,13 @@
         "Tell an agent what you heard, so it goes in the outreach learnings and the site-ready email can be fixed."
       ],
       "kind": "other",
-      "priority": "blocker",
-      "status": "open",
+      "priority": "recommended",
+      "status": "done",
       "link": "https://www.churchconnect.cloud/super-admin#crm/followups",
       "source": "ChurchConnect PR #709",
       "requestedBy": "Claude (marketing service session)",
-      "verifiedOn": "2026-11-13",
-      "verifiedHow": "2026-11-13: these remain the only three churches that asked for anything; no later activity from them is recorded",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "Superseded 2026-12-14: the same three churches, with the same phone numbers, are on 'Call the 4 churches that already said yes to something'.",
       "app": "churchconnect",
       "addedOn": "2026-11-10"
     },
@@ -1994,7 +1994,7 @@
       ],
       "kind": "other",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": "https://vercel.com/life-produces-life/spark-of-hope/settings/git",
       "source": "lincolnnunnally/life-produces-life#8",
       "requestedBy": "Claude (Spark of Hope session)",
@@ -2014,7 +2014,7 @@
         "Answer anyone who comments the same day, then tell an agent how many asked and how many ordered"
       ],
       "kind": "other",
-      "priority": "blocker",
+      "priority": "recommended",
       "status": "open",
       "link": "https://laser.engrave.market/s/merry-christmas-walnut-board",
       "doc": {
@@ -2039,7 +2039,7 @@
         "Tell an agent what they said, in two or three lines. The agent builds or fixes that one job first"
       ],
       "kind": "other",
-      "priority": "blocker",
+      "priority": "recommended",
       "status": "open",
       "link": "https://www.churchconnect.cloud/",
       "source": "customer plan, 2026-11-13",
@@ -2084,7 +2084,7 @@
         "I put it on your drop board, and from then on every order is marked as one you went and got or one that came to us."
       ],
       "kind": "other",
-      "priority": "blocker",
+      "priority": "recommended",
       "status": "open",
       "link": "https://laser.engrave.market/admin",
       "source": "uug-succeed PR #9",
@@ -2164,10 +2164,10 @@
     {
       "id": "churchconnect-send-claude-a-picture-of-the-database-s-memory-and-cpu-charts-it-r",
       "title": "Send Claude a picture of the database's memory and CPU charts (it restarted itself Friday evening)",
-      "why": "The database every app shares restarted on its own on Friday Nov 13 at 5:32 PM Eastern and was down for about a minute. Church pages and other apps failed for that minute, then came back; nothing was lost. Its log does not say why. The memory and CPU charts are only on Supabase's dashboard, which needs your sign-in. They show whether the database is too small for what it now holds (the church directory grew seven times this week), which decides whether a bigger one is worth paying for.",
+      "why": "The database every app shares restarted on its own on Friday Nov 13 at 5:32 PM Eastern and was down for about a minute. Church pages and other apps failed for that minute, then came back; nothing was lost. Its log does not say why. The memory and CPU charts are only on Supabase's dashboard, which needs your sign-in. They show whether the database is too small for what it now holds (the church directory grew seven times this week), which decides whether a bigger one is worth paying for. It restarted on its own again on Saturday Dec 12 at 1:31 PM Eastern (the database reports that start time).",
       "steps": [
         "Open the link and sign in to Supabase. It opens the database health page of the Life Produces Life project.",
-        "Find the Memory usage and CPU usage charts. If the page lets you choose a time range, pick one that includes Friday 5:30 PM Eastern.",
+        "Find the Memory usage and CPU usage charts. If the page lets you choose a time range, pick one that includes Saturday Dec 12, 1:30 PM Eastern (the newest restart).",
         "Take a screenshot of both charts and send it to Claude in chat.",
         "If you can see it, also tell Claude the database's compute size (it is under the project's Settings, Compute and Disk: a name like Micro, Small or Medium)."
       ],
@@ -2177,8 +2177,8 @@
       "link": "https://supabase.com/dashboard/project/uqhqulrqcygsmmzdzemx/observability/database",
       "source": "ChurchConnect PR #765",
       "requestedBy": "Claude (ChurchConnect session)",
-      "verifiedOn": "2026-11-13",
-      "verifiedHow": "2026-11-13 23:12 UTC: the database's start time is 22:32:08 UTC and its log says it was interrupted, with no shutdown or out-of-memory line before and no other restart in 24 hours. This session can read its logs and run queries but has no memory or CPU record. Link from Supabase's own troubleshooting guide; it needs Lincoln's sign-in.",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "2026-12-14: the shared database reports it started 2026-12-12 18:31 UTC, so it restarted again; the charts still need the owner's Supabase sign-in",
       "app": "churchconnect",
       "addedOn": "2026-11-13"
     },
@@ -2293,7 +2293,7 @@
         "Photograph both tags straight on and upload them in Laser Engrave Admin, Items, for FF-TAG-PUP and FF-TAG-HEART. Your photo replaces the concept art everywhere."
       ],
       "kind": "other",
-      "priority": "blocker",
+      "priority": "recommended",
       "status": "open",
       "link": "https://furfriend.pet/admin",
       "source": "LaserEngraving PR #187/#189, furfriend PR #15",
@@ -2314,7 +2314,7 @@
         "Optional, same calls: ask if they know a nearby hog, poultry or sheep farmer. The pork, chicken and lamb lists open as drops once one signs on (they can use beef.unitedundergod.org/sell)."
       ],
       "kind": "decision",
-      "priority": "blocker",
+      "priority": "recommended",
       "status": "open",
       "link": "https://beef.unitedundergod.org/desk",
       "source": "local-beef-club PR #2",
@@ -2757,7 +2757,7 @@
       ],
       "kind": "money",
       "priority": "blocker",
-      "status": "open",
+      "status": "done",
       "link": "https://github.com/settings/billing",
       "source": "ChurchConnect PR #789",
       "requestedBy": "Claude (ChurchConnect session)",
@@ -2778,12 +2778,12 @@
       ],
       "kind": "account",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": "https://www.churchconnect.cloud/admin",
       "source": "ChurchConnect PR #792",
       "requestedBy": "Claude (marketing system session)",
-      "verifiedOn": "2026-11-24",
-      "verifiedHow": "2026-11-24: cc_social_media_connections for platform:churchconnect holds only Church Connect (Facebook), United Under God (Facebook) and @churchconnect.cloud (Instagram); each answered the Graph API with its token. Super Admin's Connect button saves every Page Facebook grants (meta_connect.save_pages).",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "Superseded 2026-12-14 by 'Connect a Facebook Page for each business so its guides post to its own Page' (same hand step, newer wording).",
       "app": "marketing",
       "addedOn": "2026-11-24"
     },
@@ -2840,7 +2840,7 @@
         "We then add the event in Kindred, make a QR card, and show you the welcome email to approve before it sends."
       ],
       "kind": "other",
-      "priority": "blocker",
+      "priority": "recommended",
       "status": "open",
       "link": "https://kindred.unitedundergod.org/activities",
       "doc": {
@@ -2870,8 +2870,8 @@
       "link": "https://claude.ai/code",
       "source": "Scheduled task trig_01GoSvqP4sSJoCCbyTRENJfR",
       "requestedBy": "Claude (Kindred session)",
-      "verifiedOn": "2026-11-25",
-      "verifiedHow": "2026-11-25: create_trigger returned the task with mcp_connections [] and warned its sessions run without connector tools; the session holds Supabase but could not pass it through.",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "2026-12-14: the scheduled task 'Kindred Monday numbers' still lists no connectors, and today's 7:13 AM run ended in 13 seconds",
       "app": "kindred-connections",
       "addedOn": "2026-11-25"
     },
@@ -2885,7 +2885,7 @@
         "If any of them only takes orders through their own website or EDI instead of email, say so; that changes what gets built."
       ],
       "kind": "account",
-      "priority": "blocker",
+      "priority": "recommended",
       "status": "open",
       "link": "https://toner.management/admin",
       "source": "Toner evaluation 2026-11-27 (TotalTonerManagement)",
@@ -2905,7 +2905,7 @@
         "Leave it running for a week, then tell Claude. Claude checks the readings and the predicted empty date."
       ],
       "kind": "other",
-      "priority": "blocker",
+      "priority": "recommended",
       "status": "open",
       "link": "https://toner.management/",
       "source": "Toner evaluation 2026-11-27 (TotalTonerManagement)",
@@ -2924,7 +2924,7 @@
         "Reply in the chat with a, b or c. If a or b, create the account and an agent will ask for its API key through the secure form."
       ],
       "kind": "decision",
-      "priority": "blocker",
+      "priority": "recommended",
       "status": "open",
       "link": "https://hunter.io/pricing",
       "source": "Product outreach plan 2026-11-27",
@@ -2971,7 +2971,7 @@
         "If a QR won't scan, tell me which one and what wood you used. If they all scan, take it to a shop: the owner scans the corner QR and is a partner in two minutes."
       ],
       "kind": "other",
-      "priority": "blocker",
+      "priority": "recommended",
       "status": "open",
       "link": "https://furfriend.pet/admin",
       "source": "furfriend PR #66",
@@ -3434,7 +3434,7 @@
       ],
       "kind": "money",
       "priority": "blocker",
-      "status": "open",
+      "status": "done",
       "link": null,
       "source": "ChurchConnect PR #800, LaserEngraving PR #224, LaserEngraving PR #229",
       "requestedBy": "Claude (LaserEngraving session)",
@@ -3515,7 +3515,7 @@
       ],
       "kind": "other",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": "https://vercel.com/life-produces-life/uug-succeed/settings/git",
       "source": "AppEngine #634",
       "requestedBy": "Claude (Commons communications session 2026-12-04)",
@@ -3605,7 +3605,7 @@
         "Tell an agent one: by hand from your churchconnect.cloud mailbox a few a day (safest), or turn the automatic ChurchConnect sender (Resend) back on for this one note."
       ],
       "kind": "decision",
-      "priority": "blocker",
+      "priority": "recommended",
       "status": "open",
       "link": "https://www.unitedundergod.org/buying",
       "source": "united-under-god PR #76",
@@ -3670,8 +3670,8 @@
       "link": "https://claude.ai/artifact/Fp2tByT8P7tjHQaVjQZ7tb#dashboard",
       "source": "ChurchConnect PR #728",
       "requestedBy": "Claude (ChurchConnect session)",
-      "verifiedOn": "2026-12-04",
-      "verifiedHow": "2026-12-04: helper merged main into 728 (b59e35fd), build passes, backend 1413 passed; screenshots of home on desktop and phone with the sample church against production; HomeTasks.tsx on main already has the six-card home",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "2026-12-14: ChurchConnect pull request 728 is still open and not merged (GitHub API)",
       "app": "churchconnect",
       "addedOn": "2026-12-04"
     },

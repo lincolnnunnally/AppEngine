@@ -108,9 +108,15 @@ function withDoc(input) {
   return doc ? { ...rest, doc } : rest;
 }
 
+const HAND_STEP_NOT_BLOCKER =
+  "A hand step (a call, a visit, a post, a test piece) is never a blocker (owner, 2026-12-14). Use --priority recommended, " +
+  "say in --why what it adds, and keep the app moving without it. See \"What blocker means\" in source-of-truth/owner-task-queue.md.";
+
 function withVerification(input) {
   if (!input.verifiedHow || input.verifiedHow.trim().length < 12) fail(ACCURACY_GATE);
   if (unreadableLink(input.link)) fail(UNREADABLE_LINK);
+  // Owner, 2026-12-14: his hand work is supplemental; it never blocks agent or app work.
+  if (input.priority === "blocker" && input.kind === "other") fail(HAND_STEP_NOT_BLOCKER);
   return { ...input, verifiedOn: input.verifiedOn || today() };
 }
 
