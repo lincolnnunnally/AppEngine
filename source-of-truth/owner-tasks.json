@@ -2940,6 +2940,7 @@
       "why": "Ten tourism catalogs (Jekyll, Tybee, Savannah, Macon...) are ready to pitch, and the follow-up board is live. Gift shops will ask the price, the minimum and how fast. Keychains, dog tags, leather and glass are not in the catalog yet, so they cannot go on a page or be quoted until you price them.",
       "steps": [
         "Read the notes on this task (what is live today, the proposed pieces, the resale pricing rule)",
+        "Price the wood fridge magnet (MAG-ROUND-3): it is built and waiting, hidden, on all ten tourism pages, right after the ornament. It is the same 3½ inch round blank as the $3 ornament, with a magnet on the back instead of the hole. Reply with a price (and volume prices if you want them, like the ornament's 51 and 100), and an agent switches it on.",
         "Reply with a wholesale price for each piece you want to sell to shops, and say whether today's site prices are also the wholesale price",
         "Decide the starter order (how many designs and pieces), the minimum, the turnaround you will promise, and whether you take back slow sellers",
         "Say which blanks to buy first (metal dog tags, leather keychains, glassware). When they arrive, add them the usual way: laser.engrave.market/admin → Products → Upload blank photos, and turn each on only with your own photo of an engraved piece"
@@ -2955,8 +2956,8 @@
       },
       "source": "LaserEngraving PR #213",
       "requestedBy": "Claude (LaserEngraving tourism session)",
-      "verifiedOn": "2026-11-30",
-      "verifiedHow": "2026-11-30: products table has no keychain, dog tag, leather or glass rows (only coasters, ornaments, metal cards); /api/drops/shop/jekyll-island lists 7 pieces with live prices; 10 visitor-center catalogs all to_go; link opens 200",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "2026-12-14: MAG-ROUND-3 exists in products, active=false, base_price 0 (LaserEngraving PR #287); it is in catalog_skus of all 10 visitor-center catalogs after ORN-ROUND-3; /api/drops/shop/jekyll-island/industry still lists 7 pieces without it; magnet photo laser.engrave.market/catalog/seasonal/round-magnet-blank.webp answers 200; jekyll-island link opens with landmark art",
       "app": "laser-engrave-market",
       "addedOn": "2026-11-30"
     },
