@@ -4698,6 +4698,43 @@
       "verifiedHow": "2026-12-14 17:20 UTC: ran association_letter_plan on live rows read from the LPL database (60 days of directory events, 391 visited churches, 157 association rows with their mailbox checks); 10 would send, 40 more wait on the daily number. Switch association_letter_enabled is not set in the live settings row.",
       "app": "churchconnect",
       "addedOn": "2026-12-14"
+    },
+    {
+      "id": "laser-engrave-market-pick-what-replaces-the-logo-cut-out-coaster-on-country-kott",
+      "title": "Pick what replaces the logo cut-out coaster on Country Kottage's page",
+      "why": "Her page is a gift shop page now. The coaster cut in a logo's outline was taken off because a gift for a person has no logo. Her page shows five pieces; you may want a sixth.",
+      "steps": [
+        "Open her page and look at the five pieces",
+        "Tell Claude which piece to add in its place (for example a shaped ornament, a keychain or a sign), or say five is fine"
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://laser.engrave.market/country-kottage",
+      "source": "LaserEngraving PR #280",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "Opened laser.engrave.market/country-kottage on 2026-12-14 after PR 280 and 281 went live: five pieces show, no cut-out coaster, no ornaments",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "laser-engrave-market-say-yes-or-no-remove-31-repeated-designs-from-the-quotes-gr",
+      "title": "Say yes or no: remove 31 repeated designs from the Quotes group",
+      "why": "31 designs in Quotes were uploaded twice before the upload check was fixed. Her picker already shows each pair once, so nothing is broken; removing them only tidies the library.",
+      "steps": [
+        "Reply yes to Claude to remove the 31 extra copies (each is backed up first), or no to leave them"
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://laser.engrave.market/admin",
+      "source": "LaserEngraving PR #278",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "Counted in the design library on 2026-12-14: 31 exact repeated files in Quotes, all uploaded at 17:05 UTC before PR 278 went live",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-14"
     }
   ]
 }
