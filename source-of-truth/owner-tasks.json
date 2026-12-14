@@ -4547,6 +4547,24 @@
       "verifiedHow": "PR #271 merged 2026-12-13; workshop page version 1797199587-7b35 lists Infinity cube and redraws it; out/infinity-fidget report shows 56 solids, 0 overlaps; nothing has been cut and no agent can cut wood",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-13"
+    },
+    {
+      "id": "ideas-decide-pieces-from-your-ideas-are-queued-up-to-2028-post-more-often-write-",
+      "title": "Decide: pieces from your ideas are queued up to 2028. Post more often, write fewer, or newest first?",
+      "why": "Each capture becomes about 10 pieces for the apps, but each app releases one piece per slot. ChurchConnect small-group lessons and sermon starters go out once a week, and 67 of each are waiting, so a lesson from today goes out in March 2028. Best Life and United Under God articles are queued into February-March 2027. What you capture now reaches people months or years later.",
+      "steps": [
+        "Pick one or more: (a) post more often, for example lessons and sermon starters twice a week and articles twice a day, (b) write fewer pieces per idea (only the one or two apps it fits best), (c) send the newest ideas first and let the oldest queued pieces wait. Reply in a Claude session and an agent will set it."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://ideas.unitedundergod.org/publishing",
+      "source": "ideas-app PR #36",
+      "requestedBy": "Claude (ideas-app session)",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "2026-12-14: Supabase lpl_articles, source=ideas, status=scheduled: churchconnect lesson 67 (last 2028-03-22), sermon_starter 67 (last 2028-03-20), best-life article 79 (last 2027-03-02), uug article 72 (last 2027-02-23). Slots from ideas-app src/lib/lanes.ts (lesson Wed only, sermon starter Mon only) and src/lib/schedule.ts (one per lane per slot day, oldest first).",
+      "app": "ideas",
+      "addedOn": "2026-12-14"
     }
   ]
 }
