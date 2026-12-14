@@ -4568,6 +4568,27 @@
       "verifiedHow": "2026-12-14: Supabase lpl_articles, source=ideas, status=scheduled: churchconnect lesson 67 (last 2028-03-22), sermon_starter 67 (last 2028-03-20), best-life article 79 (last 2027-03-02), uug article 72 (last 2027-02-23). Slots from ideas-app src/lib/lanes.ts (lesson Wed only, sermon starter Mon only) and src/lib/schedule.ts (one per lane per slot day, oldest first).",
       "app": "ideas",
       "addedOn": "2026-12-14"
+    },
+    {
+      "id": "laser-engrave-market-photograph-the-boards-and-trays-you-can-rebuy-for-the-count",
+      "title": "Photograph the boards and trays you can rebuy, for the Country Kottage book",
+      "why": "The acacia board picture on her page and in the six family layouts is a made-up product photo, not a board you stock. Her book and page should only show boards you can buy again. I can't photograph your wood or read the shelf tags.",
+      "steps": [
+        "Pick the 2 to 4 boards and trays you would buy again (Hobby Lobby or elsewhere)",
+        "Lay each one flat and take one photo from straight above, in even light, with nothing on it",
+        "For each, note the size in inches, where you bought it, the price, and the item number on the tag if it has one",
+        "Send the photos and notes in the Claude chat, and say how many days you want to promise from order to pickup"
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://laser.engrave.market/country-kottage",
+      "source": "Country Kottage chat, 2026-12-14",
+      "requestedBy": "Claude (Country Kottage session)",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "2026-12-14: live page API shows BOARD-ACACIA-15X10 using /catalog/v2/cutting-board.webp; LaserEngraving commit b518a17 says the v2 photos were made with an image model; page opens",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-14"
     }
   ]
 }
