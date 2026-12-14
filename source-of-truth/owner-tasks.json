@@ -4736,6 +4736,26 @@
       "verifiedHow": "Counted in the design library on 2026-12-14: 31 exact repeated files in Quotes, all uploaded at 17:05 UTC before PR 278 went live",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-14"
+    },
+    {
+      "id": "laser-engrave-market-give-the-size-and-price-of-the-footed-tray-the-round-slate-",
+      "title": "Give the size and price of the footed tray, the round slate and the square slate",
+      "why": "The three pieces are drawn and ready, with slate shown light on dark. They cannot go on the Country Kottage page until each has a size (for the engrave area) and a price. A tray without feet can be added the same way.",
+      "steps": [
+        "Reply in chat with the size in inches and the price of each: footed acacia tray, round slate, square slate.",
+        "Say whether the four photos you sent are yours to use on the site. If they are a store's photos, take your own of each piece from straight above.",
+        "If you want the tray without feet too, send a photo from straight above with its size and price."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://laser.engrave.market/country-kottage",
+      "source": "LaserEngraving PR #289",
+      "requestedBy": "Claude Code session",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "Checked the live products table on 2026-12-14: no tray or slate product exists; photos and engrave areas are live from PR #289; her page opens with five pieces",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-14"
     }
   ]
 }
