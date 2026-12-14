@@ -4728,7 +4728,7 @@
       ],
       "kind": "decision",
       "priority": "optional",
-      "status": "open",
+      "status": "done",
       "link": "https://laser.engrave.market/admin",
       "source": "LaserEngraving PR #278",
       "requestedBy": "Claude Code",
