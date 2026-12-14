@@ -4568,6 +4568,50 @@
       "verifiedHow": "2026-12-14: Supabase lpl_articles, source=ideas, status=scheduled: churchconnect lesson 67 (last 2028-03-22), sermon_starter 67 (last 2028-03-20), best-life article 79 (last 2027-03-02), uug article 72 (last 2027-02-23). Slots from ideas-app src/lib/lanes.ts (lesson Wed only, sermon starter Mon only) and src/lib/schedule.ts (one per lane per slot day, oldest first).",
       "app": "ideas",
       "addedOn": "2026-12-14"
+    },
+    {
+      "id": "easy-peasy-website-ms-caramel-s-website-hand-it-to-her-with-the-transfer-button",
+      "title": "Ms. Caramel's website: hand it to her with the Transfer button",
+      "why": "You want to send her the site and let her run it. Easy Peazy already does this: one button moves the site to her email and sends her a link to set her own password. It needs her email, which only you can get.",
+      "steps": [
+        "Get the email address she wants to sign in with.",
+        "Open easypeazy.site/admin and sign in. Go to Websites & Domains and find Ms. Caramel's (mscaramels.vidalia.pro).",
+        "Type her email under 'Transfer to this email', press the button, add a short personal note in the preview, and confirm. The web address does not change.",
+        "She gets an email with a link, good for seven days, to set her password. She is then the owner and can edit and publish everything.",
+        "For other people: she opens her website in the Easy Peazy portal and adds each email under People (or you add them from the same admin page). They can edit and publish; only she can add people or delete the site.",
+        "The site is still a sample after this: hidden from search and orders are not sent. That is the next item on this list."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://easypeazy.site/admin",
+      "source": "uug-succeed PR #23",
+      "requestedBy": "Claude (Ms. Caramels website session)",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "2026-12-14: the site now has an Easy Peazy website row (def86889) and address row, read back from the database, so the admin list (which reads every website row) will show it. easypeazy backend/server.py has POST /admin/websites/{id}/transfer and the People routes; AdminDashboard.js shows 'Transfer to this email' on Websites & Domains. easypeazy.site/admin answers 200. Not tested: pressing Transfe",
+      "app": "easy-peasy-website",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "easy-peasy-website-decide-when-ms-caramel-s-site-stops-being-a-sample-and-who-pa",
+      "title": "Decide: when Ms. Caramel's site stops being a sample, and who pays 5 dollars a month for orders",
+      "why": "Promoting the site around town before it is real would send people to placeholder prices and an order button that sends nothing. Orders reach her by email through the contact-form add-on, which is 5 dollars a month. That is money, so it is your call.",
+      "steps": [
+        "After she has seen the sample and said yes, send a Claude session her real menu and prices (a photo of the board is enough) and her photos.",
+        "Decide who pays the 5 dollars a month for the order emails: you as part of the gift, or her. Tell the Claude session.",
+        "The session swaps in her menu, removes the sample notes, takes the site out of preview and places one test order. Ask her to confirm she got it.",
+        "Then promotion starts. The order is in section 6a of the campaign plan: Google and Facebook links first, then a counter card and door sign with a QR code, then a page for nearby offices."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://mscaramels.vidalia.pro/menu",
+      "source": "uug-succeed PR #23",
+      "requestedBy": "Claude (Ms. Caramels website session)",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "2026-12-14: mscaramels.vidalia.pro/menu answers 200 and shows the order menu. The site's theme has noindex true and it has no add-on rows (database read), and ai-website-design api/site-contact sends nothing for a noindex site and requires the contact add-on; src/lib/addons.ts prices that add-on at 5 dollars a month. Prices on the sample are placeholders I wrote, not hers.",
+      "app": "easy-peasy-website",
+      "addedOn": "2026-12-14"
     }
   ]
 }
