@@ -4756,6 +4756,48 @@
       "verifiedHow": "Checked the live products table on 2026-12-14: no tray or slate product exists; photos and engrave areas are live from PR #289; her page opens with five pieces",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-14"
+    },
+    {
+      "id": "laser-engrave-market-decide-how-far-free-local-delivery-goes",
+      "title": "Decide how far free local delivery goes",
+      "why": "Checkout picks 'Local delivery: around town, free' by default for every buyer, with no distance limit. A museum or visitor center on the coast (Jekyll Island, Savannah, Tybee, St. Simons) can order a $3 ornament with free delivery to their door. Until you set the area, every far-away order is a drive you pay for.",
+      "steps": [
+        "Open the Jekyll Island page, press 'Order this as shown' on the ornament, and look at the two delivery choices. Do not pay: payments are live.",
+        "Tell Claude which towns or ZIP codes (or how many miles from Vidalia) get free local delivery.",
+        "Tell Claude what happens past that: 'Ship it' only ($14.95 today), or local delivery for a fee you name, or free above an order amount you name."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://laser.engrave.market/jekyll-island",
+      "source": "LaserEngraving #293/#295 readiness check",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "2026-12-14: walked laser.engrave.market/jekyll-island in a browser to checkout; local delivery is preselected and free; grep of backend/app and src finds no distance, ZIP or radius check on local_delivery (fulfillment.py, CheckoutForm.tsx, orders_router.py)",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-14"
+    },
+    {
+      "id": "laser-engrave-market-engrave-the-10-landmark-pitch-ornaments-then-start-the-call",
+      "title": "Engrave the 10 landmark pitch ornaments, then start the calls and the coast trip",
+      "why": "All 10 visitor center catalogs are live, with a landmark ornament, a page that speaks to the shop buyer, and checkout that logs their order on the contact log. Nobody has been contacted yet, and every follow-up on the board is overdue (due Dec 2 to Dec 8). The pitch is a piece of their own landmark in the buyer's hand, and only you can engrave it and hand it over.",
+      "steps": [
+        "Open the drop board and click 'Samples to engrave'. 10 ornaments are waiting, one per catalog. The art for each is the landmark file on its page (laser.engrave.market/brand/landmarks/<name>.png).",
+        "Engrave each one. Download 'This sample's QR (PNG)' and put it on the back with 'Made in Vidalia, Georgia'. Press 'Engraved'.",
+        "Call the inland ones first, from the 'Follow up' tab: Statesboro, Metter, Claxton, Dublin, Macon. The words are in TOURISM_PLAYBOOK.md section 5. Press 'Log a contact' after each call.",
+        "Plan one coast trip for Savannah, Tybee, Jekyll Island and both St. Simons. Go on a weekday mid-morning, ask for the buyer by name, and log 'Sample left'.",
+        "If you want Claude to send the follow-up emails (playbook section 6, with a photo of each piece), say so and send the photos. Nothing is emailed without your OK."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://laser.engrave.market/drop-board.html",
+      "source": "LaserEngraving #293/#295; drop_samples queued 2026-12-14",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "2026-12-14: drop_samples had no rows for any visitor-center or museum catalog; inserted 10 ORN-ROUND-3 to_make samples (one per catalog); /api/drops/samples/d-c087d242/qr returns 200 image/png; all 11 /brand/landmarks/*.png return 200; drop_place_followups shows 10 open research rows due 2026-12-02 to 12-08, none done",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-14"
     }
   ]
 }
