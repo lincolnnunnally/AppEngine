@@ -4822,6 +4822,26 @@
       "verifiedHow": "Opened https://laser.engrave.market/s/SLATE-ROUND-12 and /api/merchant/products.xml on 2026-12-14: both slate platters listed at 20.00 USD; products table has one base_price and no per-page price.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-14"
+    },
+    {
+      "id": "laser-engrave-market-pick-the-next-season-of-items-for-stores",
+      "title": "Pick the next season of items for stores",
+      "why": "Ornaments are finished. Stores need time to get, stock and advertise what comes next, and the design library has no Valentine's, Easter or Mother's Day designs yet. Which seasons and pieces to make is your call.",
+      "steps": [
+        "Choose which to make first: Valentine's Day (Feb 14), Easter (Mar 28), Vidalia Onion Festival (spring), Mother's Day (May 9), graduation (May), Father's Day (June 20).",
+        "Say which pieces go with them (boards, slate platters, coasters, or something new).",
+        "Reply in chat with your picks. The designs get drawn and added to the store pick list after that."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://laser.engrave.market/stores",
+      "source": "LaserEngraving PR #297",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "2026-12-14: live /api/design-assets groups checked, none for Valentine's, Easter or Mother's Day; /stores is live and loads; the link opens the For stores page.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-14"
     }
   ]
 }
