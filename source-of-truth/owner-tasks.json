@@ -4633,6 +4633,27 @@
       "verifiedHow": "2026-12-14: live page API shows BOARD-ACACIA-15X10 using /catalog/v2/cutting-board.webp; LaserEngraving commit b518a17 says the v2 photos were made with an image model; page opens",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-14"
+    },
+    {
+      "id": "laser-engrave-market-decide-whether-to-apply-for-uga-and-georgia-tech-licenses",
+      "title": "Decide whether to apply for UGA and Georgia Tech licenses",
+      "why": "Country Kottage asked for UGA and Georgia Tech designs. Both schools require a license to make or sell anything with their names, logos or mascots. Until you hold one, those designs stay out of her book and page. Applying costs money and takes weeks (Georgia Tech says 10 to 15), so it is your call.",
+      "steps": [
+        "Email trademarks@uga.edu: say you are a small laser engraver in Vidalia selling through one gift shop, and ask what license fits, the fees, the royalty and the insurance required. UGA's licensing runs through Fanatics Licensing Management",
+        "Email gtlicensing@gatech.edu with the same question. Georgia Tech's licensing runs through CLC, which offers internal, retail and one-time licenses",
+        "Decide from the answers: apply, or keep to Georgia, Vidalia and plain game-day designs",
+        "Tell Claude the decision so the book and her page match it"
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://brand.gatech.edu/licensing",
+      "source": "Country Kottage chat, 2026-12-14",
+      "requestedBy": "Claude (Country Kottage session)",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "2026-12-14 web search: brand.uga.edu names Fanatics Licensing Management and trademarks@uga.edu; brand.gatech.edu/licensing names CLC, three license types, 10-15 weeks, gtlicensing@gatech.edu. Fees and any crafter track not found",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-14"
     }
   ]
 }
