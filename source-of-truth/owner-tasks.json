@@ -4654,6 +4654,26 @@
       "verifiedHow": "2026-12-14 web search: brand.uga.edu names Fanatics Licensing Management and trademarks@uga.edu; brand.gatech.edu/licensing names CLC, three license types, 10-15 weeks, gtlicensing@gatech.edu. Fees and any crafter track not found",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-14"
+    },
+    {
+      "id": "laser-engrave-market-valentine-3d-heart-cut-one-and-tell-claude-how-it-stands",
+      "title": "Valentine 3D heart: cut one and tell Claude how it stands",
+      "why": "The 3D heart passes its computer checks but has never been cut. Only a real one shows whether it stands on its base and the slices slot together.",
+      "steps": [
+        "Open the workshop page and pick Valentine 3D heart. Set your measured board thickness and the words you want, redraw and save the cut file.",
+        "Cut the 13 pieces. Stand the five heart slices in number order, press the seven cross slices (numbers with a bar over them) down onto them, then plug the three tabs into the base.",
+        "Tell Claude: does it stand without glue, are the slots too tight or loose, did any slice break near the cleft, and do the words read well."
+      ],
+      "kind": "other",
+      "priority": "optional",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving PR #272",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "PR #272 merged 2026-12-14; workshop page version 1797259288-0125 lists Valentine 3D heart and redraws it with new words in a browser test; out/heart report shows 13 solids, 0 overlaps; nothing has been cut and no agent can cut wood",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-14"
     }
   ]
 }
