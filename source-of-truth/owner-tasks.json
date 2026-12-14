@@ -612,22 +612,23 @@
     {
       "id": "ideas-direct-posting-credentials",
       "app": "ideas",
-      "title": "Optional: pick which social accounts Ideas should post to directly",
-      "why": "Ideas can only copy posts out today. Posting directly needs a developer app on each platform in your name. Some charge for posting (X), and Facebook/Instagram need Meta's app review.",
+      "title": "Pick the next places your posts go: LinkedIn, YouTube Shorts, or neither yet",
+      "why": "Facebook and Instagram now post a picture card of a short line from your ideas once a day, through ChurchConnect's Meta connection. LinkedIn and YouTube each need an account and a developer app in your name, which only you can create, and each has a review before posts can go out.",
       "steps": [
-        "Decide which platforms, if any (it is fine to stay copy-out)",
-        "Before creating an app on any platform, ask an agent what it costs and what review it needs",
-        "Create the apps and hand the keys over through the secure credential form, not chat"
+        "Decide which, if any. It is fine to wait until more Facebook Pages are connected (the other task on your list), since that is where most of the reach is today.",
+        "LinkedIn: each business needs a LinkedIn Company Page. Posting from an app needs a new LinkedIn developer app, verified by that Page, that applies for the Community Management API. It starts at a test tier, and a short screencast is needed to go live. Tell an agent before you start, and it will prepare the form answers and screencast script.",
+        "YouTube Shorts: a YouTube channel, and a Google Cloud project with the YouTube Data API. Google keeps uploads from an unaudited project private, so the project needs Google's audit form before Shorts can be public. The short videos themselves are not made yet. An agent builds those first if you say yes.",
+        "Hand over any keys through the secure credential form, never in chat."
       ],
-      "kind": "credential",
+      "kind": "decision",
       "priority": "optional",
-      "link": null,
-      "source": "ideas-app/src/lib/destinations.ts (last changed 2026-09-13)",
-      "requestedBy": "Claude (owner-task sweep of all repos)",
+      "link": "https://dashboard.unitedundergod.org/tasks",
+      "source": "ChurchConnect PR #841, ideas-app PR #45",
+      "requestedBy": "Claude (Ideas session)",
       "addedOn": "2026-11-01",
       "status": "open",
-      "verifiedOn": "2026-11-06",
-      "verifiedHow": "ideas-app main: still copy-out, nothing posted (2026-11-06)"
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "2026-12-14: ideas #45 live (card at /api/card). ChurchConnect #841 posts cards to the Pages and @churchconnect.cloud. No repo posts to LinkedIn or YouTube (searched for api.linkedin.com and youtube/v3). Read the LinkedIn Community Management API tiers and YouTube's private-until-audit rule in their developer docs today."
     },
     {
       "id": "toner-management-com-dns",
@@ -4250,9 +4251,11 @@
     {
       "id": "churchconnect-connect-a-facebook-page-for-each-business-so-its-guides-post-to-it",
       "title": "Connect a Facebook Page for each business so its guides post to its own Page",
-      "why": "Only two Pages are connected (Church Connect and United Under God). Guides for EasyPeazy, FurFriend, Engrave Market, KidSafe and Kids Need Dads now go out one a day on the United Under God Page; each would reach the right readers on its own Page.",
+      "why": "Only two Pages are connected (Church Connect and United Under God). Every piece now goes out as a picture card: one short line printed large, with the link. A business's cards only reach its own readers once its own Page is connected; until then, one a day rides on the United Under God Page.",
       "steps": [
         "On Facebook, make sure a Page exists for each business you want posts for (AI Website Design, EasyPeazy, FurFriend, Engrave Market, Kids Need Dads, and the connection apps: Kindred, Aligned Souls, the Jeep meetup). Create any that are missing. A Page with no followers is fine: its posts can be shared from a Page that has them.",
+        "Start with the apps that already have writing going out every day: Kids Need Dads, Spark of Hope, Best Life, Rally, EasyPeazy, FurFriend, Engrave Market and Kid Safe. Pages for the other apps can follow. One person creating dozens of Pages at once can trip Facebook's spam checks, so add a few at a time.",
+        "If a business has an Instagram account, link it to its Facebook Page first (Page settings, Linked accounts). It will then get the same picture cards.",
         "Sign in at churchconnect.cloud/admin, open Social Media, and click Reconnect (Connect Facebook & Instagram).",
         "In the Facebook window choose every Page you want posts on, keeping Church Connect and United Under God selected, then Continue.",
         "Tell an agent the Page names. The agent adds each to the share list so that business's guides go to its own Page."
@@ -4261,10 +4264,10 @@
       "priority": "recommended",
       "status": "open",
       "link": "https://www.churchconnect.cloud/admin",
-      "source": "ChurchConnect PR #822",
+      "source": "ChurchConnect PR #822; ChurchConnect PR #841",
       "requestedBy": "Claude (ChurchConnect session)",
-      "verifiedOn": "2026-12-12",
-      "verifiedHow": "2026-12-12: read cc_social_media_connections (two Facebook Pages and one Instagram connected under platform:churchconnect); read AdminSocialHub.tsx and meta_connect.py (the sign-in saves every Page chosen); churchconnect.cloud/admin answered 200. Not checked: which Pages already exist on Facebook.",
+      "verifiedOn": "2026-12-14",
+      "verifiedHow": "2026-12-14: cc_social_media_connections still has only Church Connect and United Under God (Facebook) and @churchconnect.cloud (Instagram). The library share posted 2-3 a day, 5-13 Dec. #841 adds the card and Instagram. Not checked: which Pages exist on Facebook.",
       "app": "churchconnect",
       "addedOn": "2026-12-12"
     },
