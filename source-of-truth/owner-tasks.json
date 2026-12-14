@@ -4594,22 +4594,22 @@
     },
     {
       "id": "easy-peasy-website-decide-when-ms-caramel-s-site-stops-being-a-sample-and-who-pa",
-      "title": "Decide: when Ms. Caramel's site stops being a sample, and who pays 5 dollars a month for orders",
-      "why": "Promoting the site around town before it is real would send people to placeholder prices and an order button that sends nothing. Orders reach her by email through the contact-form add-on, which is 5 dollars a month. That is money, so it is your call.",
+      "title": "Ms. Caramel's site: send her real menu and photos so it can stop being a sample",
+      "why": "Promoting the site around town before it is real would send people to placeholder prices and an order button that sends nothing. You ruled on 2026-12-14 that she pays nothing for the website; only a domain of her own would cost her. So the only thing left is her real menu and her yes.",
       "steps": [
         "After she has seen the sample and said yes, send a Claude session her real menu and prices (a photo of the board is enough) and her photos.",
-        "Decide who pays the 5 dollars a month for the order emails: you as part of the gift, or her. Tell the Claude session.",
-        "The session swaps in her menu, removes the sample notes, takes the site out of preview and places one test order. Ask her to confirm she got it.",
-        "Then promotion starts. The order is in section 6a of the campaign plan: Google and Facebook links first, then a counter card and door sign with a QR code, then a page for nearby offices."
+        "The session swaps in her menu, removes the sample notes, takes the site out of preview and places one test order. Ask her to confirm the order email reached her.",
+        "Then promotion starts. The order is in section 6a of the campaign plan: Google and Facebook links first, then a counter card and door sign with a QR code, then a page for nearby offices.",
+        "If she asks for her own domain name, she pays for the domain; tell a Claude session the name she wants."
       ],
-      "kind": "decision",
+      "kind": "other",
       "priority": "recommended",
       "status": "open",
       "link": "https://mscaramels.vidalia.pro/menu",
-      "source": "uug-succeed PR #23",
+      "source": "uug-succeed PR #24",
       "requestedBy": "Claude (Ms. Caramels website session)",
       "verifiedOn": "2026-12-14",
-      "verifiedHow": "2026-12-14: mscaramels.vidalia.pro/menu answers 200 and shows the order menu. The site's theme has noindex true and it has no add-on rows (database read), and ai-website-design api/site-contact sends nothing for a noindex site and requires the contact add-on; src/lib/addons.ts prices that add-on at 5 dollars a month. Prices on the sample are placeholders I wrote, not hers.",
+      "verifiedHow": "2026-12-14: Lincoln ruled in chat that she is not charged for the website and pays only for a custom domain if she wants one. The contact add-on row for the site was added at no charge and read back as active (no Stripe subscription). mscaramels.vidalia.pro/menu answers 200 and the site is still noindex, so no order is sent yet. Prices on the sample are placeholders.",
       "app": "easy-peasy-website",
       "addedOn": "2026-12-14"
     },
