@@ -57,6 +57,27 @@ can create". Don't add a duplicate task for it.
 
    A brand-new `blocker` posted this way also emails `APP_ENGINE_OWNER_EMAIL`.
 
+## What blocker means: his work adds to ours, it never holds it up (owner, 2026-12-14)
+
+Lincoln, 2026-12-14: "The work you asked me to do should not stop or block the other work. My work of
+calling needs to be supplemental to your work. I can provide some extra benefit but the apps need to do
+most of the work."
+
+How agents apply it:
+
+1. **No app waits on a hand step.** A call, a visit, a post, a photo or a test piece from him is extra. Keep
+   building and running the app without it, and never report an app as "blocked on Lincoln" for one.
+2. **Ask the app first.** Before adding a hand step, check whether the app can do the job itself: a form the
+   customer fills in, a message the app sends, a page that answers the question. Build that if it can.
+3. **`blocker` is rare.** Use it only when a real person is waiting on him or is being told something untrue
+   right now, or a live product cannot take money or run without a key or account only he can create.
+   Every other ask is `recommended` or `optional`. The CLI refuses `--priority blocker` with `--kind other`.
+4. **`why` says what his step adds**, not what stops without it. If something truly stops, say what the
+   agent already did to go around it.
+
+On 2026-12-14 thirteen open blockers that were calls, posts, test pieces and slow decisions were moved to
+`recommended`. Three stayed: the neighbor waiting on Plenty, the Plenty food promise, and the Commons Stripe key.
+
 ## Accuracy gate: check it against the real thing first (owner request, 2026-11-06)
 
 Lincoln, 2026-11-06: several asks on his list were wrong, and one "would've actually been very problematic,

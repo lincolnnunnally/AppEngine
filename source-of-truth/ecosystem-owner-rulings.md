@@ -104,3 +104,13 @@ printing/engraving on the front and the back. This replaces the proposed
 $14 / $12 / $10 tiers. Owner task `remembered-coaster-pricing-confirm` is done.
 The price hold on those tiers is lifted. This ruling does not by itself create
 Stripe products.
+
+## 2026-12-14 — Lincoln's hand work is supplemental; the apps do most of the work
+
+Lincoln, 2026-12-14: "The work you asked me to do should not stop or block the other work. My work of
+calling needs to be supplemental to your work. I can provide some extra benefit but the apps need to do
+most of the work."
+
+No app or agent waits on a call, visit, post or test piece from him. Agents build the path that works
+without it and say what his step would add. How this changes his to-do list is in
+`source-of-truth/owner-task-queue.md`, "What blocker means".
