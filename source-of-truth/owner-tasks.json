@@ -612,23 +612,27 @@
     {
       "id": "ideas-direct-posting-credentials",
       "app": "ideas",
-      "title": "Pick the next places your posts go: LinkedIn, YouTube Shorts, or neither yet",
-      "why": "Facebook and Instagram now post a picture card of a short line from your ideas once a day, through ChurchConnect's Meta connection. LinkedIn and YouTube each need an account and a developer app in your name, which only you can create, and each has a review before posts can go out.",
+      "title": "Create the Google app so YouTube Shorts can post (LinkedIn can wait)",
+      "why": "The short 8-second videos are made and already post as Reels on Instagram and the United Under God Facebook Page. YouTube Shorts is built and live in ChurchConnect: once a channel is connected it posts one Short a day from those videos, taking turns between the sites. The only thing missing is a Google app in your name, which only you can create. LinkedIn is not built yet and still needs a Company Page and its own developer app.",
       "steps": [
-        "Decide which, if any. It is fine to wait until more Facebook Pages are connected (the other task on your list), since that is where most of the reach is today.",
-        "LinkedIn: each business needs a LinkedIn Company Page. Posting from an app needs a new LinkedIn developer app, verified by that Page, that applies for the Community Management API. It starts at a test tier, and a short screencast is needed to go live. Tell an agent before you start, and it will prepare the form answers and screencast script.",
-        "YouTube Shorts: a YouTube channel, and a Google Cloud project with the YouTube Data API. Google keeps uploads from an unaudited project private, so the project needs Google's audit form before Shorts can be public. The short videos themselves are not made yet. An agent builds those first if you say yes.",
-        "Hand over any keys through the secure credential form, never in chat."
+        "Pick the channel. Recommended: one United Under God YouTube channel that carries every site's Shorts (each Short names its site).",
+        "Go to console.cloud.google.com. Use the project that already holds the Maps keys, or make a new one. Under APIs & Services, Library, turn on \"YouTube Data API v3\".",
+        "Under APIs & Services, OAuth consent screen: choose External, fill in the app name and your email, then press \"Publish app\" so it says In production. Leaving it in Testing makes the connection stop working every 7 days. An unverified-app warning when you sign in is fine.",
+        "Under APIs & Services, Credentials: Create credentials, OAuth client ID, type Web application. Add this exact redirect URI: https://www.churchconnect.cloud/api/social/youtube/callback",
+        "In Vercel, project church-connect, Settings, Environment Variables, add YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET for Production. Then tell an agent, who redeploys and checks it.",
+        "Open churchconnect.cloud/admin, Social Media, Accounts, and press Connect YouTube. Sign in with the Google account that owns the channel.",
+        "Until Google audits the app, Shorts upload as private (the admin shows a note when that happens). Ask an agent to draft the YouTube API audit form answers, then submit it.",
+        "LinkedIn, later if you want it: a LinkedIn Company Page, then a LinkedIn developer app verified by that Page that applies for the Community Management API. Tell an agent before you start."
       ],
-      "kind": "decision",
-      "priority": "optional",
-      "link": "https://dashboard.unitedundergod.org/tasks",
-      "source": "ChurchConnect PR #841, ideas-app PR #45",
+      "kind": "credential",
+      "priority": "recommended",
+      "link": "https://console.cloud.google.com/apis/library/youtube.googleapis.com",
+      "source": "ChurchConnect PR #845, #850, #851; ideas-app PR #50",
       "requestedBy": "Claude (Ideas session)",
       "addedOn": "2026-11-01",
       "status": "open",
       "verifiedOn": "2026-12-14",
-      "verifiedHow": "2026-12-14: ideas #45 live (card at /api/card). ChurchConnect #841 posts cards to the Pages and @churchconnect.cloud. No repo posts to LinkedIn or YouTube (searched for api.linkedin.com and youtube/v3). Read the LinkedIn Community Management API tiers and YouTube's private-until-audit rule in their developer docs today."
+      "verifiedHow": "2026-12-14, live: church-connect production is READY on main cdc1845 (#851). GET www.churchconnect.cloud/api/social/youtube/callback?error=access_denied returns 302 to /admin?social_oauth=failure&provider=youtube&reason=denied; a forged state returns reason=expired; /api/admin/social/youtube/connect without sign-in returns 401. Connect answers 503 'not configured' until YOUTUBE_CLIENT_ID/SECRET exist, which only Lincoln can create. Reels exist: ideas reels cron made 3 reels at 15:47 UTC (8 s, 1080x1920 MP4)."
     },
     {
       "id": "toner-management-com-dns",
