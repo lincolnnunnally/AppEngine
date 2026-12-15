@@ -4930,6 +4930,25 @@
         "text": "# Website email to visited churches: first day's list (for Lincoln's yes)\n\nBuilt 2026-12-15 from live data with the same query the send uses. Nothing has been sent.\n\nWho gets it: a church a person looked up in our directory in the last 60 days, with no website of its own on\nfile, an address already checked deliverable, and no email from us in the last month. From\nlincoln@hello.churchconnect.cloud, replies to you. 10 a weekday to start.\n\nAbout 79 churches qualify today. (95 match the query; 16 write from a domain of their own, which usually\nmeans they have a website, so the send skips them, as the no-website email always has.)\n\n## The first day's 10\n\n| # | Church | Town | People who looked it up (60 days) | Sent to |\n|---|---|---|---|---|\n| 1 | New Canaan Baptist Church | Chester, GA | 1 | newcanaan23@gmail.com |\n| 2 | Valley Grove Baptist Church | Shiloh, GA | 2 | valleygrovechurch111870@gmail.com |\n| 3 | Apostle Michael Washington Ministries | Savannah, GA | 1 | dunamislc@outlook.com |\n| 4 | Grace Baptist Church | Kannapolis, NC | 1 | pastorcraigs@gmail.com |\n| 5 | Crossroads Church McRae | McRae-Helena, GA | 2 | mcraecog@gmail.com |\n| 6 | Poplar Spring Missionary Baptist Church | Vidalia, GA | 1 | poplarspring422@gmail.com |\n| 7 | Altman Memorial Baptist Church | Columbus, GA | 2 | altmanmbc@gmail.com |\n| 8 | Grace Independent Missionary Baptist Church | Ludowici, GA | 2 | robertlong1952@gmail.com |\n| 9 | Spirit and Truth Full Gospel Church | Savannah, GA | 1 | satfgchurch@gmail.com |\n| 10 | Hutchinson Longstreet Baptist Church | Guyton, GA | 2 | hutchinsonministry@gmail.com |\n\nSkipped from the top of the list: Kings Highway Christian Church (khcc.org), Clements Chapel Methodist\n(writes from a Baptist church's domain) and Church of God Dublin (an Illinois address). Each writes from its own\nor another organisation's domain.\n\nMost counts are 1 or 2: a small church gets few lookups. The busiest churches (Faith Christian Assembly 6,\nIglesia Cristiana Torre Fuerte 7) come later in the order.\n\n## The email, as it will read (church 2)\n\n```\nSubject: 2 people looked up Valley Grove Baptist online\n\nA website for Valley Grove Baptist, easy to keep current\n\nHello friends at Valley Grove Baptist,\n\nI'm Lincoln Nunnally.\n\nIn the last two months, 2 people looked up Valley Grove Baptist in our free church directory, churchconnect.cloud. We had no church website to send them to.\n\nFamilies look a church up online before they visit. We'll give Valley Grove Baptist a website that's easy to keep current:\n\n  * Easy to keep current yourself: change any word, photo or service time in minutes, no web skills needed\n  * Change your whole look anytime with one click\n  * With ChurchConnect Pro, it updates itself: the events and sermons you enter show on your website\n  * Works on every phone, secure, and hosted for you\n  * $12 a year for the website\n  * A real person to call: Lincoln, (770) 317-7402\n\nMade for church leaders, by church leaders.\n\nIf you already have a site and I missed it, just tell me.\n\nSee how it works:\nchurchconnect.cloud/church-website\n```\n\nWith one person the subject reads \"Someone looked up <church> online\", and the line reads \"one person looked up\".\n",
         "from": "ChurchConnect PR #853 (live query, 2026-12-15)"
       }
+    },
+    {
+      "id": "easypeazy-decide-whether-easy-peazy-sites-get-a-store-inventory-with-a-page-per-",
+      "title": "Decide whether Easy Peazy sites get a store inventory with a page per item and a hold button",
+      "why": "Country Kottage sells one-of-a-kind and gently used furniture. Her Easy Peazy site can show product cards and take a pick-up request, but it has no inventory list she can keep up herself, no page per item for Google to find, and no way to hold or buy one item. Building that is a new product feature, so it is your call.",
+      "steps": [
+        "Read the three options in chat (keep as is, hold requests only, full inventory with item pages).",
+        "Reply in chat with the one you want."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://countrykottage.easypeazy.site/products",
+      "source": "ai-website-design main 1f4e7c2 (read 2026-12-15)",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "2026-12-15: read ai-website-design SiteRenderer products section, order-menu and host-sitemap; her live sitemap lists 5 pages and no item pages; the link opens her In the Store page.",
+      "app": "easypeazy",
+      "addedOn": "2026-12-15"
     }
   ]
 }
