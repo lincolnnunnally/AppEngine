@@ -4973,6 +4973,46 @@
       "verifiedHow": "2026-12-15: read #683; no decision recorded on it (0 comments before mine); the plan file is not in GitHub, so these are the only open asks",
       "app": "ecosystem",
       "addedOn": "2026-12-15"
+    },
+    {
+      "id": "churchconnect-make-stripe-test-keys-for-church-connect-so-an-agent-can-prove-the",
+      "title": "Make Stripe test keys for Church Connect so an agent can prove the $49 checkout without a real charge",
+      "why": "The $49 Ministry Pro checkout is fixed in code but has never been run end to end. The preview site uses the same live Stripe key as the real site, so any test there would be a real charge. With test keys on preview only, an agent can run the whole checkout with a test card and charge nobody.",
+      "steps": [
+        "In Stripe, switch to the Church Connect account (acct_1SD7H6DYKPvHDjdI) and turn on Test mode (top right).",
+        "Developers > API keys: copy the test Secret key (starts sk_test_) and the test Publishable key (starts pk_test_).",
+        "Product catalog: add a test product Ministry Pro at $49 per month and copy its price id (starts price_).",
+        "Send the three to an agent through the secure credential form, or paste them in Vercel project church-connect > Settings > Environment Variables for Preview only. Do not change the Production values."
+      ],
+      "kind": "credential",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://dashboard.stripe.com/test/apikeys",
+      "source": "ChurchConnect issue #833",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "2026-12-15: Vercel church-connect env list shows STRIPE_SECRET_KEY set once for both production and preview targets (no preview-only key), STRIPE_PRICE_MINISTRY_PRO likewise; CLAUDE.md says Stripe is live. No existing owner task for ChurchConnect Stripe test keys.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-15"
+    },
+    {
+      "id": "churchconnect-look-in-your-gmail-for-3-test-notes-from-hello-churchconnect-cloud",
+      "title": "Look in your Gmail for 3 test notes from hello.churchconnect.cloud and tell us which folder they landed in",
+      "why": "Before any page-visit note to a church is turned on, we need to know Gmail puts mail from our churchconnect.cloud address in the inbox, not spam. In November Gmail filed unitedundergod.org mail as spam. Only you can see where mail lands in your own Gmail.",
+      "steps": [
+        "Reply 'send the test' on this task (or tell any agent). An agent sends one sample page-visit note, one claim note and one Pro note to lincoln.nunnally@gmail.com from lincoln@hello.churchconnect.cloud.",
+        "Open Gmail on your phone and say for each one: Inbox, Promotions, or Spam."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://mail.google.com/",
+      "source": "ChurchConnect PR #858, issue #833",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "2026-12-15: Resend shows hello.churchconnect.cloud and churchconnect.cloud verified; the visitor confirmation of 2026-12-14 sent from info@churchconnect.cloud; no recorded Gmail placement test since the Dec 10 hold lift (issue #833). Page-visit notes are still off (owner decision task open).",
+      "app": "churchconnect",
+      "addedOn": "2026-12-15"
     }
   ]
 }
