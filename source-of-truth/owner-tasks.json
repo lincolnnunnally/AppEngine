@@ -4867,6 +4867,25 @@
       "verifiedHow": "2026-12-15: remit_to saved in platform_settings (Laser Engrave Market, 703 Green Street, Vidalia, GA 30474); remit.has_address passes with nothing missing, so invite and send are unlocked.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-14"
+    },
+    {
+      "id": "easypeazy-answer-the-chicago-church-that-asked-about-google-calendar-on-easypeaz",
+      "title": "Answer the Chicago church that asked about Google Calendar on EasyPeazy",
+      "why": "Fairfield Missionary Baptist Church built a draft site on Dec 1 and asked on Dec 2 if a Google Calendar can go on it. Nobody answered. They signed in again Dec 7 and have not paid the $12 to publish.",
+      "steps": [
+        "Open easypeazy.site admin, Support Tickets, and find the ticket titled Calender.",
+        "Reply with whether a Google Calendar can be added to their site, and send."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://easypeazy.site/admin",
+      "source": "lincolnnunnally/easypeazy#172",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "Read ep_support_tickets and ep_ticket_messages on 2026-12-15: ticket status open, one customer message, no admin reply. Agents hold no EasyPeazy admin sign-in to reply.",
+      "app": "easypeazy",
+      "addedOn": "2026-12-15"
     }
   ]
 }
