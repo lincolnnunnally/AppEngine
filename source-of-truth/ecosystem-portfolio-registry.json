@@ -4,28 +4,28 @@
   "generatedAt": "2026-11-04T18:40:00.000Z",
   "owner": "Lincoln",
   "summary": {
-    "totalApps": 49,
+    "totalApps": 50,
     "reviewReadyApps": 0,
-    "productionLiveApps": 38,
+    "productionLiveApps": 39,
     "blockedApps": 11,
     "byDeploymentState": {
-      "production_live": 38,
+      "production_live": 39,
       "production_blocked": 11
     },
     "byBuildState": {
-      "ready_for_vnext": 35,
+      "ready_for_vnext": 36,
       "review_blocked": 1,
       "ready_for_build": 1,
       "planned": 12
     },
     "nextSafeActions": {
-      "create_vnext_packet": 35,
+      "create_vnext_packet": 36,
       "stop_for_owner_approval": 2,
       "create_implementation_issue": 1,
       "create_planning_issue": 11
     },
     "byUrlStatus": {
-      "live": 38,
+      "live": 39,
       "awaiting_url": 8,
       "deployed_awaiting_domain": 1,
       "domain_owned_not_serving": 2
@@ -33,20 +33,20 @@
   },
   "apps": [
     {
-      "name": "AppEngine / We Succeed",
+      "name": "AppEngine",
       "slug": "appengine",
       "reviewUrl": "https://apps.unitedundergod.org",
-      "productionUrl": "https://www.we-succeed.org",
+      "productionUrl": "https://appengine.unitedundergod.org",
       "currentVersion": "2026-07-03-ops-attention-queue",
       "deploymentState": "production_live",
       "buildState": "ready_for_vnext",
       "nextSafeAction": "create_vnext_packet",
       "domain": {
-        "intendedDomain": "www.we-succeed.org",
+        "intendedDomain": "appengine.unitedundergod.org",
         "urlStatus": "live",
-        "nextStep": "Factory live at www.we-succeed.org; apps.unitedundergod.org is the public showcase only (health allowed). Keep Vercel + this registry aligned.",
-        "note": "productionUrl is the factory (we-succeed), not the showcase host. Showcase intentionally redirects most paths to /.",
-        "factsFrom": "owner-2026-07-03 + fleet-health-2026-07-30"
+        "nextStep": "Factory live at appengine.unitedundergod.org; apps.unitedundergod.org is the public showcase only (health allowed). Keep Vercel + this registry aligned.",
+        "note": "productionUrl is the factory, not the showcase host. Showcase intentionally redirects most paths to /. App Engine is not we-succeed.org (lock 2026-09-07; owner decision 2026-11-05 gave we-succeed.org to the uug-succeed site, see the we-succeed entry).",
+        "factsFrom": "owner-2026-07-03 + fleet-health-2026-07-30 + fleet-health-2026-12-15"
       },
       "sourceOfTruthFiles": [
         "CURRENT_SCOPE.md",
@@ -96,10 +96,39 @@
       "evidenceLinks": [
         {
           "label": "Live app",
+          "url": "https://appengine.unitedundergod.org"
+        }
+      ],
+      "lastUpdated": "2026-12-15T14:30:00.000Z"
+    },
+    {
+      "name": "We Succeed",
+      "slug": "we-succeed",
+      "reviewUrl": "https://www.we-succeed.org",
+      "productionUrl": "https://www.we-succeed.org",
+      "currentVersion": "uug-succeed-main",
+      "deploymentState": "production_live",
+      "buildState": "ready_for_vnext",
+      "nextSafeAction": "create_vnext_packet",
+      "domain": {
+        "intendedDomain": "we-succeed.org",
+        "urlStatus": "live",
+        "servingUrl": "https://www.we-succeed.org",
+        "nextStep": "None \u2014 live. Static site from lincolnnunnally/uug-succeed; its inquiry form posts to the shared LPL Supabase directly, so it has no /api of its own.",
+        "note": "Owner decision 2026-11-05: We Succeed consulting/services door (uug-succeed project). Not App Engine.",
+        "factsFrom": "domain-inventory + fleet-health-2026-12-15"
+      },
+      "sourceOfTruthFiles": [],
+      "linkedIssues": [],
+      "linkedPRs": [],
+      "blockers": [],
+      "evidenceLinks": [
+        {
+          "label": "Live site",
           "url": "https://www.we-succeed.org"
         }
       ],
-      "lastUpdated": "2026-07-03T19:18:00.000Z"
+      "lastUpdated": "2026-12-15T14:30:00.000Z"
     },
     {
       "name": "ChurchConnect",
