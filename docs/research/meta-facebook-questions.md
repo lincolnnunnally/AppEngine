@@ -1,5 +1,7 @@
 # Questions for Meta AI about Facebook and Instagram
 
+Answers: `meta-facebook-answers.md` (Muse, 2026-12-13).
+
 Written 2026-12-12. We run several Facebook Pages for one nonprofit and post to them with our own software
 through the official Pages API. Please answer for how Facebook and Instagram work today, not past years, and
 say so when you are unsure. Answers are treated as leads to check, not settled facts.

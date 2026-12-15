@@ -70,6 +70,9 @@ const API_PROBES = {
   'ai-website-design': { apiPath: '/api/health' },
   'toner-management': { apiPath: '/api/health' },
   appengine: { apiPath: '/api/health' },
+  // we-succeed.org is the static uug-succeed site; its form posts to the shared
+  // Supabase from the browser, so it has no /api to probe.
+  'we-succeed': { dataless: true },
   'live-on-mission': { dataless: true },
   'kids-need-dads': { dataless: true },
   'childfirst-solutions': { dataless: true },
