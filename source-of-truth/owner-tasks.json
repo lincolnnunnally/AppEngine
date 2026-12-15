@@ -5034,6 +5034,44 @@
       "verifiedHow": "Fetched https://www.churchconnect.cloud/gathering-to-growing live: 200, noindex meta and header, shows 'Contact: to be added'; ChurchConnect #857 merged and deployed; wording/contact/naming are Lincoln's decisions.",
       "app": "churchconnect",
       "addedOn": "2026-12-15"
+    },
+    {
+      "id": "churchconnect-extra-texts-sell-them-again-or-drop-the-7-50-line",
+      "title": "Extra texts: sell them again, or drop the $7.50 line?",
+      "why": "The site says 'extra texts are $7.50 per 500 texts', but buying more texts is switched off in the app, so a church that reads that line cannot do it.",
+      "steps": [
+        "Open churchconnect.cloud/for-churches and find the Ministry Pro paragraph.",
+        "Reply 'reopen extra texts' (we turn buying back on at $7.50 per 500) or 'drop the line' (we remove it from the site and the app)."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://www.churchconnect.cloud/for-churches",
+      "source": "ChurchConnect #833 / #858",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "Live /for-churches shows 'extra texts are $7.50 per 500 texts'; main backend/routes/church_sms.py calls require_text_purchase_closed ('Closed for churches'); the line is guarded as owner-approved copy in scripts/check-pricing-tiers-copy.js, so only Lincoln can change it.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-15"
+    },
+    {
+      "id": "churchconnect-pick-one-start-form-signup-or-start-free",
+      "title": "Pick one start form: /signup or /start-free",
+      "why": "Two sign-up doors work: /signup (from the site) and /start-free (from emails, guides, the sample church and the checkup). In the last 28 days /start-free loaded 62 times with 0 forms started. One door would be simpler and easier to improve.",
+      "steps": [
+        "Open both: churchconnect.cloud/signup and churchconnect.cloud/start-free.",
+        "Reply with the one to keep; we send the other one to it."
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://www.churchconnect.cloud/start-free",
+      "source": "ChurchConnect #833",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "Both /signup and /start-free return 200 live today; 62 loads / 0 starts for /start-free over 28 days from /api/ops/funnel per the #833 follow-up; which form wins is a product choice.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-15"
     }
   ]
 }
