@@ -1,33 +1,33 @@
 {
   "kind": "app_portfolio_registry",
   "schemaVersion": 1,
-  "generatedAt": "2026-11-04T18:40:00.000Z",
+  "generatedAt": "2026-12-15T00:00:00.000Z",
   "owner": "Lincoln",
   "summary": {
-    "totalApps": 50,
+    "totalApps": 53,
     "reviewReadyApps": 0,
-    "productionLiveApps": 39,
+    "productionLiveApps": 42,
     "blockedApps": 11,
     "byDeploymentState": {
-      "production_live": 39,
+      "production_live": 42,
       "production_blocked": 11
     },
     "byBuildState": {
-      "ready_for_vnext": 36,
+      "ready_for_vnext": 39,
       "review_blocked": 1,
       "ready_for_build": 1,
       "planned": 12
     },
     "nextSafeActions": {
-      "create_vnext_packet": 36,
+      "create_vnext_packet": 39,
       "stop_for_owner_approval": 2,
       "create_implementation_issue": 1,
       "create_planning_issue": 11
     },
     "byUrlStatus": {
-      "live": 39,
+      "live": 43,
       "awaiting_url": 8,
-      "deployed_awaiting_domain": 1,
+      "deployed_awaiting_domain": 0,
       "domain_owned_not_serving": 2
     }
   },
@@ -141,6 +141,7 @@
       "nextSafeAction": "stop_for_owner_approval",
       "domain": {
         "intendedDomain": "churchconnect.unitedundergod.org",
+        "alsoServedBy": ["churchconnect.cloud"],
         "urlStatus": "live",
         "nextStep": "The URL is healthy \u2014 the work is fixing production login (ChurchConnect PR #16 + the Vercel env correction), not the domain.",
         "note": "",
@@ -298,6 +299,7 @@
       "nextSafeAction": "create_vnext_packet",
       "domain": {
         "intendedDomain": "spark.unitedundergod.org",
+        "alsoServedBy": ["spark-of-hope.com"],
         "urlStatus": "live",
         "nextStep": "None \u2014 live at https://spark.unitedundergod.org.",
         "note": "Live-verified 2026-09-25: HTTP 200, title Spark of Hope; /hope-stories HTTP 200.",
@@ -403,6 +405,7 @@
       "nextSafeAction": "create_vnext_packet",
       "domain": {
         "intendedDomain": "bestlife.unitedundergod.org",
+        "alsoServedBy": ["best-life.us"],
         "urlStatus": "live",
         "servingUrl": "https://bestlife.unitedundergod.org",
         "nextStep": "None \u2014 live.",
@@ -436,6 +439,7 @@
       "nextSafeAction": "create_vnext_packet",
       "domain": {
         "intendedDomain": "liveonmission.unitedundergod.org",
+        "alsoServedBy": ["live-on-mission.com"],
         "urlStatus": "live",
         "nextStep": "None \u2014 live at https://liveonmission.unitedundergod.org. https://live-on-mission.com serves the same app.",
         "note": "Live-verified 2026-09-25: both hosts HTTP 200; /testimonies HTTP 200.",
@@ -475,6 +479,7 @@
       "nextSafeAction": "create_vnext_packet",
       "domain": {
         "intendedDomain": "dads.unitedundergod.org",
+        "alsoServedBy": ["kidsneeddad.com"],
         "urlStatus": "live",
         "nextStep": "None \u2014 live at https://dads.unitedundergod.org. https://kidsneeddad.com serves the same app.",
         "note": "Live-verified 2026-09-25: both hosts HTTP 200, title Kids Need Dads. Vercel project rebuilding-dads, repo lincolnnunnally/RebuildingDads.",
@@ -600,10 +605,11 @@
       "nextSafeAction": "create_planning_issue",
       "domain": {
         "intendedDomain": "snip.unitedundergod.org",
-        "urlStatus": "deployed_awaiting_domain",
-        "nextStep": "Cloudflare CNAME snip \u2192 cname.vercel-dns.com (Vercel domain already attached)",
-        "note": "Domain owned; nothing serving (owner, 2026-07-03).",
-        "factsFrom": "owner-2026-07-03"
+        "alsoServedBy": ["snip.show"],
+        "urlStatus": "live",
+        "nextStep": "None \u2014 live at https://snip.show and https://snip.unitedundergod.org (same app).",
+        "note": "Live-verified 2026-12-15: both hosts HTTP 200, title Snip.show. Vercel project snip-landing. Was 'Domain owned; nothing serving' (owner, 2026-07-03) before the CNAME landed.",
+        "factsFrom": "live-verified-2026-12-15"
       },
       "sourceOfTruthFiles": [
         "source-of-truth/ecosystem-build-ledger.md",
@@ -642,6 +648,7 @@
       "nextSafeAction": "create_vnext_packet",
       "domain": {
         "intendedDomain": "toner.unitedundergod.org",
+        "alsoServedBy": ["toner.management", "toner-management.com"],
         "urlStatus": "live",
         "servingUrl": "https://toner.management",
         "nextStep": "None — managed toner live at toner.management, toner-management.com, and toner.unitedundergod.org.",
@@ -1655,7 +1662,7 @@
         "urlStatus": "live",
         "servingUrl": "https://remembered.unitedundergod.org",
         "nextStep": "Public host is live. Wood coasters are $5 each, front and back printing/engraving included (Lincoln, 2026-11-05).",
-        "note": "Early Continuity live: signup, outbox, and Operate multi-shop. 2026-11-05 Lincoln: wood coasters are $5 each, front and back printing/engraving included (not $14/$12/$10). Owner task remembered-coaster-pricing-confirm is done. Front is the prospect mark plus a meaningful message; who this is for is system-only by default and optional on the back only, never on the front. The laser shop fulfills packs as a separate brand. Private repo lincolnnunnally/remembered. Owner desk is /admin in that repo (unsigned visitors go to /login). Production Vercel alias remembered-one.vercel.app, project remembered. No MRR recorded.",
+        "note": "Early Continuity live: signup, outbox, and Operate multi-shop. Stripe hosted Checkout is live for approved seller packs since 2026-11-05 (remembered PR #2; STRIPE_SECRET_KEY set on production by Lincoln 2026-11-05, after he confirmed coaster prices). 2026-11-05 Lincoln: wood coasters are $5 each, front and back printing/engraving included (not $14/$12/$10). Owner task remembered-coaster-pricing-confirm is done. Front is the prospect mark plus a meaningful message; who this is for is system-only by default and optional on the back only, never on the front. The laser shop fulfills packs as a separate brand. Private repo lincolnnunnally/remembered. Owner desk is /admin in that repo (unsigned visitors go to /login). Production Vercel alias remembered-one.vercel.app, project remembered. No MRR recorded.",
         "factsFrom": "continuity-2026-11-04"
       },
       "sourceOfTruthFiles": [
@@ -1872,6 +1879,90 @@
         "https://www.unitedundergod.org/apps"
       ],
       "lastUpdated": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "name": "Local Beef Club",
+      "slug": "local-beef-club",
+      "reviewUrl": "https://beef.unitedundergod.org",
+      "productionUrl": "https://beef.unitedundergod.org",
+      "currentVersion": "production",
+      "deploymentState": "production_live",
+      "buildState": "ready_for_vnext",
+      "nextSafeAction": "create_vnext_packet",
+      "domain": {
+        "intendedDomain": "beef.unitedundergod.org",
+        "urlStatus": "live",
+        "servingUrl": "https://beef.unitedundergod.org",
+        "nextStep": "None — live and taking reservations (no charge). First drop waits on the farm and processor numbers; licensing and Stripe account are open owner tasks.",
+        "note": "Scheduled local beef drops from South Georgia ranches, processed and picked up in Vidalia; pork, chicken and lamb lists open. Vercel project local-beef-club, repo lincolnnunnally/local-beef-club. Owner tasks: local-beef-club-* in owner-tasks.json.",
+        "factsFrom": "live-verified-2026-12-15"
+      },
+      "sourceOfTruthFiles": [
+        "lincolnnunnally/local-beef-club"
+      ],
+      "linkedIssues": [],
+      "linkedPRs": [],
+      "blockers": [],
+      "evidenceLinks": [
+        "https://beef.unitedundergod.org"
+      ],
+      "lastUpdated": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "name": "SingTrue",
+      "slug": "singtrue",
+      "reviewUrl": "https://singtrue.unitedundergod.org",
+      "productionUrl": "https://singtrue.unitedundergod.org",
+      "currentVersion": "production",
+      "deploymentState": "production_live",
+      "buildState": "ready_for_vnext",
+      "nextSafeAction": "create_vnext_packet",
+      "domain": {
+        "intendedDomain": "singtrue.unitedundergod.org",
+        "urlStatus": "live",
+        "servingUrl": "https://singtrue.unitedundergod.org",
+        "nextStep": "None — live. Speech Coach (own app or inside SingTrue) is an open owner decision.",
+        "note": "On-device real-time singing coach; no audio is uploaded. Listed in LPL UUG_SUBDOMAIN_STANDARD.md. Vercel project singtrue-vocal-coach, repo lincolnnunnally/singtrue.",
+        "factsFrom": "live-verified-2026-12-15"
+      },
+      "sourceOfTruthFiles": [
+        "life-produces-life-source-of-truth/_SOURCE_OF_TRUTH/UUG_SUBDOMAIN_STANDARD.md"
+      ],
+      "linkedIssues": [],
+      "linkedPRs": [],
+      "blockers": [],
+      "evidenceLinks": [
+        "https://singtrue.unitedundergod.org"
+      ],
+      "lastUpdated": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "name": "Solution Desk",
+      "slug": "solution-desk",
+      "reviewUrl": "https://desk.unitedundergod.org",
+      "productionUrl": "https://desk.unitedundergod.org",
+      "currentVersion": "production",
+      "deploymentState": "production_live",
+      "buildState": "ready_for_vnext",
+      "nextSafeAction": "create_vnext_packet",
+      "domain": {
+        "intendedDomain": "desk.unitedundergod.org",
+        "urlStatus": "live",
+        "servingUrl": "https://desk.unitedundergod.org",
+        "nextStep": "None — live. Tell us what's hard; get a working custom tool, usually free, no account.",
+        "note": "Owner toolbox: for someone with a problem that isn't one of our products; does the same job as Solve on the dashboard and is the more complete one. Vercel project solution-desk (also solution-desk.vercel.app), repo lincolnnunnally/solution-desk.",
+        "factsFrom": "live-verified-2026-12-15"
+      },
+      "sourceOfTruthFiles": [
+        "source-of-truth/owner-toolbox.json"
+      ],
+      "linkedIssues": [],
+      "linkedPRs": [],
+      "blockers": [],
+      "evidenceLinks": [
+        "https://desk.unitedundergod.org"
+      ],
+      "lastUpdated": "2026-12-15T00:00:00.000Z"
     }
   ],
   "guardrails": {

@@ -343,6 +343,35 @@ const DISPLAY: Record<string, DisplayMeta> = {
     group: "Church & community",
     liveUrl: "https://sanctuaryavl.unitedundergod.org"
   },
+  // Added 2026-12-15. We Succeed was live with a blank card; the other three
+  // were live but missing from the registry. Lines condense each live site.
+  "we-succeed": {
+    publicName: "We Succeed",
+    tagline:
+      "One local partner for businesses, churches, charities, and local governments around Vidalia — get found, reach more people, and run smoother.",
+    group: "Everyday services",
+    liveUrl: "https://www.we-succeed.org"
+  },
+  "local-beef-club": {
+    publicName: "Local Beef Club",
+    tagline:
+      "Know your farmer, know your food — scheduled beef drops from South Georgia ranches, processed and picked up in Vidalia.",
+    group: "Everyday services",
+    liveUrl: "https://beef.unitedundergod.org"
+  },
+  "solution-desk": {
+    publicName: "Solution Desk",
+    tagline:
+      "Tell us what's eating your time and get a working custom tool for it — usually free, no account required.",
+    group: "The builder",
+    liveUrl: "https://desk.unitedundergod.org"
+  },
+  singtrue: {
+    publicName: "SingTrue",
+    tagline: "A real-time singing coach that shows your pitch as you sing — practice runs on your device, and no audio is uploaded.",
+    group: "Hope & transformation",
+    liveUrl: "https://singtrue.unitedundergod.org"
+  },
   "jeep-meetup": {
     publicName: "South Georgia Jeep Meetup",
     // Condensed from the app's own live site description (2026-12-10).
