@@ -4886,6 +4886,25 @@
       "verifiedHow": "Read ep_support_tickets and ep_ticket_messages on 2026-12-15: ticket status open, one customer message, no admin reply. Agents hold no EasyPeazy admin sign-in to reply.",
       "app": "easypeazy",
       "addedOn": "2026-12-15"
+    },
+    {
+      "id": "churchconnect-say-yes-or-no-to-the-first-10-website-emails-to-visited-churches",
+      "title": "Say yes or no to the first 10 website emails to visited churches",
+      "why": "People looked these churches up in the directory and they have no website. The email says how many and offers the $12-a-year site. It stays off until you see the list.",
+      "steps": [
+        "Open the list and the email Claude sent you in the Claude Code chat of 2026-12-15 (file visited-website-first-day.md)",
+        "Reply yes, or say what to change"
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": null,
+      "source": "ChurchConnect PR #853",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "Built the first day's list on 2026-12-15 by running the send's own query on live data; the email is switched off in settings (visited_no_site_enabled not set)",
+      "app": "churchconnect",
+      "addedOn": "2026-12-15"
     }
   ]
 }
