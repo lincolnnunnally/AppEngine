@@ -613,9 +613,9 @@
       "id": "ideas-direct-posting-credentials",
       "app": "ideas",
       "title": "Create the Google app so YouTube Shorts can post (LinkedIn can wait)",
-      "why": "The short 8-second videos are made and already post as Reels on Instagram and the United Under God Facebook Page. YouTube Shorts is built and live in ChurchConnect: once a channel is connected it posts one Short a day from those videos, taking turns between the sites. The only thing missing is a Google app in your name, which only you can create. LinkedIn is not built yet and still needs a Company Page and its own developer app.",
+      "why": "The short 8-second videos are made and already post as Reels on Instagram and the United Under God Facebook Page. YouTube Shorts is built and live in ChurchConnect: once a channel is connected it posts one Short a day from those videos, taking turns between the sites that fit United Under God. The only thing missing is a Google app in your name, which only you can create. LinkedIn is not built yet and still needs a Company Page and its own developer app.",
       "steps": [
-        "Pick the channel. Recommended: one United Under God YouTube channel that carries every site's Shorts (each Short names its site).",
+        "Pick the channel. Recommended: one United Under God YouTube channel. Only the sites that speak United Under God's why post there (Kids Need Dads, Rally, Kid Safe, Kindred, Aligned Souls, plus ChurchConnect and United Under God's own pieces). Business tools like Commons, EasyPeazy and the shops never do.",
         "Go to console.cloud.google.com. Use the project that already holds the Maps keys, or make a new one. Under APIs & Services, Library, turn on \"YouTube Data API v3\".",
         "Under APIs & Services, OAuth consent screen: choose External, fill in the app name and your email, then press \"Publish app\" so it says In production. Leaving it in Testing makes the connection stop working every 7 days. An unverified-app warning when you sign in is fine.",
         "Under APIs & Services, Credentials: Create credentials, OAuth client ID, type Web application. Add this exact redirect URI: https://www.churchconnect.cloud/api/social/youtube/callback",
@@ -631,8 +631,8 @@
       "requestedBy": "Claude (Ideas session)",
       "addedOn": "2026-11-01",
       "status": "open",
-      "verifiedOn": "2026-12-14",
-      "verifiedHow": "2026-12-14, live: church-connect production is READY on main cdc1845 (#851). GET www.churchconnect.cloud/api/social/youtube/callback?error=access_denied returns 302 to /admin?social_oauth=failure&provider=youtube&reason=denied; a forged state returns reason=expired; /api/admin/social/youtube/connect without sign-in returns 401. Connect answers 503 'not configured' until YOUTUBE_CLIENT_ID/SECRET exist, which only Lincoln can create. Reels exist: ideas reels cron made 3 reels at 15:47 UTC (8 s, 1080x1920 MP4)."
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "2026-12-14, live: church-connect production is READY on main cdc1845 (#851). GET www.churchconnect.cloud/api/social/youtube/callback?error=access_denied returns 302 to /admin?social_oauth=failure&provider=youtube&reason=denied; a forged state returns reason=expired; /api/admin/social/youtube/connect without sign-in returns 401. Connect answers 503 'not configured' until YOUTUBE_CLIENT_ID/SECRET exist, which only Lincoln can create. Reels exist: ideas reels cron made 3 reels at 15:47 UTC (8 s, 1080x1920 MP4). 2026-12-15: the channel's site list was narrowed to United Under God's own sites after a Commons guide went out on the United Under God Page (ChurchConnect PR #866)."
     },
     {
       "id": "toner-management-com-dns",
