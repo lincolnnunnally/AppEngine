@@ -4444,7 +4444,7 @@
       ],
       "kind": "decision",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": null,
       "source": "ChurchConnect PR 838",
       "requestedBy": "Claude (ChurchConnect session)",
@@ -4885,6 +4885,26 @@
       "verifiedOn": "2026-12-15",
       "verifiedHow": "Read ep_support_tickets and ep_ticket_messages on 2026-12-15: ticket status open, one customer message, no admin reply. Agents hold no EasyPeazy admin sign-in to reply.",
       "app": "easypeazy",
+      "addedOn": "2026-12-15"
+    },
+    {
+      "id": "churchconnect-say-yes-or-no-add-an-offer-of-help-to-the-letter-associations-get",
+      "title": "Say yes or no: add an offer of help to the letter associations get",
+      "why": "You asked on Dec 15 to tell associations about what we have that helps them serve their churches. The letter already tells them who is looking up their churches and mentions the buying program. It does not yet offer them anything for their own work. Changing the letter's wording is yours to approve.",
+      "steps": [
+        "Read the proposed new paragraph: 'If it would help, we can send you a short list for your association: which of your churches people are looking up, and which of their pages are missing service times, a phone number or a website. Just reply and we will send it.'",
+        "Reply in chat with yes, no, or your own wording. Claude adds it to the letter and nothing else changes.",
+        "Optional second line, only if you want it now: a link to the For Associations page (shared church and pastor roster, events and training). Claude recommends waiting on this one until the association prices are decided, because that page mentions a 30-day trial."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://www.churchconnect.cloud/for-associations",
+      "source": "ChurchConnect, owner message 2026-12-15",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "2026-12-15: read render_association_visits in backend/utils/triggered_notes.py (no offer of help to the association beyond 'just reply'; buying paragraph is already sent); the letter has been live since 2026-12-14; www.churchconnect.cloud/for-associations answers 200 and says '30-day association trial'; the association prices task is still open; 1,210 Georgia churches are tied to 33 associations i",
+      "app": "churchconnect",
       "addedOn": "2026-12-15"
     }
   ]
