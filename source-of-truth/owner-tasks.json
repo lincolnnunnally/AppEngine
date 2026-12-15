@@ -5013,6 +5013,27 @@
       "verifiedHow": "2026-12-15: Resend shows hello.churchconnect.cloud and churchconnect.cloud verified; the visitor confirmation of 2026-12-14 sent from info@churchconnect.cloud; no recorded Gmail placement test since the Dec 10 hold lift (issue #833). Page-visit notes are still off (owner decision task open).",
       "app": "churchconnect",
       "addedOn": "2026-12-15"
+    },
+    {
+      "id": "churchconnect-approve-the-gathering-to-growing-page-wording-and-pick-its-contact",
+      "title": "Approve the Gathering to Growing page wording and pick its contact",
+      "why": "The pastor-interview page for ChurchConnect #840 is built and live as an unlisted draft (noindex, not linked). It cannot go public until you approve its words, which are all taken from the issue.",
+      "steps": [
+        "Open the draft at churchconnect.cloud/gathering-to-growing and read it.",
+        "Reply with approve or your changes. If you have your own draft (gathering-to-growing-website-page.md), send it and it replaces ours.",
+        "Say which contact it should show: an email, a phone number, or a form.",
+        "Say if you are fine being named on it (\"Lincoln helps set it up\") and if the pilot may be called Free (other pages keep Free for the Free plan)."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://www.churchconnect.cloud/gathering-to-growing",
+      "source": "ChurchConnect PR #857",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "Fetched https://www.churchconnect.cloud/gathering-to-growing live: 200, noindex meta and header, shows 'Contact: to be added'; ChurchConnect #857 merged and deployed; wording/contact/naming are Lincoln's decisions.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-15"
     }
   ]
 }
