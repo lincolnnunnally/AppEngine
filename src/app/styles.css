@@ -8952,3 +8952,55 @@ a.dx-chip {
   .wording-side { position: static; max-height: none; }
   .wording-frame { height: 70vh; min-height: 420px; }
 }
+
+/* Town pages (/towns): parts of a town by who decides. */
+.town-lanes { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.town-chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.town-chip--on { border-color: var(--lime); color: var(--lime); }
+.town-chip--capped b { color: var(--pink); }
+.town-chip--some-taken b { color: var(--gold); }
+.town-chip--ready b { color: var(--lime); }
+.town-chip--nothing-yet b { color: var(--muted); }
+.town-sub {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 18px 0 6px;
+}
+.town-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 1rem; line-height: 1.45; }
+.town-cap {
+  border: 1px solid color-mix(in srgb, var(--pink) 55%, transparent);
+  background: color-mix(in srgb, var(--pink) 6%, transparent);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 12px 0;
+}
+.town-taken { color: var(--muted); }
+.town-pieces { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.town-piece { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.town-piece span { color: var(--lime); font-size: 0.86rem; }
+.town-piece--taken { opacity: 0.45; text-decoration: line-through; }
+.town-piece--taken span { color: var(--muted); text-decoration: none; display: inline-block; }
+.town-edit { margin-top: 14px; }
+.town-edit summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; padding: 6px 0; }
+.town-form { display: grid; gap: 10px; max-width: 460px; margin: 10px 0 16px; }
+.town-form label { display: grid; gap: 4px; font-size: 0.9rem; color: var(--muted); }
+.town-form input,
+.town-form select {
+  font: inherit;
+  font-size: 1rem;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+}

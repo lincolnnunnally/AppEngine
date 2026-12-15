@@ -114,3 +114,33 @@ most of the work."
 No app or agent waits on a call, visit, post or test piece from him. Agents build the path that works
 without it and say what his step would add. How this changes his to-do list is in
 `source-of-truth/owner-task-queue.md`, "What blocker means".
+
+## 2026-12-15 — One town, several deciders; nothing sold twice in one town
+
+Lincoln, 2026-12-15: "The same government may be in charge of multiple different things. There are
+different people who make the decisions on those things so someone deciding on a website or improved
+marketing and event scheduling for a government is going to be different than the person who runs the
+tourism center who is making the decision on the laser designs. The two may be linked, but they're also
+separate. So make it easy for me to navigate and get to the things I need to so that the person I'm
+talking to only receives the information they are concerned with."
+
+"We are not trying to oversaturate cities with multiple places, trying to resell our same products or
+the same designs, but we would like to have designs grayed out once someone has chosen that."
+
+"We have already sold products to the Vidalia tourist center and one store in Vidalia is offering our
+products and one pet facility is offering our tags so for the time being downtown Vidalia is capped for
+laser engraved products, but we could always offer kids safe products to the school or churches, and we
+still have several different visitor gifts that we can offer churches although first Baptist Church
+Vidalia has given us a tentative order for the square Acacia wood coasters."
+
+What this means for agents:
+
+- Work in a town is prepared together, and shown apart. The town pages (`/towns` on the dashboard) split
+  each town by who decides: city or county office, visitor center, churches, schools, businesses. A link
+  made for one of them is never put in front of another.
+- Once a place in a town has chosen a design or a product, it is greyed out for everyone else in that
+  town. Do not offer it to a second place there.
+- Downtown Vidalia is capped for laser engraved products for now (tourist center, one store, one pet
+  facility). Do not send laser offers to more Vidalia shops or the visitor center until he lifts it on the
+  town page. Kid Safe for schools and churches, and church visitor gifts, are still open there.
+- He did not name the store or the pet facility. Do not guess; the names are typed in on the town page.
