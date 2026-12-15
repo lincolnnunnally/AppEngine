@@ -613,7 +613,7 @@
       "id": "ideas-direct-posting-credentials",
       "app": "ideas",
       "title": "Create the Google app so YouTube Shorts can post (LinkedIn can wait)",
-      "why": "The short 8-second videos are made and already post as Reels on Instagram and the United Under God Facebook Page. YouTube Shorts is built and live in ChurchConnect: once a channel is connected it posts one Short a day from those videos, taking turns between the sites that fit United Under God. The only thing missing is a Google app in your name, which only you can create. LinkedIn is not built yet and still needs a Company Page and its own developer app.",
+      "why": "YouTube Shorts is built and live in ChurchConnect: once a channel is connected it posts one Short a day, taking turns between the sites that fit United Under God. On 2026-12-15 the first 8-second reels were not good enough, so reels and Shorts are paused until you approve a better format (see the task about the sample reel). Do this only after you approve one. The missing piece is a Google app in your name, which only you can create. LinkedIn is not built yet and still needs a Company Page and its own developer app.",
       "steps": [
         "Pick the channel. Recommended: one United Under God YouTube channel. Only the sites that speak United Under God's why post there (Kids Need Dads, Rally, Kid Safe, Kindred, Aligned Souls, plus ChurchConnect and United Under God's own pieces). Business tools like Commons, EasyPeazy and the shops never do.",
         "Go to console.cloud.google.com. Use the project that already holds the Maps keys, or make a new one. Under APIs & Services, Library, turn on \"YouTube Data API v3\".",
@@ -625,14 +625,14 @@
         "LinkedIn, later if you want it: a LinkedIn Company Page, then a LinkedIn developer app verified by that Page that applies for the Community Management API. Tell an agent before you start."
       ],
       "kind": "credential",
-      "priority": "recommended",
+      "priority": "optional",
       "link": "https://console.cloud.google.com/apis/library/youtube.googleapis.com",
       "source": "ChurchConnect PR #845, #850, #851; ideas-app PR #50",
       "requestedBy": "Claude (Ideas session)",
       "addedOn": "2026-11-01",
       "status": "open",
       "verifiedOn": "2026-12-15",
-      "verifiedHow": "2026-12-14, live: church-connect production is READY on main cdc1845 (#851). GET www.churchconnect.cloud/api/social/youtube/callback?error=access_denied returns 302 to /admin?social_oauth=failure&provider=youtube&reason=denied; a forged state returns reason=expired; /api/admin/social/youtube/connect without sign-in returns 401. Connect answers 503 'not configured' until YOUTUBE_CLIENT_ID/SECRET exist, which only Lincoln can create. Reels exist: ideas reels cron made 3 reels at 15:47 UTC (8 s, 1080x1920 MP4). 2026-12-15: the channel's site list was narrowed to United Under God's own sites after a Commons guide went out on the United Under God Page (ChurchConnect PR #866)."
+      "verifiedHow": "2026-12-14, live: church-connect production is READY on main cdc1845 (#851). GET www.churchconnect.cloud/api/social/youtube/callback?error=access_denied returns 302 to /admin?social_oauth=failure&provider=youtube&reason=denied; a forged state returns reason=expired; /api/admin/social/youtube/connect without sign-in returns 401. Connect answers 503 'not configured' until YOUTUBE_CLIENT_ID/SECRET exist, which only Lincoln can create. Reels exist: ideas reels cron made 3 reels at 15:47 UTC (8 s, 1080x1920 MP4). 2026-12-15: the channel's site list was narrowed to United Under God's own sites after a Commons guide went out on the United Under God Page (ChurchConnect PR #866). 2026-12-15 evening: reels paused (ideas-app PR #52, live); no article has a reel, so nothing would post as a Short until a new format is approved."
     },
     {
       "id": "toner-management-com-dns",
@@ -5193,6 +5193,44 @@
       "verifiedOn": "2026-12-15",
       "verifiedHow": "2026-12-15: OpenAI's measurement pages (developers.openai.com/ads/measurement-pixel and /conversions-api, read through a fetch agent) say the Pixel ID is created in the Conversions tab of Ads Manager and server events need a Conversions API key as a Bearer token. Confirmed in the merged code that the integration reads exactly OPENAI_ADS_PIXEL_ID, OPENAI_ADS_CONVERSIONS_API_KEY and OPENAI_ADS_ENABL",
       "app": "churchconnect",
+      "addedOn": "2026-12-15"
+    },
+    {
+      "id": "ideas-watch-the-sample-reel-and-say-yes-or-what-to-change",
+      "title": "Watch the sample reel and say yes, or what to change",
+      "why": "Reels and Shorts are paused because the first ones were not good. Nothing posts as video again until you approve a format. The sample is 31 seconds: a real voice reads one idea from a Kids Need Dads article over real-life scenes, with large steady captions and a closing card for kidsneeddad.com.",
+      "steps": [
+        "Open the link (the Claude session) and play sample-reel.mp4.",
+        "Reply there: yes, make reels this way; or say what to change (voice, pictures, captions, length, which sites)."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://claude.ai/code/session_01JiHrgEE8xrfS3iwnqhUxnU",
+      "source": "ideas-app PR #51, #52",
+      "requestedBy": "Claude (Ideas session)",
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "2026-12-15 22:30 UTC: ideas-app production READY on main 4f6217c (#52) with the reels cron removed; lpl_articles has 0 of 994 rows with reel_url, so no video can post. Sample rendered and checked frame by frame: captions do not move (pixels unchanged except when a word changes), background drifts about half a grey level per frame.",
+      "app": "ideas",
+      "addedOn": "2026-12-15"
+    },
+    {
+      "id": "ideas-delete-the-two-bad-reels-from-2026-12-15",
+      "title": "Delete the two bad reels from 2026-12-15?",
+      "why": "Two of the first reels are still up: the Commons piece on the United Under God Facebook Page (a business tool that does not belong there) and the first reel with the shaking letters on the ChurchConnect Instagram. An agent can delete them, but deleting is permanent, so it waits for your yes.",
+      "steps": [
+        "Reply in the Claude session (or tell any agent): delete both, delete one, or keep them.",
+        "The Facebook one is at the link. The Instagram one is instagram.com/reel/Dg-GXkatBuO"
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://www.facebook.com/reel/1478334800478108",
+      "source": "ChurchConnect PR #866; ideas-app PR #51",
+      "requestedBy": "Claude (Ideas session)",
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "2026-12-15: both posts recorded as published in cc_social_media_posts (Instagram 13:08 UTC, United Under God Facebook Page reconciled 21:07 UTC). Cause fixed: #866 live (READY on main 1220714) keeps business tools off the UUG Page; #51 removed the shaking text.",
+      "app": "ideas",
       "addedOn": "2026-12-15"
     }
   ]
