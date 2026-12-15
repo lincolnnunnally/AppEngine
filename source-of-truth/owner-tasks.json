@@ -4917,7 +4917,7 @@
       ],
       "kind": "decision",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": null,
       "source": "ChurchConnect PR #853",
       "requestedBy": "Claude Code",
