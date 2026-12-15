@@ -216,6 +216,7 @@
     "growth:register": "node scripts/register-app-telemetry.mjs",
     "growth:ship": "node scripts/ship-growth-foundation.mjs",
     "smoke:growth-telemetry": "node scripts/smoke-growth-telemetry.js",
+    "smoke:ad-attribution": "node scripts/smoke-ad-attribution.mjs",
     "growth:labels": "node scripts/ensure-ai-labels.mjs",
     "growth:loop": "node scripts/growth-loop.mjs",
     "dupes:check": "node scripts/check-duplicate-files.js",
