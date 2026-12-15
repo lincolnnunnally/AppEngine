@@ -5078,13 +5078,13 @@
       "title": "Pick how the Country Kottage logo sits in her website header (A, B or C)",
       "why": "Her cottage logo is now her tab icon, but her website header still shows only her name. A logo in the header changes how the site looks, so it waits for your pick.",
       "steps": [
-        "Look at the picture sent in chat on Dec 15 (A: name only, as now. B: small logo beside the name. C: bigger logo beside the name).",
-        "Reply in chat with A, B or C."
+        "Open the picture: https://dashboard.unitedundergod.org/task-pictures/country-kottage-header-logo.jpg (A: name only, as now. B: small logo beside the name. C: bigger logo beside the name). It shows each one on a computer and on a phone.",
+        "Reply in chat with A, B or C. The agent recommends C, because the cottage is easier to make out at that size. \"You decide\" is an answer, and means C."
       ],
       "kind": "decision",
       "priority": "recommended",
       "status": "open",
-      "link": "https://countrykottage.easypeazy.site/",
+      "link": "https://dashboard.unitedundergod.org/task-pictures/country-kottage-header-logo.jpg",
       "source": "ai-website-design PR #131",
       "requestedBy": "Claude Code",
       "verifiedOn": "2026-12-15",
