@@ -5134,7 +5134,7 @@
     {
       "id": "wp-easypeazy-db-secret",
       "title": "Add SUPABASE_DB_URL to the EasyPeazy repo's GitHub secrets (last step before WP Easy Peazy opens for sale)",
-      "why": "Every other key for the WP Easy Peazy build job is in place and the job runs again. It still cannot see SUPABASE_DB_URL, so it cannot read paid orders, and sales stay closed until it can. A test run on 2026-12-15 found it under no name in Secrets or Variables, so it was likely never saved. An agent can't save a GitHub secret.",
+      "why": "On hold (owner, 2026-12-15): WP Easy Peazy waits while other apps get attention. Do this when you want to open it. Every other key for the WP Easy Peazy build job is in place and the job runs again. It still cannot see SUPABASE_DB_URL, so it cannot read paid orders, and sales stay closed until it can. A test run on 2026-12-15 found it under no name in Secrets or Variables, so it was likely never saved. An agent can't save a GitHub secret.",
       "steps": [
         "This needs a computer where you are signed in to Vercel and GitHub, not your phone.",
         "Vercel → project easypeazy-api → Settings → Environment Variables → SUPABASE_DB_URL → click the eye and copy the value (it starts with postgresql://): https://vercel.com/life-produces-life/easypeazy-api/settings/environment-variables",
@@ -5142,7 +5142,7 @@
         "Tap Done. An agent runs the build job, then opens WP Easy Peazy for sale."
       ],
       "kind": "credential",
-      "priority": "blocker",
+      "priority": "optional",
       "status": "open",
       "link": "https://github.com/lincolnnunnally/easypeazy/settings/secrets/actions",
       "source": "easypeazy PR #178",
