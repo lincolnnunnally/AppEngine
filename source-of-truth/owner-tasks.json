@@ -5110,6 +5110,26 @@
       "verifiedHow": "Read awd_sites and awd_accounts Dec 15: the site's account email ends in appengine.test. The store add-on row for her site is active with no charge. Hold emails go to the account's email (ownerEmailForSite).",
       "app": "easypeazy",
       "addedOn": "2026-12-15"
+    },
+    {
+      "id": "easypeazy-click-the-cloudflare-confirmation-link-so-replies-to-hello-easypeazy-s",
+      "title": "Click the Cloudflare confirmation link so replies to hello@easypeazy.site reach you",
+      "why": "EasyPeazy emails are about to come from hello@easypeazy.site. Replies to that address forward to your business inbox, but Cloudflare will not forward anything until you confirm the inbox is yours. Until then the sender stays on the unitedundergod.org address.",
+      "steps": [
+        "Open your business inbox (the unitedundergod.org one on Spaceship) and find the email from Cloudflare titled something like 'Verify your Email Routing address'. Check spam if it is not there.",
+        "Click the verify link in that email.",
+        "Tell the agent it is done; the agent then adds the forward and switches the sender."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://dash.cloudflare.com/?to=/:account/email-service/routing",
+      "source": "easypeazy sender domain setup (no PR; DNS and email service settings)",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "2026-12-15: Cloudflare API shows email routing enabled and ready on easypeazy.site with the destination address added and not yet verified; rules cannot target an unverified destination. unitedundergod.org MX points at spacemail, so the inbox receives mail. No agent can click the link.",
+      "app": "easypeazy",
+      "addedOn": "2026-12-15"
     }
   ]
 }
