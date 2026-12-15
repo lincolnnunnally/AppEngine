@@ -34,6 +34,16 @@ The catalog is not abstract — it is mined from the completed repos, **verified
 
 Each block's `primarySource` names the actual files to mine first.
 
+## Ad Attribution - 2026-12-15
+
+`ad-attribution`: campaign tags (`utm_*`) and ad click references (OpenAI `oppref`) kept from the landing page
+to sign-up and payment, a per-campaign report, and consent-gated conversion reporting to an ad platform that
+never carries person or customer data. Primary sources: `shared-client/lpl-telemetry/telemetry.ts`
+(`getAttribution`), `shared-client/lpl-telemetry/landing.js`, `shared-client/ad-attribution/ad-conversions.mjs`,
+ChurchConnect `backend/utils/ad_attribution.py` and `backend/routes/owner_insights.py` (`/api/insights/acquisition`).
+Rules and wiring steps: `source-of-truth/ad-attribution.md`. Reuse this before adding any pixel, tag or
+campaign tracking to an app.
+
 ## Kindred Mining Update - 2026-06-27
 
 Kindred now contributes more than the original `connection-engine` entry. The repo has been mined into catalog-visible reusable blocks and a separate template layer:

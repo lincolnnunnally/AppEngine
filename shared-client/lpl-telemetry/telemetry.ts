@@ -19,6 +19,15 @@ const ANON_KEY = 'lpl_anon';
 const SESSION_KEY = 'lpl_sess';
 const SESSION_TS_KEY = 'lpl_sess_ts';
 const UTM_KEY = 'lpl_utm';
+const ATTRIBUTION_KEY = 'lpl_attr';
+const AD_CONSENT_KEY = 'lpl_ad_consent';
+
+// Click references an ad platform appends to the landing address. The value is opaque and belongs to the
+// platform; it is kept on this device only, never put in an analytics event, and handed to the app's own
+// server at sign-up so a conversion can be reported for the click (OpenAI: oppref, kept 30 days).
+const CLICK_ID_KEYS = ['oppref'] as const;
+const ATTRIBUTION_MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000;
+const CLICK_ID_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
 const SESSION_IDLE_MS = 30 * 60 * 1000; // a new session after 30 min of inactivity
 const FLUSH_INTERVAL_MS = 5000;
@@ -132,6 +141,135 @@ function sessionId(): string {
   return id;
 }
 
+export type Touch = {
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_term?: string;
+  utm_content?: string;
+  /** The page the visitor arrived on (secrets masked) and the site they came from (origin only). */
+  landing_path?: string;
+  referrer?: string;
+  at: string;
+};
+
+export type Attribution = {
+  /** The first tagged arrival in the last 90 days, and the most recent one. */
+  first?: Touch;
+  last?: Touch;
+  /** Ad click references by name, each with the time it arrived. */
+  click_ids?: Record<string, { value: string; at: string }>;
+  ad_consent?: 'granted' | 'declined' | 'unset';
+  anon_id?: string;
+};
+
+function readAttribution(): Attribution {
+  const raw = safeGet('localStorage', ATTRIBUTION_KEY);
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw) as Attribution;
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function fresh(at: string | undefined, maxAge: number): boolean {
+  const t = at ? Date.parse(at) : NaN;
+  return Number.isFinite(t) && Date.now() - t <= maxAge;
+}
+
+/**
+ * Remember how this visitor arrived, across visits. The session's UTM tags (lpl_utm) are forgotten after
+ * 30 idle minutes, which loses the campaign for anyone who reads today and signs up next week. This keeps
+ * the first and the latest tagged arrival for 90 days and an ad click reference for 30, on this device.
+ */
+function rememberArrival(): void {
+  const params = new URLSearchParams(window.location.search);
+  const touch: Touch = { at: new Date().toISOString() };
+  let tagged = false;
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'] as const) {
+    const value = params.get(key);
+    if (value) {
+      touch[key] = value.slice(0, 120);
+      tagged = true;
+    }
+  }
+  const clicks: Record<string, { value: string; at: string }> = {};
+  for (const key of CLICK_ID_KEYS) {
+    const value = params.get(key);
+    if (value) clicks[key] = { value: value.slice(0, 512), at: touch.at };
+  }
+  const clicked = Object.keys(clicks).length > 0;
+  if (!tagged && !clicked) return;
+
+  touch.landing_path = safePath(window.location.pathname);
+  const ref = referrerOrigin();
+  if (ref) touch.referrer = ref;
+
+  const stored = readAttribution();
+  const next: Attribution = {
+    first: stored.first && fresh(stored.first.at, ATTRIBUTION_MAX_AGE_MS) ? stored.first : touch,
+    last: touch,
+    click_ids: { ...(stored.click_ids ?? {}), ...clicks },
+  };
+  safeSet('localStorage', ATTRIBUTION_KEY, JSON.stringify(next));
+}
+
+/** A browser's Global Privacy Control or Do Not Track signal is a "no" nobody has to click. */
+function browserOptedOut(): boolean {
+  const gpc = (window.navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl;
+  return gpc === true || doNotTrackEnabled();
+}
+
+/** Whether this visitor has allowed ad measurement. 'unset' means nobody has asked yet. */
+export function adConsent(): 'granted' | 'declined' | 'unset' {
+  if (!isBrowser()) return 'unset';
+  if (browserOptedOut()) return 'declined';
+  const value = safeGet('localStorage', AD_CONSENT_KEY);
+  return value === 'granted' || value === 'declined' ? value : 'unset';
+}
+
+/** Record the visitor's answer. A "no" also forgets any ad click reference already kept. */
+export function setAdConsent(granted: boolean): void {
+  if (!isBrowser()) return;
+  safeSet('localStorage', AD_CONSENT_KEY, granted ? 'granted' : 'declined');
+  if (!granted) {
+    const stored = readAttribution();
+    if (stored.click_ids) {
+      delete stored.click_ids;
+      safeSet('localStorage', ATTRIBUTION_KEY, JSON.stringify(stored));
+    }
+  }
+}
+
+/**
+ * How this visitor arrived, for the app's own server to keep with a new account or a payment. Send it in
+ * the sign-up request body. It never holds an email, a name or anything typed into the app. Click
+ * references are left out once they are older than the ad platform keeps them, or after a "no".
+ */
+export function getAttribution(): Attribution {
+  if (!isBrowser()) return {};
+  try {
+    rememberArrival();
+    const stored = readAttribution();
+    const consent = adConsent();
+    const out: Attribution = { ad_consent: consent, anon_id: anonId() };
+    if (stored.first && fresh(stored.first.at, ATTRIBUTION_MAX_AGE_MS)) out.first = stored.first;
+    if (stored.last && fresh(stored.last.at, ATTRIBUTION_MAX_AGE_MS)) out.last = stored.last;
+    if (consent !== 'declined' && stored.click_ids) {
+      const live: Record<string, { value: string; at: string }> = {};
+      for (const [key, entry] of Object.entries(stored.click_ids)) {
+        if (entry && fresh(entry.at, CLICK_ID_MAX_AGE_MS)) live[key] = entry;
+      }
+      if (Object.keys(live).length) out.click_ids = live;
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
 /**
  * UTM params belong to the whole session, not just the landing page — otherwise
  * a signup on page 3 looks like it came from nowhere. Tags in the current address win
@@ -145,7 +283,11 @@ function sessionUtm(): Record<string, string> {
     const value = params.get(key);
     if (value) utm[key] = value.slice(0, 120);
   }
-  if (Object.keys(utm).some((key) => key.startsWith('utm_'))) {
+  // An ad click is noted by the name of its reference only ("oppref"), never the value: the value can
+  // point at one person's account with the ad platform, and analytics has no use for it.
+  const clicked = CLICK_ID_KEYS.filter((key) => params.get(key));
+  if (clicked.length) utm.click_id = clicked.join(',');
+  if (Object.keys(utm).some((key) => key.startsWith('utm_') || key === 'click_id')) {
     safeSet('sessionStorage', UTM_KEY, JSON.stringify(utm));
     return utm;
   }
@@ -292,6 +434,7 @@ export function track(name: string, props: Record<string, unknown> = {}): void {
   // Callers fire this from success handlers (a sign-up, a payment); a tracking
   // failure must never stop the product step that called it.
   try {
+    rememberArrival();
     const event: TelemetryEvent = {
       name,
       anon_id: anonId(),
