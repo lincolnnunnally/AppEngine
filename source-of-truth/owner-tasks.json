@@ -5122,7 +5122,7 @@
       ],
       "kind": "other",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": "https://dash.cloudflare.com/?to=/:account/email-service/routing",
       "source": "easypeazy sender domain setup (no PR; DNS and email service settings)",
       "requestedBy": "Claude Code",
