@@ -5151,6 +5151,49 @@
       "verifiedHow": "2026-12-15: ran the WP Easy Peazy build job by hand on main and on the PR #178 branch; both logged missing SUPABASE_DB_URL, and the branch run showed it empty as secret SUPABASE_DB_URL, DATABASE_URL, POSTGRES_URL and as variable SUPABASE_DB_URL, DATABASE_URL. The other six keys the job checks were present. /api/wp/pricing shows sales_open false.",
       "app": "easypeazy",
       "addedOn": "2026-12-15"
+    },
+    {
+      "id": "churchconnect-ask-openai-whether-they-will-run-ads-for-church-software-before-sp",
+      "title": "Ask OpenAI whether they will run ads for church software, before spending anything on ChatGPT ads",
+      "why": "OpenAI's ad rules (read 2026-12-15) say ads that 'meaningfully reference' religion are not permitted, and that ads are for now mostly limited to consumer products. Their data terms also forbid sending them anything that reveals religious belief. ChurchConnect is office software sold to churches, which may or may not fall under those rules; only OpenAI can say. Everything is built and switched off until you have their answer.",
+      "steps": [
+        "Open an advertiser account with OpenAI (the link below explains where conversions are set up; the account is made from the same Ads Manager).",
+        "Ask their advertiser support, in writing: 'We sell church management software (member lists, events, giving records) to church offices. May we advertise it in ChatGPT, and may we report sign-ups and paid subscriptions from our site as conversions? We send no personal or member data, only your click reference and the event name.'",
+        "If they say yes to both, do the other to-do (make the Pixel ID and API key). If they say no to ads, stop here: campaign tracking for every other source already works without them. If they say yes to ads but no to conversions, tell an agent; ads can run with campaign tags only.",
+        "Also decide one setting and tell an agent: report a sign-up to OpenAI only when the visitor pressed OK on our notice (how it is set now, the careful choice), or also for US visitors who saw the notice and did not say no (more sign-ups counted)."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://help.openai.com/en/articles/20001409-measuring-conversions-for-chatgpt-ads",
+      "source": "ChurchConnect PR 864, AppEngine PR 733",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "2026-12-15: read openai.com/policies/ad-policies (updated 2026-12-09) and /policies/ad-tools-terms (2026-11-10) through a fetch agent and quoted the religion and Prohibited Data wording; confirmed live that www.churchconnect.cloud/api/ads/config answers enabled:false and a test sign-up recorded 'openai: off', so nothing is sent today. No agent can open an advertiser account or get OpenAI's ruling.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-15"
+    },
+    {
+      "id": "churchconnect-make-the-openai-ads-pixel-id-and-conversions-api-key-only-after-op",
+      "title": "Make the OpenAI ads Pixel ID and Conversions API key (only after OpenAI says church software ads are allowed)",
+      "why": "ChurchConnect can already tell OpenAI when an ad click becomes a sign-up or a paid subscription, but it needs two values from your OpenAI ads account to do it. Until they exist it stays off. This does not start any advertising or spend any money.",
+      "steps": [
+        "Do this only after the other to-do (OpenAI's answer on church software) comes back yes.",
+        "In OpenAI Ads Manager, open the Conversions tab and create a Pixel. Copy the Pixel ID.",
+        "In the same place, create a Conversions API key and copy it. It is shown once.",
+        "Send both to an agent through the secure credential form, or add them yourself in Vercel project church-connect > Settings > Environment Variables (Production): OPENAI_ADS_PIXEL_ID and OPENAI_ADS_CONVERSIONS_API_KEY. Do not paste the key in chat.",
+        "Tap Done. An agent then sends OpenAI a validate-only test event, turns it on (OPENAI_ADS_ENABLED=1), and checks it with OpenAI's Test tool before any ad runs. When you build an ad, put utm_source=chatgpt, utm_medium=cpc and utm_campaign=<a name you choose> on its landing address so the campaign report can name it."
+      ],
+      "kind": "credential",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://help.openai.com/en/articles/20001409-measuring-conversions-for-chatgpt-ads",
+      "source": "ChurchConnect PR 864, AppEngine PR 733",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "2026-12-15: OpenAI's measurement pages (developers.openai.com/ads/measurement-pixel and /conversions-api, read through a fetch agent) say the Pixel ID is created in the Conversions tab of Ads Manager and server events need a Conversions API key as a Bearer token. Confirmed in the merged code that the integration reads exactly OPENAI_ADS_PIXEL_ID, OPENAI_ADS_CONVERSIONS_API_KEY and OPENAI_ADS_ENABL",
+      "app": "churchconnect",
+      "addedOn": "2026-12-15"
     }
   ]
 }
