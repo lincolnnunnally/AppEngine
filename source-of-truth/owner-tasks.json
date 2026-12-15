@@ -4941,7 +4941,7 @@
       ],
       "kind": "decision",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": "https://countrykottage.easypeazy.site/products",
       "source": "ai-website-design main 1f4e7c2 (read 2026-12-15)",
       "requestedBy": "Claude Code",
@@ -5071,6 +5071,44 @@
       "verifiedOn": "2026-12-15",
       "verifiedHow": "Both /signup and /start-free return 200 live today; 62 loads / 0 starts for /start-free over 28 days from /api/ops/funnel per the #833 follow-up; which form wins is a product choice.",
       "app": "churchconnect",
+      "addedOn": "2026-12-15"
+    },
+    {
+      "id": "easypeazy-pick-how-the-country-kottage-logo-sits-in-her-website-header-a-b-or-c",
+      "title": "Pick how the Country Kottage logo sits in her website header (A, B or C)",
+      "why": "Her cottage logo is now her tab icon, but her website header still shows only her name. A logo in the header changes how the site looks, so it waits for your pick.",
+      "steps": [
+        "Look at the picture sent in chat on Dec 15 (A: name only, as now. B: small logo beside the name. C: bigger logo beside the name).",
+        "Reply in chat with A, B or C."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://countrykottage.easypeazy.site/",
+      "source": "ai-website-design PR #131",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "Fetched the live site Dec 15: header has no logo image; /favicon.ico redirects to her logo file. Options were photographed on her real page at computer and phone width.",
+      "app": "easypeazy",
+      "addedOn": "2026-12-15"
+    },
+    {
+      "id": "easypeazy-give-the-email-address-that-should-own-the-country-kottage-website",
+      "title": "Give the email address that should own the Country Kottage website",
+      "why": "Her site is still owned by a test account with a made-up address. Until it is hers, she cannot sign in to add items for sale, and a hold request from a customer is emailed to nobody.",
+      "steps": [
+        "Reply in chat with the email address she (or you) will sign in with.",
+        "The agent then moves the site to that account and checks that sign-in and the items screen work."
+      ],
+      "kind": "decision",
+      "priority": "blocker",
+      "status": "open",
+      "link": "https://countrykottage.easypeazy.site/",
+      "source": "ai-website-design PR #130",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "Read awd_sites and awd_accounts Dec 15: the site's account email ends in appengine.test. The store add-on row for her site is active with no charge. Hold emails go to the account's email (ownerEmailForSite).",
+      "app": "easypeazy",
       "addedOn": "2026-12-15"
     }
   ]
