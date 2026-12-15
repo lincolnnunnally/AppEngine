@@ -5130,6 +5130,27 @@
       "verifiedHow": "2026-12-15: Cloudflare API shows email routing enabled and ready on easypeazy.site with the destination address added and not yet verified; rules cannot target an unverified destination. unitedundergod.org MX points at spacemail, so the inbox receives mail. No agent can click the link.",
       "app": "easypeazy",
       "addedOn": "2026-12-15"
+    },
+    {
+      "id": "wp-easypeazy-db-secret",
+      "title": "Add SUPABASE_DB_URL to the EasyPeazy repo's GitHub secrets (last step before WP Easy Peazy opens for sale)",
+      "why": "Every other key for the WP Easy Peazy build job is in place and the job runs again. It still cannot see SUPABASE_DB_URL, so it cannot read paid orders, and sales stay closed until it can. A test run on 2026-12-15 found it under no name in Secrets or Variables, so it was likely never saved. An agent can't save a GitHub secret.",
+      "steps": [
+        "This needs a computer where you are signed in to Vercel and GitHub, not your phone.",
+        "Vercel → project easypeazy-api → Settings → Environment Variables → SUPABASE_DB_URL → click the eye and copy the value (it starts with postgresql://): https://vercel.com/life-produces-life/easypeazy-api/settings/environment-variables",
+        "GitHub → https://github.com/lincolnnunnally/easypeazy/settings/secrets/actions → New repository secret. Name: SUPABASE_DB_URL. Paste the value. Save.",
+        "Tap Done. An agent runs the build job, then opens WP Easy Peazy for sale."
+      ],
+      "kind": "credential",
+      "priority": "blocker",
+      "status": "open",
+      "link": "https://github.com/lincolnnunnally/easypeazy/settings/secrets/actions",
+      "source": "easypeazy PR #178",
+      "requestedBy": "Claude (SEO session)",
+      "verifiedOn": "2026-12-15",
+      "verifiedHow": "2026-12-15: ran the WP Easy Peazy build job by hand on main and on the PR #178 branch; both logged missing SUPABASE_DB_URL, and the branch run showed it empty as secret SUPABASE_DB_URL, DATABASE_URL, POSTGRES_URL and as variable SUPABASE_DB_URL, DATABASE_URL. The other six keys the job checks were present. /api/wp/pricing shows sales_open false.",
+      "app": "easypeazy",
+      "addedOn": "2026-12-15"
     }
   ]
 }
