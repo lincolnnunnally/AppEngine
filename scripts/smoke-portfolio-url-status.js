@@ -91,6 +91,21 @@ for (const app of apps) {
     );
     domainOwners.set(domain.intendedDomain, app.slug);
   }
+  // Owned brand domains that serve the same app as its unitedundergod.org host
+  // (UUG subdomain standard moved intendedDomain there). Same one-app rule.
+  if (domain.alsoServedBy !== undefined) {
+    check(Array.isArray(domain.alsoServedBy), `${label}: alsoServedBy is a list of domains`);
+    for (const extra of Array.isArray(domain.alsoServedBy) ? domain.alsoServedBy : []) {
+      const priorOwner = domainOwners.get(extra);
+      check(
+        !priorOwner,
+        priorOwner
+          ? `${label}: domain ${extra} already claimed by "${priorOwner}"`
+          : `${label}: domain ${extra} claimed by one app only`
+      );
+      domainOwners.set(extra, app.slug);
+    }
+  }
 }
 
 for (const ownerDomain of OWNER_DOMAINS) {
@@ -125,7 +140,8 @@ check(Boolean(remembered), "remembered is registered");
 if (remembered) {
   check(remembered.productionUrl === "https://remembered.unitedundergod.org", "remembered live URL");
   check(remembered.domain?.urlStatus === "live", "remembered urlStatus is live");
-  check(String(remembered.domain?.note || "").includes("Stripe hosted Checkout stays HOLD"), "remembered notes Stripe checkout HOLD");
+  // HOLD lifted 2026-11-05: Lincoln confirmed prices and set the production key (remembered PR #2).
+  check(String(remembered.domain?.note || "").includes("Stripe hosted Checkout is live"), "remembered notes Stripe checkout state");
   check(String(remembered.domain?.note || "").includes("never on the front"), "remembered keeps the front/back design lock");
 }
 const wpEasyPeazy = apps.find((app) => app.slug === "wp-easy-peazy");
