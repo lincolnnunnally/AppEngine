@@ -5232,6 +5232,25 @@
       "verifiedHow": "2026-12-15: both posts recorded as published in cc_social_media_posts (Instagram 13:08 UTC, United Under God Facebook Page reconciled 21:07 UTC). Cause fixed: #866 live (READY on main 1220714) keeps business tools off the UUG Page; #51 removed the shaking text.",
       "app": "ideas",
       "addedOn": "2026-12-15"
+    },
+    {
+      "id": "we-succeed-choose-which-free-checkup-we-succeed-sends-churches-to",
+      "title": "Choose which free checkup We Succeed sends churches to",
+      "why": "We Succeed now has its own church website checkup at we-succeed.org/churches/website-checkup, and the Churches page uses it. The church visitor guide and the Services directory still send churches to ChurchConnect's checkup at churchconnect.cloud/website-checkup. Both work; pick one so churches get the same thing everywhere.",
+      "steps": [
+        "Open we-succeed.org/churches/website-checkup and churchconnect.cloud/website-checkup and try each with a church's address.",
+        "Reply in any agent session: 'We Succeed checkup' or 'ChurchConnect checkup' for churches. An agent will point the remaining links to match."
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://www.we-succeed.org/churches/website-checkup",
+      "source": "uug-succeed PR #18",
+      "requestedBy": "Claude (We Succeed session)",
+      "verifiedOn": "2026-12-16",
+      "verifiedHow": "2026-12-16: both checkups run live (we-succeed.org church checkup 78/100 for we-succeed.org with a working shared link; ChurchConnect checkup 73/100). Crawled we-succeed.org: ChurchConnect checkup still linked from /guides/church-visitor-follow-up and /services; /churches links the We Succeed checkup.",
+      "app": "we-succeed",
+      "addedOn": "2026-12-16"
     }
   ]
 }
