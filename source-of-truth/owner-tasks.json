@@ -5251,6 +5251,28 @@
       "verifiedHow": "2026-12-16: both checkups run live (we-succeed.org church checkup 78/100 for we-succeed.org with a working shared link; ChurchConnect checkup 73/100). Crawled we-succeed.org: ChurchConnect checkup still linked from /guides/church-visitor-follow-up and /services; /churches links the We Succeed checkup.",
       "app": "we-succeed",
       "addedOn": "2026-12-16"
+    },
+    {
+      "id": "laser-engrave-market-dump-truck-toy-cut-one-glue-it-up-and-tell-claude-how-it-ro",
+      "title": "Dump truck toy: cut one, glue it up and tell Claude how it rolls and tips",
+      "why": "The dump truck for small children is drawn and passes its computer checks, but nothing has been cut. It cannot be called ready until a real one rolls, tips and survives being played with.",
+      "steps": [
+        "Buy a round wooden dowel, 1/4 inch (6.35 mm) across, at least 9 inches long.",
+        "Open the Laser design workshop page, pick Dump truck toy, enter your measured board thickness and save the two cut sheets.",
+        "Cut both sheets from 3 mm plywood. Cut the dowel into two 78 mm axles and one 71 mm pivot.",
+        "Assemble: glue the wheel discs in pairs and onto the axle ends, glue the pivot through the back of the chassis with the bed hanging on it.",
+        "Tell Claude: do the wheels turn freely, does the bed tip and come back, does the tailgate swing, did anything crack or feel sharp."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving PR #304",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-16",
+      "verifiedHow": "Ran truck.py on 2026-12-16: 19 solids, 0 overlaps at 3 mm and at 2.8 mm; bed sweep clear to the stop; workshop page opens and redraws the truck in a browser. No cut has been made, so only the owner can do this.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-16"
     }
   ]
 }
