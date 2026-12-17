@@ -107,6 +107,20 @@ limit on open routes, and a real usage log. For storing and reusing what AI wrot
 ChurchConnect's Content Hub (`docs/CONTENT_HUB_ARCHITECTURE.md`). Do not build a second library or a
 shared response cache.
 
+## Creator content and social publishing (2026-12-17)
+
+Read `source-of-truth/creator-content-pipeline.md` before building anything that cuts, renders, captions,
+publishes or measures video or social posts.
+
+- Snip.show is the editorial brain: it finds complete thoughts in long recordings and keeps each reel
+  faithful to what was said (snip-landing `src/lib/ai.ts`, `src/lib/reel-guard.ts`, `src/lib/platforms.ts`).
+- **The one publisher is ChurchConnect's**: `meta_connect.py`, `youtube_connect.py`, `run_due_scheduled_posts()`
+  and `cc_social_media_connections` / `cc_social_media_posts`. It is already multi-tenant. Other apps call it.
+  New platforms are added there as providers (Blotato first, pending the owner), not as a second service.
+- `content-publishing-scheduler` and `creator-analytics-coaching` are template generators. They make no
+  platform calls, so do not mistake them for the publisher.
+- ContentSkills (Blotato, MIT) is a candidate render worker for polished reels. It does not pick moments.
+
 ## Each block records
 
 - `slug`, `name`, `category`, `purpose`

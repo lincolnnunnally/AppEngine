@@ -554,7 +554,7 @@ const MODULES: ModuleCatalogEntry[] = [
     purpose: "Plan, schedule, publish, and repurpose content across creator channels from one workflow.",
     capabilities: ["content scheduling", "auto publishing", "repurposing", "channel management", "campaigns", "calendar"],
     usedByApps: ["snip-show"],
-    primarySource: "emergent frontend/src/pages/AutoSchedulerPage.js + SchedulerPage.js + Campaigns.js + backend/routes/scheduler.py + repurpose.py",
+    primarySource: "Live publisher: ChurchConnect backend/routes/meta_connect.py + youtube_connect.py + run_due_scheduled_posts + utils/library_share.py (see source-of-truth/creator-content-pipeline.md). UI ideas: emergent frontend/src/pages/AutoSchedulerPage.js + SchedulerPage.js + Campaigns.js + backend/routes/scheduler.py + repurpose.py",
     status: "extractable"
   },
   {
