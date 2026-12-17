@@ -172,9 +172,24 @@ paid subscription with no white-label resale in the plans read on 2026-12-17: it
 publisher and is never shown to customers ("No provider/infrastructure names shown to users",
 `module-catalog.md`).
 
-**Verdict: adopt as planned; nothing new to install now.** The build order in
+**Run here on 2026-12-17: it works with no account and no server.** ContentSkills is a Claude Code
+plugin. Its lite setup (`setup` skill) took 48 s and about 1 GB in this container. From a five-line
+script, it made a 15.9 s vertical video in 22 s on the 4-core CPU with no GPU (`node pipeline/make.mjs
+<project> --section all`). That video has a backdrop for each shot, word-timed captions, the free
+Kokoro voice, and sound normalised to -14 LUFS. Two limits came up:
+
+- The lite voice pack has only three English voices, all women's (`af_maple`, `af_sol`, `bf_vale`).
+- The final full-size make waits for a person to approve it in its own web page. That is by design;
+  do not bypass it.
+
+So "needs a render host" means only that it cannot run inside a Vercel function. Any agent session
+or computer can render our own marketing shorts with it today, for nothing. Not yet tried: putting
+the owner's chosen voice (Qwen3-TTS `ryan`, §3.4) in place of Kokoro.
+
+**Verdict: adopt as planned; nothing new to install in production.** The build order in
 `creator-content-pipeline.md` §7 stands. Both paid pieces are already on the owner's list: Blotato,
-and a render host for ContentSkills.
+and a render host for ContentSkills. That render host is needed only when customers make videos;
+our own posts can be rendered in an agent session now.
 
 ### 3.4 Qwen3-TTS (voice)
 
