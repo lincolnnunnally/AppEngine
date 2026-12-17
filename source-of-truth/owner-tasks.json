@@ -5316,6 +5316,49 @@
       "verifiedHow": "2026-12-17: Lincoln said in chat she uses Square and Apple Pay. Square's developer docs (link fetched, 200) describe pickup orders through the Orders API that show on the seller's register once paid; a web search the same day found access is self-serve with the seller's approval. Not checked: her actual Square plan, whether her online ordering is on, and Square's current fees. ai-website-design an",
       "app": "easy-peasy-website",
       "addedOn": "2026-12-17"
+    },
+    {
+      "id": "laser-engrave-market-classic-toys-cut-the-shape-puzzle-sorter-and-stacker-and-te",
+      "title": "Classic toys: cut the shape puzzle, sorter and stacker and tell Claude how they work",
+      "why": "Three toys for small children are drawn and pass their computer checks, but nothing has been cut or safety-tested. They cannot be called ready until real ones are glued up and handled.",
+      "steps": [
+        "Open the Laser design workshop page and pick Shape puzzle, Shape sorter or Ring stacker; enter your measured board thickness and save the cut sheets (two sheets each).",
+        "Cut from 3 mm plywood. Glue each stack of layers: puzzle pieces in twos, sorter blocks in fives, rings in threes, the two tray layers, the two lid layers, the box and the post.",
+        "Sand every edge.",
+        "Tell Claude: do the puzzle pieces drop in and tip out by the finger scoop, can you read the scored names, does the lid lift, do the rings slide on the post, did anything come unglued."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving toys.py (commit 47f29be)",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-17",
+      "verifiedHow": "Ran toys.py on 2026-12-17: puzzle 14 solids, sorter 27, stacker 19, 0 overlaps each at 3 mm and 2.8 mm; workshop page opens and redraws all three in a browser. No cut has been made, so only the owner can do this.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-17"
+    },
+    {
+      "id": "laser-engrave-market-wooden-train-set-cut-it-glue-it-up-and-tell-claude-how-it-r",
+      "title": "Wooden train set: cut it, glue it up and tell Claude how it runs",
+      "why": "The train set is drawn and passes its computer checks, but nothing has been cut. It cannot be called ready until a real train rolls round the real track.",
+      "steps": [
+        "Buy a round wooden dowel, 1/4 inch (6.35 mm) across, at least 12 inches long.",
+        "Open the Laser design workshop page, pick Wooden train set, enter your measured board thickness and save the four cut sheets.",
+        "Cut from 3 mm plywood. Cut the dowel into eight 30 mm axles and three 15 mm pins.",
+        "Glue: the two layers of each track piece, the five layers of each car, the wheel discs in pairs and onto the axle ends, and a pin across the cheeks at the back of the engine, tender and coach.",
+        "Tell Claude: does the track press together, does the train roll round the curves, do the hooks stay on, did anything snap or come unglued."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving PR #306",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-17",
+      "verifiedHow": "Ran train.py on 2026-12-17: 100 solids, 0 overlaps at 3 mm and at 2.8 mm, the track closes its loop, and the workshop page opens and redraws it in a browser. No cut has been made, so only the owner can do this.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-17"
     }
   ]
 }
