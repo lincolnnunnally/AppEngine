@@ -121,6 +121,18 @@ publishes or measures video or social posts.
   platform calls, so do not mistake them for the publisher.
 - ContentSkills (Blotato, MIT) is a candidate render worker for polished reels. It does not pick moments.
 
+## AI workforce, local models and voice (2026-12-17)
+
+Read `source-of-truth/ai-workforce-and-shared-services.md` before adding a coding agent, a local model,
+voice generation or any "shared AI service".
+
+- There is no central AI gateway. Each capability keeps one home and apps call it.
+- Voice is Qwen3-TTS as a batch job: tested on CPU, Apache 2.0, nothing live yet. Script:
+  `scripts/local-ai/qwen3_tts_poc.py`.
+- OpenCode joins the agents through `AGENTS.md`. Local CPU models failed the coding test and are not
+  used for code.
+- OpenBot and DeepSeek Harness were reviewed and deferred.
+
 ## Each block records
 
 - `slug`, `name`, `category`, `purpose`

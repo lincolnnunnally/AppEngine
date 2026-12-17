@@ -57,7 +57,9 @@ another app needs a library.
 ## Images, video and voice
 
 Nothing generates images, video or voice for users today. Iconium's logo generator is a placeholder;
-Laser Engraving and Remembered have a hand-run product photo script. Before building any of it:
+Laser Engraving and Remembered have a hand-run product photo script. Voice was tested on 2026-12-17
+(Qwen3-TTS on CPU, batch only, with a consent rule for cloning). See `ai-workforce-and-shared-services.md`
+§3.4 and §4.2 before building it. Before building any of it:
 
 - A generated image is marketing, never "your piece" (Laser Engraving `CLAUDE.md`). What the customer
   approves is what the machine makes.
