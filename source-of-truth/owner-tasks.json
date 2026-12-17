@@ -5419,6 +5419,25 @@
       "verifiedHow": "Read github.com/blotato/contentskills at commit 003a60a on 2026-12-17: LICENSE is MIT; docs/DEPLOYING.md and packages/worker-render/Dockerfile need Redis and a long-running container with Chrome, ffmpeg, Mesa and Python (45-minute job timeout). Snip's in-browser export (snip-landing src/lib/export-clip.ts) works today.",
       "app": "snip-show",
       "addedOn": "2026-12-17"
+    },
+    {
+      "id": "ecosystem-optional-tell-us-if-one-of-your-computers-could-run-free-ai-models-mac",
+      "title": "Optional: tell us if one of your computers could run free AI models (Mac with 32 GB+ or a PC with an NVIDIA graphics card)",
+      "why": "Free open AI models were tested on Dec 17. On an ordinary computer with no graphics card they were too slow and broke code (22 minutes for a one-line change, and the file was left broken), so they are not used for building. A Mac with Apple silicon and 32 GB or more, or a PC with an NVIDIA card with 16 GB or more, may be fast enough to take routine work off the paid tools at no added cost. Nothing is blocked; the paid tools keep working.",
+      "steps": [
+        "Answer one: (a) I have such a computer, with its model and memory (on a Mac: Apple menu, About This Mac); (b) not now.",
+        "If (a): leave Claude running on it with Remote Control on, then start a Claude session with just one repository attached (AppEngine). This session had too many repositories attached to connect to your computer. An agent then repeats the same test there and reports back before using it for anything."
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": null,
+      "source": "AppEngine source-of-truth/ai-workforce-and-shared-services.md",
+      "requestedBy": "Claude (AI workforce session)",
+      "verifiedOn": "2026-12-17",
+      "verifiedHow": "Ran Ollama 0.40.23 with qwen2.5-coder 3b/7b and qwen3 8b plus OpenCode 1.19.6 on a 4-core, 15 GB, no-GPU machine on 2026-12-17: prompt reading 22-72 tokens/s; the same edit failed twice locally (printed tool call; 22 min and invalid TypeScript) and succeeded in 11 s with gpt-5.4-mini. list_computer_folders refused this session: too many repositories attached to ask about.",
+      "app": "ecosystem",
+      "addedOn": "2026-12-17"
     }
   ]
 }
