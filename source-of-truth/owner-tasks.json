@@ -5273,6 +5273,28 @@
       "verifiedHow": "Ran truck.py on 2026-12-16: 19 solids, 0 overlaps at 3 mm and at 2.8 mm; bed sweep clear to the stop; workshop page opens and redraws the truck in a browser. No cut has been made, so only the owner can do this.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-16"
+    },
+    {
+      "id": "churchconnect-send-meta-s-reasons-for-declining-facebook-and-instagram-posting-t",
+      "title": "Send Meta's reasons for declining Facebook and Instagram posting, then resubmit",
+      "why": "Meta declined 3 of 6 permissions on the Dec 11 submission (posting to a Page, posting to Instagram, reading the Page name). Churches cannot post to Facebook or Instagram from ChurchConnect until Meta approves them. Only you can sign in to the Meta developer dashboard.",
+      "steps": [
+        "Open the App Review page and click 'Go to submission feedback'.",
+        "Copy what Meta wrote under each of the three declined permissions and paste it to Claude in chat (a screenshot is fine).",
+        "Claude then gives you the exact words to paste for each permission and a shot list for a new screen recording.",
+        "Record the screen: connect a Facebook Page, publish a post with a picture, then open Facebook and Instagram and show the post there.",
+        "Paste the new words, attach the recording, and click Resubmit."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://developers.facebook.com/apps/1246742577226780/app-review/submissions/",
+      "source": "ChurchConnect Meta app review, declined 2026-12-16",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-17",
+      "verifiedHow": "2026-12-16: read the submission PDF and Lincoln's screenshot of the result (3 not approved, 3 approved). Signed in on www.churchconnect.cloud as the review test account and followed the reviewer steps: Announcements, Social Media, Channels, Connect button opens Facebook's sign-in for app 1246742577226780. No agent can sign in to the Meta dashboard.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-17"
     }
   ]
 }
