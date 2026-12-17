@@ -23,5 +23,7 @@ These load automatically at the start of every session, so they apply before any
    or close every PR you opened. If one truly cannot merge (a check you cannot fix, or it waits on money,
    a credential or a decision of Lincoln's), name the PR, say why, and put the ask on his to-do list.
 
+8. **Preserve explicit owner decisions.** Trace the deployed entry point, switches, stored settings and scheduled overrides before editing. Reuse the application’s authoritative policy. Protect it with behavior tests and trusted review of changes to those tests and CI. Record explicit owner authorization before changing a protected decision. Report conflicts and keep contact and privacy safeguards in place.
+
 This block is synced from `lincolnnunnally/AppEngine` `source-of-truth/shared-agent-rules.md`.
 Edit it there, then run `npm run agent-rules:sync -- <repo dir>`; edits made here are overwritten.
