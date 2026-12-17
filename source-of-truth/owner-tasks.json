@@ -5337,6 +5337,28 @@
       "verifiedHow": "Ran toys.py on 2026-12-17: puzzle 14 solids, sorter 27, stacker 19, 0 overlaps each at 3 mm and 2.8 mm; workshop page opens and redraws all three in a browser. No cut has been made, so only the owner can do this.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-17"
+    },
+    {
+      "id": "laser-engrave-market-wooden-train-set-cut-it-glue-it-up-and-tell-claude-how-it-r",
+      "title": "Wooden train set: cut it, glue it up and tell Claude how it runs",
+      "why": "The train set is drawn and passes its computer checks, but nothing has been cut. It cannot be called ready until a real train rolls round the real track.",
+      "steps": [
+        "Buy a round wooden dowel, 1/4 inch (6.35 mm) across, at least 12 inches long.",
+        "Open the Laser design workshop page, pick Wooden train set, enter your measured board thickness and save the four cut sheets.",
+        "Cut from 3 mm plywood. Cut the dowel into eight 30 mm axles and three 15 mm pins.",
+        "Glue: the two layers of each track piece, the five layers of each car, the wheel discs in pairs and onto the axle ends, and a pin across the cheeks at the back of the engine, tender and coach.",
+        "Tell Claude: does the track press together, does the train roll round the curves, do the hooks stay on, did anything snap or come unglued."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving PR #306",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-17",
+      "verifiedHow": "Ran train.py on 2026-12-17: 100 solids, 0 overlaps at 3 mm and at 2.8 mm, the track closes its loop, and the workshop page opens and redraws it in a browser. No cut has been made, so only the owner can do this.",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-17"
     }
   ]
 }
