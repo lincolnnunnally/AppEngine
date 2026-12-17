@@ -112,10 +112,15 @@ This extends `ai-runtime-standard.md` (rule 5 limits, rule 6 logs) to image, vid
 `platform:<owner>` for company channels. It already has OAuth, tokens, a post table and an hourly
 runner. Other apps call it; they do not get their own copy. The shape:
 
-- **One API for every app.** `POST /api/publish/posts` takes app, account, platform, text, title,
-  media URL, a scheduled time and `approved_by`. Status is read back from the same table. Calls use
-  a service token per app, as AWD and EasyPeazy already do. The existing `publish_to_connection`
-  and `run_due_scheduled_posts` do the work.
+- **One API for every app. Built and live (ChurchConnect #876, 2026-12-17).** It is `/api/publish` on
+  www.churchconnect.cloud and is documented in ChurchConnect `docs/SHARED_PUBLISHING.md`.
+  - Each app has its own token (`PUBLISH_API_TOKEN_<APP>`) and can post only to the company channels
+    listed for it (`PUBLISH_API_CHANNELS_<APP>`). It is off until both are set.
+  - `POST /preview` returns the post as it will go out, with an approval hash.
+  - `POST /posts` posts only when `approved_by` is named and that hash matches.
+  - `GET /posts` reads back status from the same `social_media_posts` table.
+  - The existing `publish_to_connection`, `publish_youtube_post` and `run_due_scheduled_posts` do
+    the work.
 - **Providers behind it.**
   - `direct`: today's Meta and YouTube code.
   - `blotato`: TikTok, LinkedIn, X, Threads, Pinterest, Bluesky, and Facebook/Instagram while Meta's
@@ -169,8 +174,9 @@ runner. Other apps call it; they do not get their own copy. The shape:
    - Thumbnail from a chosen frame plus the hook (in-browser canvas, same caption styles).
    - MP4 export: Instagram does not take webm. Use the browser's MP4 MediaRecorder where supported,
      otherwise ChurchConnect's ffmpeg `render_vertical_clip` on the finished clip.
-3. **Shared publish API** in ChurchConnect over the existing tables, with the `direct` provider
-   first (no new spend). Snip "Post" uses it for YouTube once the Google app exists.
+3. **Done (ChurchConnect #876):** shared publish API over the existing tables, `direct` provider
+   only (no new spend). Next: a Snip "Post" button that calls it, once a channel is connected and
+   listed for Snip.
 4. **After the owner approves Blotato:** the `blotato` provider, the metrics pull and the growth
    snapshot.
 5. **After the owner approves a render host:** a ContentSkills render worker for polish renders,
