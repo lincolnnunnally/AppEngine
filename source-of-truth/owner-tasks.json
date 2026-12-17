@@ -5359,6 +5359,66 @@
       "verifiedHow": "Ran train.py on 2026-12-17: 100 solids, 0 overlaps at 3 mm and at 2.8 mm, the track closes its loop, and the workshop page opens and redraws it in a browser. No cut has been made, so only the owner can do this.",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-17"
+    },
+    {
+      "id": "snip-show-decide-pay-for-blotato-29-month-so-snip-and-the-other-apps-can-post-to",
+      "title": "Decide: pay for Blotato ($29/month) so Snip and the other apps can post to TikTok, LinkedIn, X and more",
+      "why": "Our own posting covers Facebook, Instagram and YouTube only, and Meta declined Facebook/Instagram posting on Dec 11, so other people cannot connect yet. Blotato is already approved by nine platforms and would sit behind our one shared posting service, so every app gains TikTok, LinkedIn, X, Threads, Pinterest and Bluesky at once. Everything else keeps being built without it; it adds reach, it does not unblock a stopped app.",
+      "steps": [
+        "Optional: read the plan in AppEngine source-of-truth/creator-content-pipeline.md, section 5.",
+        "Answer yes or no. Recommended: Solo, $29/month, 5 connected accounts, API included, no per-post fee. Team is $97/month for 50 accounts.",
+        "If yes: sign up at blotato.com, choose Solo, then Settings, API, and create an API key. Creating the key ends the free trial and starts the paid plan.",
+        "Paste the key on the dashboard Keys page (or tell an agent where it is). Nothing posts until you approve each post."
+      ],
+      "kind": "money",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://www.blotato.com/pricing",
+      "source": "snip-landing PR #9; AppEngine source-of-truth/creator-content-pipeline.md",
+      "requestedBy": "Claude (Snip content pipeline session)",
+      "verifiedOn": "2026-12-17",
+      "verifiedHow": "Read blotato.com/pricing.md on 2026-12-17 (effective 2026-11-24): Solo $29, Team $97, Agency $197, API on every paid plan, no free plan, key creation ends the trial. Checked owner-tasks: Meta posting declined 2026-12-11 (churchconnect-send-meta-s-reasons...), no TikTok/LinkedIn/X posting code in any repo.",
+      "app": "snip-show",
+      "addedOn": "2026-12-17"
+    },
+    {
+      "id": "snip-show-decide-allow-runway-ai-footage-in-snip-reels-with-a-spending-cap",
+      "title": "Decide: allow Runway AI footage in Snip reels, with a spending cap",
+      "why": "Runway can add short generated B-roll to a reel; it never replaces the creator's face, voice or words. It costs per second (Gen-4 Turbo is $0.05 a second, about $0.75 for three 5-second shots). Nothing is built to spend yet; the plan puts a quote-and-approve step and a hard monthly cap in code first. Reels work fully without it.",
+      "steps": [
+        "Answer yes or no. If yes, name a monthly cap (suggested: $25).",
+        "If yes: at dev.runwayml.com create an organization, buy a small amount of credits ($0.01 each), and create an API key.",
+        "Paste the key on the dashboard Keys page. An agent builds the cap and the approve step before the key is ever used."
+      ],
+      "kind": "money",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://docs.dev.runwayml.com/guides/pricing/",
+      "source": "snip-landing PR #9; AppEngine source-of-truth/creator-content-pipeline.md",
+      "requestedBy": "Claude (Snip content pipeline session)",
+      "verifiedOn": "2026-12-17",
+      "verifiedHow": "Read docs.dev.runwayml.com/guides/pricing on 2026-12-17: $0.01 per credit, gen4_turbo 5 credits/s, gen4.5 12/s, aleph2 28/s with a 56-credit minimum. Grepped every repo: no Runway code or key exists.",
+      "app": "snip-show",
+      "addedOn": "2026-12-17"
+    },
+    {
+      "id": "snip-show-decide-pay-for-a-render-server-so-snip-can-make-polished-branded-reels",
+      "title": "Decide: pay for a render server so Snip can make polished, branded reels (ContentSkills)",
+      "why": "ContentSkills (free, MIT licensed) renders branded reels with themes and a quality check, but it needs an always-on server with Chrome and ffmpeg, which our free hosting cannot run. Today Snip renders in the phone or browser, which keeps working. This adds a nicer finish; it does not stop anything.",
+      "steps": [
+        "Answer: yes, get quotes; or not now.",
+        "If yes: an agent prices two hosts for one small always-on CPU server and comes back with a monthly number before anything is bought."
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": null,
+      "source": "snip-landing PR #9; AppEngine source-of-truth/creator-content-pipeline.md",
+      "requestedBy": "Claude (Snip content pipeline session)",
+      "verifiedOn": "2026-12-17",
+      "verifiedHow": "Read github.com/blotato/contentskills at commit 003a60a on 2026-12-17: LICENSE is MIT; docs/DEPLOYING.md and packages/worker-render/Dockerfile need Redis and a long-running container with Chrome, ffmpeg, Mesa and Python (45-minute job timeout). Snip's in-browser export (snip-landing src/lib/export-clip.ts) works today.",
+      "app": "snip-show",
+      "addedOn": "2026-12-17"
     }
   ]
 }
