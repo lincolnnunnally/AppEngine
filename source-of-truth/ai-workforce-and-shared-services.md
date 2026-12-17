@@ -201,9 +201,14 @@ and a render host for ContentSkills.
 - **What that means.** On a 4-core CPU, a 5-minute devotional takes about 18–20 minutes to make. That
   is fine for a nightly batch job and too slow for anything live. A GPU makes it faster than real time
   (the project reports 97 ms to the first audio when streaming on GPU; not measured here).
-- **Not yet judged: how natural it sounds.** A machine check proves the words are right, not that the
-  voice is warm enough for a devotional. A person listens to samples before the first public use
-  (section 9).
+- **Owner's choice (2026-12-17): the built-in voice `ryan`** (0.6B CustomVoice, English native). He
+  listened to eight samples of the same devotional line:
+  - built-in `ryan`, `serena`, `uncle_fu`, `sohee` (`aiden` heard earlier)
+  - two 1.7B VoiceDesign voices made from written descriptions
+  - OpenAI `gpt-4o-mini-tts` `coral` and `onyx`, for comparison
+
+  All eight transcribed back word for word. Use `ryan` for ecosystem narration unless an app's owner
+  picks otherwise. The 0.6B model with `ryan` took 51 s for 11.4 s of audio here (about 4.5×).
 - **Problems met.** `HF_HUB_OFFLINE=1` makes transformers 4.57.3 fail (it asks the Hub about the
   tokenizer). Load from the local snapshot folder instead. The package warns that SoX is missing;
   generation works without it.
@@ -390,10 +395,15 @@ Added by this pass: see the owner task below, on the to-do list with its id.
 
 ## 9. Next actions, in order
 
-1. **Voice, first real use.** Pick one public, recurring piece (Spark or UUG daily encouragement is the
-   suggestion). Build the batch job in that app's repository with `scripts/local-ai/qwen3_tts_poc.py`
-   as the starting point, and store the audio plus a row recording model, voice and text. Listen to
-   the output before it goes on a page (the two-second test applies to audio too).
+1. **Voice, first real use (voice `ryan`).** Use public text that already exists rather than writing
+   new text. Candidates in ChurchConnect `backend/routes/`:
+   - `ecosystem_verse.py` `GET /api/public/homescreen-verse`, the verse shown across the ecosystem
+   - `devotional_public.py`, public devotionals
+   - `daily_motivation.py`, daily motivation
+
+   Build the batch job in the repository that owns the text, with `scripts/local-ai/qwen3_tts_poc.py`
+   as the starting point. Store the audio plus a row recording model, voice and text. Listen to the
+   output before it goes on a page (the two-second test applies to audio too).
 2. **Snip "Post" button** through `/api/publish` (`creator-content-pipeline.md` §7.3).
 3. **Free Snip steps**: thumbnails and MP4 export (`creator-content-pipeline.md` §7.2).
 4. **OpenCode on a real board item.** Use a small, well-specified task, with the API model, on an
