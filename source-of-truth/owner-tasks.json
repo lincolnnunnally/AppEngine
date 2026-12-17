@@ -5295,6 +5295,27 @@
       "verifiedHow": "2026-12-16: read the submission PDF and Lincoln's screenshot of the result (3 not approved, 3 approved). Signed in on www.churchconnect.cloud as the review test account and followed the reviewer steps: Announcements, Social Media, Channels, Connect button opens Facebook's sign-in for app 1246742577226780. No agent can sign in to the Meta dashboard.",
       "app": "churchconnect",
       "addedOn": "2026-12-17"
+    },
+    {
+      "id": "easy-peasy-website-decide-how-ms-caramel-s-site-connects-to-her-square-register",
+      "title": "Decide: how Ms. Caramel's site connects to her Square register",
+      "why": "She uses Square, and Square lets outside software read a seller's menu and send in paid orders. That means she could keep her menu and prices in one place. Which way to do it is a product decision, and the full version needs her to approve access to her Square account.",
+      "steps": [
+        "Pick one. A: the Order buttons on her site open Square's own online ordering page (nothing for us to build; she turns it on in Square). B: we build a connection so her site's own order menu reads items and prices from Square and takes payment through Square, Apple Pay included. C: leave it as it is, pay at pick-up, and she updates the site by hand.",
+        "Tell a Claude session your pick.",
+        "If B: you create a free Square developer account (it must be yours) so the connection has an app to run under, and she taps Approve once on a Square screen to let it read her menu and take orders. The session walks you through both.",
+        "If A: ask her whether Square online ordering is already on, and send the link."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://developer.squareup.com/docs/orders-api/fulfillments",
+      "source": "chat 2026-12-17",
+      "requestedBy": "Claude (Ms. Caramels website session)",
+      "verifiedOn": "2026-12-17",
+      "verifiedHow": "2026-12-17: Lincoln said in chat she uses Square and Apple Pay. Square's developer docs (link fetched, 200) describe pickup orders through the Orders API that show on the seller's register once paid; a web search the same day found access is self-serve with the seller's approval. Not checked: her actual Square plan, whether her online ordering is on, and Square's current fees. ai-website-design an",
+      "app": "easy-peasy-website",
+      "addedOn": "2026-12-17"
     }
   ]
 }
