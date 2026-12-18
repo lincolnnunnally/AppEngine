@@ -4857,30 +4857,27 @@
     },
     {
       "id": "laser-engrave-market-engrave-the-10-landmark-pitch-ornaments-then-start-the-call",
-      "title": "Engrave the 10 landmark pitch ornaments, then start the calls and the coast trip",
-      "why": "All 10 visitor center catalogs are live, with a landmark ornament, a page that speaks to the shop buyer, and checkout that logs their order on the contact log. Nobody has been contacted yet, and every follow-up on the board is overdue (due Dec 2 to Dec 8). The pitch is a piece of their own landmark in the buyer's hand, and only you can engrave it and hand it over.",
+      "title": "Send the 10 gift shop emails and make 4 calls (the pitch ornaments can follow)",
+      "why": "14 museum and visitor center pages are live, each with its own landmark on the pieces and live volume prices. On Dec 18 an order of 24 coasters was placed on the Jekyll Island page and went through to Stripe's card page (then canceled). A shop can buy without a call. No buyer has heard from us yet, and you asked for 5 paying shops by Jan 17. Your Dec 14 ruling says the apps do the work and your calls add to it, so the emails go first and the engraved ornament is a bonus.",
       "steps": [
-        "Open the drop board and click 'Samples to engrave'. 10 ornaments are waiting, one per catalog. The art for each is the landmark file on its page (laser.engrave.market/brand/landmarks/<name>.png).",
-        "Engrave each one. Download 'This sample's QR (PNG)' and put it on the back with 'Made in Vidalia, Georgia'. Press 'Engraved'.",
-        "Call the inland ones first, from the 'Follow up' tab: Statesboro, Metter, Claxton, Dublin, Macon. The words to say are under \"Read it here\" on this card. Press 'Log a contact' after each call.",
-        "Plan one coast trip for Savannah, Tybee, Jekyll Island and both St. Simons. Go on a weekday mid-morning, ask for the buyer by name, and log 'Sample left'.",
-        "If you want Claude to send the follow-up emails (the wording is under \"Read it here\", with a photo of each piece), say so and send the photos. Nothing is emailed without your OK."
+        "Open the outreach pack: https://claude.ai/artifact/5weairvhK3g2iBq4RExr8u. Seven emails (Statesboro, Macon, St. Simons Lighthouse, Davenport House, Georgia Museum of Agriculture, Okefenokee Heritage Center, Okefenokee Swamp Park) each open in Gmail already written. Read, change anything, send.",
+        "Send the three ChatGPT drafts already in your Gmail (Dublin, Tybee, Jekyll Island).",
+        "Tell Claude \"sent\" in a LaserEngraving chat. The board logs each one as an email and sets the follow-up. Orders placed on a shop's page log themselves.",
+        "Call the four with no published email (Savannah MLK Visitor Center, St. Simons Island welcome center, Metter, Claxton). The pack has the numbers and what to say. Ask who buys and for their email.",
+        "Pick the coaster photo shown in the pack: the single coaster (recommended) or keep the set of four.",
+        "Optional, adds to the emails: engrave the pitch ornaments under 'Samples to engrave' on the drop board and drop them on the coast trip.",
+        "Our recommendation: send the ten emails this week so they arrive before buyers plan spring stock in January, and pick the single coaster. To go with it, type \"you decide\" (Claude can't send from your Gmail, so the sending is yours)."
       ],
       "kind": "other",
-      "priority": "recommended",
+      "priority": "blocker",
       "status": "open",
-      "link": "https://laser.engrave.market/drop-board.html",
-      "source": "LaserEngraving #293/#295; drop_samples queued 2026-12-14",
-      "requestedBy": "Claude Code",
+      "link": "https://claude.ai/artifact/5weairvhK3g2iBq4RExr8u",
+      "source": "LaserEngraving PR #307; outreach pack 2026-12-18",
+      "requestedBy": "Claude Code (Laser 30-day customer mission)",
       "verifiedOn": "2026-12-18",
-      "verifiedHow": "Re-checked in the 2026-12-18 cleanup: drop_samples has 23 rows, some still 'to_make'. The tourism pages are live.",
+      "verifiedHow": "Dec 18: drop_place_followups shows no contact logged since Nov 30 and drop_orders is empty. All 14 tourism pages return 200 with their landmark on the coaster (Playwright, 1280 and 390 px). A QA order of 24 coasters on /jekyll-island reached Stripe's live card page at $134.95 and was canceled. Every email in the pack is printed on that place's own site (re-checked Dec 18).",
       "app": "laser-engrave-market",
-      "addedOn": "2026-12-14",
-      "doc": {
-        "title": "What to say on the call, at the visit and in the emails",
-        "text": "# Pitching the visitor centers: what to say and send\n\nFrom TOURISM_PLAYBOOK.md in the LaserEngraving repo. Log every call, visit and email on the drop board (Log a contact); the board sets the next follow-up for you.\n\n### Step 2. Put it in the buyer's hand\n- Go on a weekday mid-morning, outside their peak season. Ask for the buyer **by name**.\n- Hand them the piece and say one sentence: *\"We made this of your lighthouse in Vidalia. It's yours\n  to keep. If your visitors would like it, I can make you a few to try.\"* Then stop talking.\n- Buyer not in? Don't leave it on the counter (front-desk samples rarely reach the person who\n  decides). Leave it in an envelope **addressed to the buyer by name** with a handwritten card, and\n  log *Sample left* with who took it.\n- Write down what they said, and their shelf prices.\n\n### Step 3. Follow up (the board reminds you)\n- **Next day:** the follow-up email (§6) with a photo of the piece, their page link, and a starter assortment.\n- **No answer in 3–4 days:** call. Leave a short voicemail (§5) and log *Left a message*.\n- **\"Interested\":** send a proof of 2–3 designs within 3 days (log *Price sent*).\n- **\"Not now\":** log *Not now*. The board moves the next date to their next buying window (§7).\n  Mail them an ornament or card in that window.\n- **\"Not a fit\":** log it with why; no more follow-ups. That why is worth as much as an order.\n\n## 5. What to say\n\n**Walk-in, to the buyer:**\n> \"Hi, are you [name]? I'm Lincoln. I make things on a laser in Vidalia, and I made this of your\n> [lighthouse]. It's yours to keep. If you think your visitors would like it, I'd be glad to make you a\n> few to try.\"\n\n**Phone, first call:**\n> \"Hi [name], this is Lincoln with Laser Engrave in Vidalia. I make engraved souvenirs of Georgia\n> places, wood, metal, leather and glass. I made a piece of your [lighthouse] I'd like to drop off for\n> you. Is [day] or [day] better?\"\n\n**Voicemail:**\n> \"Hi [name], Lincoln in Vidalia. I engraved a piece of your [lighthouse] for you and I'll be by on\n> [day]. If another day is better, I'm at [phone]. Thanks.\"\n\n**Questions buyers ask, answered plainly:** *What's the minimum?* (Lincoln's number.) *How long does it\ntake?* (Lincoln's number; never promise faster than the shop can make.) *Can you use our logo?* Yes;\nsend the file or we'll find it on your site, and you approve a proof first. *Do you do consignment?*\nLincoln's call: write down that they asked.\n\n## 6. Emails\n\nPlain, short, from a person, with the buyer's own landmark in the photo. Every email can be forwarded:\nthe person we reach is often not the one who buys. Send one at a time by hand from the board's contact\nline. Automate only once one version clearly works (ChurchConnect lesson: start small, test two\nsubject lines, judge on replies and orders, not opens or clicks).\n\n**1. The day after the visit.** Subject A: `Your [lighthouse] in wood` · Subject B: `For the [Tybee] gift shop`\n> Hi [name],\n>\n> Thank you for your time yesterday. Here's a photo of the [lighthouse] piece I left with you, and\n> the page with everything we can make for [place]: laser.engrave.market/[slug]\n>\n> If you'd like to try a few, a starter set could be [2 designs × 2 pieces]. I'll send a proof\n> before anything is made.\n>\n> If someone else buys for the shop, please pass this along; the link works for anyone.\n>\n> Lincoln · Laser Engrave, Vidalia, Georgia · [phone]\n\n**2. After a proof.** Subject: `Proof: [place] [piece]`\n> Hi [name], here's the proof for [piece]. Reply \"yes\" and I'll start, or tell me what to change.\n> I can have it to you by [date].\n\n**3. \"Not now\", sent in their buying window.** Subject: `For next season at [place]`\n> Hi [name], you mentioned you plan the [summer] shelf around now. Here is the [lighthouse] piece\n> again in [wood / metal / leather]. Happy to make a small set to try.\n\n**4. Restock.** Subject: `How did the [lighthouse] pieces do?`\n> Hi [name], it's been about six weeks. Which ones sold? I'll make more of those, and I have a new\n> [holiday ornament] of [place] if you'd like to see it.\n\n",
-        "from": "LaserEngraving TOURISM_PLAYBOOK.md sections 4 (steps 2-3), 5 and 6"
-      }
+      "addedOn": "2026-12-14"
     },
     {
       "id": "laser-engrave-market-set-the-public-shop-price-for-the-two-slate-platters",
