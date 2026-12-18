@@ -360,6 +360,10 @@ about 40 seconds, 1080x1920. It replaces the still-card reel he stopped on 2026-
 - **Stop switch:** set `IDEAS_REELS=off` on the Ideas Vercel project. Pieces then go out as picture cards.
 - **Failures** stop the piece from posting a broken reel: a failed run or quality check records a try under
   `ideas-reels/failed/`, and a piece gets two.
+- **Runner trap (first live run, 2026-12-18):** Ubuntu 24.04 runners block unprivileged user namespaces, so Chrome's
+  sandbox dies at start. ContentSkills then waits for an exit event it already missed, and Node quits with code 13
+  ("unsettled top-level await") and no Chrome error. The workflow turns that block off for the run
+  (`kernel.apparmor_restrict_unprivileged_userns=0`) and opens a blank page first, so a browser problem shows its own message.
 - **Measured here:** about 3 min of narration on 4 CPUs, 14 s to time it, about 60 s to render 43 s at full
   size; about 10 MB a reel. Cost: one Claude call a reel plus free public-runner minutes.
 - **Voice rule 2:** the narration never says "I". Ryan is a stock voice, so it does not speak as the author.

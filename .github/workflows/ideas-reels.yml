@@ -82,6 +82,19 @@ jobs:
           mkdir -p "$RUNNER_TEMP/no-media"
           cd .pipeline && CONTENTSKILLS_MEDIA_ROOT="$RUNNER_TEMP/no-media" node pipeline/setup.mjs
 
+      # Ubuntu 24.04 runners stop unprivileged user namespaces, so Chrome's sandbox dies at start. ContentSkills then
+      # waits on an exit it already missed and Node quits with code 13 and no message (run 50306038936). This lets the
+      # sandbox start, and proves the browser opens a page before any frame is drawn, printing its error if not.
+      - name: Check the headless browser starts
+        if: steps.next.outputs.has_piece == 'true'
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          cd "$CS_DIR/.pipeline"
+          CHROME=$(node --input-type=module -e "import {browserBinary} from './pipeline/tools.mjs'; console.log(browserBinary())")
+          timeout 60 "$CHROME" --headless --use-angle=swiftshader --enable-unsafe-swiftshader --no-first-run \
+            --user-data-dir="$RUNNER_TEMP/chrome-check" --dump-dom about:blank 2>&1 | tail -20
+          test "${PIPESTATUS[0]}" -eq 0
+
       - name: Set up the Ryan voice
         if: steps.next.outputs.has_piece == 'true'
         run: |
