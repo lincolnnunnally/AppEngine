@@ -4321,23 +4321,22 @@
     {
       "id": "churchconnect-connect-a-facebook-page-for-each-business-so-its-guides-post-to-it",
       "title": "Connect a Facebook Page for each business so its guides post to its own Page",
-      "why": "Only two Pages are connected (Church Connect and United Under God). Every piece now goes out as a picture card: one short line printed large, with the link. A business's cards only reach its own readers once its own Page is connected; until then, one a day rides on the United Under God Page.",
+      "why": "Every app's guides are now written and shared automatically, and each app posts to its own Page the moment one with its name is connected. Only Church Connect and United Under God are connected today, so most apps' posts have nowhere to go yet. No agent can create Pages or sign in to Facebook for you.",
       "steps": [
-        "On Facebook, make sure a Page exists for each business you want posts for (AI Website Design, EasyPeazy, FurFriend, Engrave Market, Kids Need Dads, and the connection apps: Kindred, Aligned Souls, the Jeep meetup). Create any that are missing. A Page with no followers is fine: its posts can be shared from a Page that has them.",
-        "Start with the apps that already have writing going out every day: Kids Need Dads, Spark of Hope, Best Life, Rally, EasyPeazy, FurFriend, Engrave Market and Kid Safe. Pages for the other apps can follow. One person creating dozens of Pages at once can trip Facebook's spam checks, so add a few at a time.",
-        "If a business has an Instagram account, link it to its Facebook Page first (Page settings, Linked accounts). It will then get the same picture cards.",
-        "Sign in at churchconnect.cloud/admin, open Social Media, and click Reconnect (Connect Facebook & Instagram).",
-        "In the Facebook window choose every Page you want posts on, keeping Church Connect and United Under God selected, then Continue.",
-        "Tell an agent the Page names. The agent adds each to the share list so that business's guides go to its own Page."
+        "On Facebook, create the Pages that are missing. Use these exact names, because the poster matches by name (capitals and spaces don't matter): Kids Need Dads, Rally, Best Life, Kid Safe, Kindred, Aligned Souls, FurFriend, Laser Engrave Market, EasyPeazy, Commons, AI Website Design, ChildFirst, Groundwork, Operate, Snip.show. A Page with no followers is fine.",
+        "Add a few at a time (three or four a day). Creating many Pages at once can trip Facebook's spam checks. Start with the apps that already publish daily: Kids Need Dads, Rally, Best Life, FurFriend, Laser Engrave Market, EasyPeazy.",
+        "Optional: if a business has an Instagram professional account, link it to its Facebook Page (Page settings, Linked accounts). Its Instagram then posts too.",
+        "Sign in at churchconnect.cloud/admin, open Social Media, and click Connect Facebook & Instagram.",
+        "In the Facebook window tick every Page, keeping Church Connect and United Under God ticked, then Continue. That is all: no agent needs to be told. The next hourly share sends each app's guides to its own Page."
       ],
       "kind": "account",
       "priority": "recommended",
       "status": "open",
       "link": "https://www.churchconnect.cloud/admin",
-      "source": "ChurchConnect PR #822; ChurchConnect PR #841",
-      "requestedBy": "Claude (ChurchConnect session)",
+      "source": "ChurchConnect PR #822; #841; #880; #881",
+      "requestedBy": "Claude (ecosystem session)",
       "verifiedOn": "2026-12-18",
-      "verifiedHow": "Re-checked in the 2026-12-18 cleanup: cc_social_media_connections today: still only two Facebook Pages (Church Connect, United Under God).",
+      "verifiedHow": "2026-12-18: cc_social_media_connections (platform owner) holds Facebook Church Connect, Facebook United Under God and Instagram @churchconnect.cloud only. ChurchConnect #880 is live (channels endpoint answers 401 without login) and matches Pages by normalized name. Super admins land on /admin (src/App.tsx:39).",
       "app": "churchconnect",
       "addedOn": "2026-12-12"
     },

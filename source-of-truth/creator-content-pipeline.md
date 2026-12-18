@@ -150,6 +150,30 @@ runner. Other apps call it; they do not get their own copy. The shape:
   - The other six are ready for the `blotato` provider and wait on that decision.
 - **Reuse this.** Any app posting a library piece takes its copy from here, not from a second writer.
 
+**Every app has its own channels (owner, 2026-12-18: "I can't think of a single app that we would not need
+to post for"). Built and live.**
+
+- **One writer, one poster, a page per app.** Nothing about posting is built into each app.
+  - The Ideas app writes for every app (a lane each in ideas-app `src/lib/lanes.ts`).
+  - Each app's own site shows its pieces at `/guides/<slug>` (or `/articles/<slug>`).
+  - ChurchConnect's share posts them. Groundwork and Snip.show are not posters; they are apps like the rest.
+- **Where each app posts.** `APPS` in ChurchConnect `backend/utils/library_share.py` (#880, #881) lists every
+  app's page and the Facebook Page names it posts to.
+  - A Page is matched by name, ignoring capitals, spaces and punctuation. An Instagram follows the Page it is
+    linked to, and a YouTube channel named for an app takes only that app's reels.
+  - An app posts nowhere until its own Page is connected (owner task
+    `churchconnect-connect-a-facebook-page-for-each-business-so-its-guides-post-to-it`).
+  - Sanctuary AVL falls back to the Church Connect Page.
+  - `GET /api/admin/social/channels-by-app` (super admin) shows which app has which channel.
+- **Adding an app.** Do these in order:
+  1. Give its site a `/guides` page that reads its published `lpl_articles` rows (FurFriend, Groundwork and
+     Snip.show are the patterns).
+  2. Add a lane in the Ideas app.
+  3. Add one line to `APPS`.
+  Never add an app whose page does not show its pieces. Spark of Hope is left out because its site 404s.
+- **Reels stay limited.** Ideas `REEL_APPS` is unchanged, because each reel costs money. Add an app to it once
+  that app's channel is connected.
+
 **Blotato: the recommended first provider for the platforms we have no code for.**
 
 - **For it:**
