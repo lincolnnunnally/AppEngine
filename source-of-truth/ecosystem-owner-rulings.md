@@ -144,3 +144,18 @@ What this means for agents:
   facility). Do not send laser offers to more Vidalia shops or the visitor center until he lifts it on the
   town page. Kid Safe for schools and churches, and church visitor gifts, are still open there.
 - He did not name the store or the pet facility. Do not guess; the names are typed in on the town page.
+
+## 2026-12-18 — The agent team's 30-day focus is ChurchConnect; clear the to-do list
+
+Lincoln, 2026-12-18, after a review of how the agents work together: "yes start the cleanup, focus the team on
+ChurchConnect".
+
+What this means for agents:
+
+- From 2026-12-18 to 2027-01-17, new growth work goes to ChurchConnect first. Its charter, goal numbers and roles
+  are in ChurchConnect `docs/GOAL_TEAM.md`. Other apps keep running and get fixes, not new growth projects, unless he
+  says otherwise.
+- His to-do list was cleaned the same day: asks proven done or no longer needed were closed with the evidence, and
+  duplicate asks were merged. Each remaining decision carries a recommended answer, so he can clear them in one
+  sitting at `dashboard.unitedundergod.org/tasks?kind=decision` ("you decide" means go with the recommendation).
+- Before adding an ask, check the list for one that already covers it, and update that one instead.
