@@ -5446,23 +5446,23 @@
     },
     {
       "id": "snip-show-decide-pay-for-blotato-29-month-so-snip-and-the-other-apps-can-post-to",
-      "title": "Decide: pay for Blotato ($29/month) so Snip and the other apps can post to TikTok, LinkedIn, X and more",
-      "why": "Our own posting covers Facebook, Instagram and YouTube only, and Meta declined Facebook/Instagram posting on Dec 11, so other people cannot connect yet. Blotato is already approved by nine platforms and would sit behind our one shared posting service, so every app gains TikTok, LinkedIn, X, Threads, Pinterest and Bluesky at once. Everything else keeps being built without it; it adds reach, it does not unblock a stopped app.",
+      "title": "Decide: try Blotato Solo ($29/month) for a month or two so Church Connect also posts to TikTok, LinkedIn and Pinterest",
+      "why": "You said on 2026-12-18 you are open to trying Solo for a month or two while we build our own. Our own posting covers Facebook and Instagram (your accounts only until Meta approves) and YouTube once its Google app exists. We can build Bluesky, Threads and X ourselves, free or for pennies. TikTok, LinkedIn company Pages and Pinterest each need weeks of the platform's own review before our app may post publicly; Blotato is already approved. Solo is $29/month for 5 accounts, and each extra account is $5/month (Team is $97 for 50, Agency $197 for 100; there is no $500 plan). Every post already has its own TikTok, LinkedIn and Pinterest version waiting.",
       "steps": [
-        "Optional: read the plan in AppEngine source-of-truth/creator-content-pipeline.md, section 5.",
-        "Answer yes or no. Recommended: Solo, $29/month, 5 connected accounts, API included, no per-post fee. Team is $97/month for 50 accounts.",
-        "If yes: sign up at blotato.com, choose Solo, then Settings, API, and create an API key. Creating the key ends the free trial and starts the paid plan.",
-        "Paste the key on the dashboard Keys page (or tell an agent where it is). Nothing posts until you approve each post.",
-        "Our recommendation: No for now; revisit after the ChurchConnect month. To go with it, type \"you decide\"."
+        "Answer yes or no. Recommended: yes, Solo, for Church Connect (the team's focus this month), cancel any time.",
+        "Sign up at blotato.com and choose Solo. Skip the free trial: it has no API, and creating the API key ends it and starts the paid plan anyway.",
+        "In Blotato, connect Church Connect's TikTok, LinkedIn company Page and Pinterest (3 of the 5; create any that do not exist yet). Leave Facebook and Instagram off Blotato: we already post there for free.",
+        "In Blotato: Settings, API, create an API key. In Vercel, project church-connect, Settings, Environment Variables, add BLOTATO_API_KEY with that key for Production.",
+        "Tell an agent it is done. Nothing posts there until the connection is built and checked."
       ],
       "kind": "money",
-      "priority": "optional",
+      "priority": "recommended",
       "status": "open",
       "link": "https://www.blotato.com/pricing",
       "source": "snip-landing PR #9; AppEngine source-of-truth/creator-content-pipeline.md",
       "requestedBy": "Claude (Snip content pipeline session)",
       "verifiedOn": "2026-12-18",
-      "verifiedHow": "Re-checked in the 2026-12-18 cleanup: Pricing read by the asking agent on 2026-12-17; not re-checked. No answer recorded.",
+      "verifiedHow": "Re-checked in the 2026-12-18 cleanup: Pricing read by the asking agent on 2026-12-17; not re-checked. No answer recorded. | 2026-12-18 (Claude, ideas/ChurchConnect session): read blotato.com/pricing.md (effective 2026-11-24): Solo $29/5 accounts, +$5/mo per extra account, Team $97/50, Agency $197/100; trial excludes the API and key creation ends it. Checked platform rules: TikTok unaudited apps post private only; LinkedIn Community Management API needs vetting and a demo video; Pinterest trial access cannot publish public pins; Threads allows our own and tester accounts without review; X is pay-per-use ($0.015 a post, $0.20 with a link). Confirmed the church-connect Vercel project runs the publisher (ChurchConnect CLAUDE.md). The dashboard Keys page was not found in AppEngine, so the step names Vercel instead.",
       "app": "snip-show",
       "addedOn": "2026-12-17"
     },
