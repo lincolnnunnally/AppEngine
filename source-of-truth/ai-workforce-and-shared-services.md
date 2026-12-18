@@ -342,6 +342,28 @@ exists**; we do not put a new gateway in front of every app:
 "Open source" was never free here: every row above needs hardware or minutes, and the honest
 comparison is per accepted result, failures included (`ai-runtime-standard.md`).
 
+### 4.4 Reels: automatic, in the approved format (2026-12-18)
+
+The owner saw two samples ("Stuck or Sent?", "Teaching the Teacher") and said: "make the reels automatic".
+That approves this format: the ContentSkills editorial look, drawn pictures, narration in the `ryan` voice,
+about 40 seconds, 1080x1920. It replaces the still-card reel he stopped on 2026-12-15 (ideas-app `src/lib/reel.ts`).
+
+| Step | Where | What it does |
+|---|---|---|
+| Pick and plan | ideas-app `GET /api/reels/next` (`src/lib/reelQueue.ts`, `src/lib/reelPlan.ts`) | Next piece for a site with a company channel, live in the last 40 h or going live in the next 18 h. Claude writes 6 to 8 shots from a fixed menu. `checkReelPlan` refuses a plan that invents a number, speaks as "I", or has too few pictures; one retry with the broken rule. |
+| Render | AppEngine `.github/workflows/ideas-reels.yml` + `scripts/reels/` | Hourly at :41. ContentSkills pinned at `ad7514c`, with `contentskills-editorial.patch` (bigger drawings, captions from the plan, an island drawing, captions above the app buttons). Qwen3-TTS `ryan` reads each line; `voice.mjs` times the shots; `make.mjs` renders full size and runs its quality check. |
+| Store | ideas-app `POST /api/reels/<id>` | The MP4 goes to `ideas-reels/v2/<id>.mp4` through a one-time upload address; the route checks the stored file before it sets `lpl_articles.reel_url`. |
+| Post | ChurchConnect `backend/utils/library_share.py` (unchanged) | Already posts `reel_url` as the Instagram Reel, the YouTube Short and the United Under God family Reel. |
+
+- **No secret anywhere.** AppEngine is public, so the workflow proves itself with GitHub's OIDC token for that
+  file on `main` (ideas-app `src/lib/githubOidc.ts`). A fork, a pull request or another workflow is refused.
+- **Stop switch:** set `IDEAS_REELS=off` on the Ideas Vercel project. Pieces then go out as picture cards.
+- **Failures** stop the piece from posting a broken reel: a failed run or quality check records a try under
+  `ideas-reels/failed/`, and a piece gets two.
+- **Measured here:** about 3 min of narration on 4 CPUs, 14 s to time it, about 60 s to render 43 s at full
+  size; about 10 MB a reel. Cost: one Claude call a reel plus free public-runner minutes.
+- **Voice rule 2:** the narration never says "I". Ryan is a stock voice, so it does not speak as the author.
+
 ## 5. Coordinated AI workforce
 
 **The system already exists; OpenCode joins it.**
@@ -386,7 +408,7 @@ comparison is per accepted result, failures included (`ai-runtime-standard.md`).
 | Best Life | Coach text only | Later | No | None now |
 | EasyPeazy / AI Website Design | Site promo videos are a candidate for Snip + voice | Narrated promos | No | After the voice job proves out |
 | Helping You Succeed (uug-succeed) | Not checked for content features | Later | No | None now |
-| ideas-app | Already transcribes and prepares; its publish route records copy-ready packages | Later | No | Could post through `/api/publish` |
+| ideas-app | Already transcribes and prepares; its publish route records copy-ready packages; narrated reels for every shared piece (§4.4) | `ryan` narrates the reels | No | Could post through `/api/publish` |
 
 ## 7. Measured costs from this pass
 
