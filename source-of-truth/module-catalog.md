@@ -120,6 +120,9 @@ publishes or measures video or social posts.
 - `content-publishing-scheduler` and `creator-analytics-coaching` are template generators. They make no
   platform calls, so do not mistake them for the publisher.
 - ContentSkills (Blotato, MIT) is a candidate render worker for polished reels. It does not pick moments.
+- Narrated reels for Ideas pieces are made with ContentSkills on AppEngine's public runners
+  (`.github/workflows/ideas-reels.yml`, `scripts/reels/`; `ai-workforce-and-shared-services.md` §4.4). Reuse that
+  workflow's pattern (OIDC, no stored secret) before building another renderer.
 
 ## AI workforce, local models and voice (2026-12-17)
 

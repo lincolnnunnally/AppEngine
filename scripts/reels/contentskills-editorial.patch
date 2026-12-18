@@ -1,0 +1,166 @@
+diff -ruN a/editorial/overlays/catalog.json b/editorial/overlays/catalog.json
+--- a/library/themes/editorial/overlays/catalog.json
++++ b/library/themes/editorial/overlays/catalog.json
+@@ -587,6 +587,14 @@
+    "group": "Frame",
+    "piece": "overlays/track-world",
+    "description": "One persistent closed production track drawn as a pure function of absolute story time (props.base + t, props.wt = word start times): stations for ask, average answers, one task, check, fix, next, small steps, redo, finish and the loop, with a camera that whips, punches in, rolls and pulls back to show the whole loop."
++  },
++  {
++   "id": "draw-island",
++   "name": "Island (stranded or sent)",
++   "group": "Drawings: Tools and nature",
++   "piece": "overlays/draw-island",
++   "description": "Drawn island at sea; variant stranded (wreck, gold rag) or sent (hut, path, gold flag). Props: variant, caption, part, fig.",
++   "over": true
+   }
+  ]
+-}
++}
+\ No newline at end of file
+diff -ruN a/editorial/overlays/pieces/_tool.js b/editorial/overlays/pieces/_tool.js
+--- a/library/themes/editorial/overlays/pieces/_tool.js
++++ b/library/themes/editorial/overlays/pieces/_tool.js
+@@ -6,7 +6,7 @@
+ // shade is parallel 45-degree hairline hatching, never a gradient; one gold spot colour on the focal part. Under the object: a mono "Fig. n", a hairline leader from a
+ // dot on the object to a tiny part label, and a one-line italic caption, each arriving 0.3 s or more after the one before.
+ // The object is drawn in a local 400x400 box (origin = centre, y down), shown at 640 px in the middle of the 1080x1920 frame.
+-export const SW = 3, HAIR = 1.5, S = 1.6, REG = [4, 5];
++export const SW = 3, HAIR = 1.5, S = 2.1, REG = [4, 5];
+ export const rrD = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
+ export const circD = (cx, cy, r) => `M${cx - r} ${cy}A${r} ${r} 0 1 1 ${cx + r} ${cy}A${r} ${r} 0 1 1 ${cx - r} ${cy}Z`;
+ export const put = (n, x = 0, y = 0, s = 1, rot = 0) => n.attr('transform', `translate(${(+x).toFixed(2)} ${(+y).toFixed(2)}) rotate(${(+rot).toFixed(2)}) scale(${(+s).toFixed(4)})`);
+@@ -32,8 +32,8 @@
+   const fade = (n, t0, d = .4, to = 1) => { fades.push({n, t0, d, to}); return n; };
+ 
+   /** the magazine furniture under the object: Fig. label, hairline leader from a dot on the object, part label, italic caption. dot is in object-local coords. */
+-  function note({fig = 'Fig. 1', caption = '', dot = [0, 0], to = [150, -40], part = '', anchor = 'start', at = 2.1, y = 1338} = {}) {
+-    const wx = 540 + dot[0] * S, wy = 960 + dot[1] * S, ex = wx + to[0], ey = wy + to[1];
++  function note({fig = 'Fig. 1', caption = '', dot = [0, 0], to = [150, -40], part = '', anchor = 'start', at = 2.1, y = 1385} = {}) {
++    const wx = 540 + dot[0] * S, wy = 930 + dot[1] * S, ex = wx + to[0], ey = wy + to[1];
+     shape(notes, `M436 ${y - 40}H644`, {stroke: C.line, sw: HAIR, t0: at - .1, t1: at + .3});
+     fade(label(notes, 540, y, fig, {font: F.mono, size: 28, weight: 500, track: .22, caps: false, anchor: 'middle', color: C.rose, opacity: 0}), at, .35);
+     shape(notes, `M${wx} ${wy}L${ex} ${ey}`, {stroke: C.surface, sw: HAIR, sop: .9, t0: at + .3, t1: at + .8});
+@@ -54,7 +54,7 @@
+   function frame(t, {t0 = 1.5} = {}) {
+     apply(t);
+     const enter = ease(span(t, 0, .9)), settle = span(t, t0, .7), over = Math.sin(settle * Math.PI) * (1 - settle) * .05, out = ease(span(t, dur - .3, .3));
+-    put(obj, 540, 960 + (1 - enter) * 18, S * (lerp(.94, 1, enter) + over));
++    put(obj, 540, 930 + (1 - enter) * 18, S * (lerp(.94, 1, enter) + over));
+     obj.attr('opacity', (clamp(enter * 2.2) * (1 - out)).toFixed(3)); notes.attr('opacity', (1 - out).toFixed(3));
+   }
+   return {st, obj, clip, liveClip, shape, hatch, fade, note, frame, apply};
+diff -ruN a/editorial/overlays/pieces/draw-island.js b/editorial/overlays/pieces/draw-island.js
+--- a/library/themes/editorial/overlays/pieces/draw-island.js
++++ b/library/themes/editorial/overlays/pieces/draw-island.js
+@@ -0,0 +1,50 @@
++import {C, clamp} from '../../kit.js';
++import {tool, circD, put, REG} from './_tool.js';
++
++// EDITORIAL drawing: one small island at sea as a printed illustration (cream outline, flat fills offset, 45-degree hatching, ONE gold spot).
++// variant 'stranded': a wrecked boat on its side at the shore, the gold spot is a torn rag on a broken mast that flaps.
++// variant 'sent': the same island with a gold flag planted on the rise, a small hut and a path drawn up from the shore; the flag waves.
++export const meta = {duration: 5, live: true};
++export const defaults = {dur: 5, variant: 'sent', caption: '', part: '', fig: 'Fig. 1'};
++
++export function mount(el, props = defaults) {
++  const p = {...defaults, ...props}, T = tool(el, {dur: p.dur}), g = T.obj;
++  // sea: three wave lines
++  [[150, 0.1], [176, 0.25], [200, 0.4]].forEach(([y, t0], i) => {
++    let d = `M${-190 + i * 14} ${y}`; for (let x = -190 + i * 14; x < 190 - i * 14; x += 28) d += `Q${x + 7} ${y - 8} ${x + 14} ${y}T${x + 28} ${y}`;
++    T.shape(g, d, {stroke: C.surface, sw: 2, sop: .7 - i * .15, t0, t1: t0 + .9});
++  });
++  // island mound
++  const mound = 'M-170 140C-120 40 -40 10 20 18C90 26 140 70 175 140Z';
++  T.shape(g, mound, {fill: C.stone, reg: REG, t0: .2, t1: 1.0, f0: .9});
++  T.hatch(g, mound, [-175, 10, 180, 145], {gap: 8, t0: 1.0, t1: 1.6, op: .55});
++  // palm tree
++  const trunk = 'M-70 40C-74 -10 -66 -60 -48 -110';
++  T.shape(g, trunk, {stroke: C.surface, sw: 6, t0: .6, t1: 1.2});
++  const fronds = ['M-48 -110C-20 -132 20 -126 40 -100', 'M-48 -110C-34 -96 -18 -80 -12 -58', 'M-48 -110C-78 -134 -112 -128 -128 -100', 'M-48 -110C-66 -92 -84 -78 -92 -56', 'M-48 -110C-44 -140 -30 -158 -8 -164'];
++  const fr = g.append('g'); fronds.forEach((d, i) => T.shape(fr, d, {stroke: C.surface, sw: 4, t0: 1.1 + i * .07, t1: 1.6 + i * .07}));
++  let swing = null;
++  if (p.variant === 'stranded') {
++    // wrecked boat on its side at the right shore, broken mast with a gold rag
++    const hull = 'M70 132L160 120L150 150L84 156Z';
++    T.shape(g, hull, {fill: C.accent, reg: REG, t0: 1.3, t1: 1.9, f0: 1.8});
++    T.shape(g, 'M118 126L150 58', {stroke: C.surface, sw: 4, t0: 1.7, t1: 2.1});
++    T.shape(g, 'M150 58L141 77', {stroke: C.surface, sw: 2, t0: 2.0, t1: 2.2});
++    swing = g.append('g');
++  } else {
++    // hut on the rise, a dotted path from the shore to it, and a gold flag on a pole that waves
++    T.shape(g, 'M50 30H100V58H50Z', {fill: C.wine, reg: REG, t0: 1.3, t1: 1.8, f0: 1.7});
++    T.shape(g, 'M42 32L75 6L108 32Z', {fill: C.stone, reg: REG, t0: 1.4, t1: 1.9, f0: 1.8});
++    T.shape(g, 'M75 58C70 80 100 100 92 138', {stroke: C.surface, sw: 2, sop: .8, t0: 1.9, t1: 2.4});
++    T.shape(g, 'M128 54V-40', {stroke: C.surface, sw: 4, t0: 1.8, t1: 2.2});
++    T.shape(g, circD(128, -42, 4), {fill: C.surface, stroke: null, t0: 2.1, f0: 2.2, fd: .2});
++    swing = g.append('g'); T.shape(swing, 'M0 0C16 -6 30 6 50 0V30C30 36 16 24 0 30Z', {fill: C.accent, reg: [3, 3], t0: 2.2, t1: 2.6, f0: 2.5});
++  }
++  T.note({dot: p.variant === 'stranded' ? [130, 138] : [150, -30], to: p.variant === 'stranded' ? [20, -130] : [-30, -140], part: p.part || (p.variant === 'stranded' ? 'the wreck' : 'the post'), anchor: p.variant === 'stranded' ? 'start' : 'end', caption: p.caption, fig: p.fig});
++  return {seek(t) {
++    T.frame(t);
++    const w = Math.sin(t * 3.1) * (t > 2.4 ? 1 : clamp((t - 2) / .4));
++    if (p.variant === 'stranded') put(swing, 150, 60, 1, 8 + w * 6); else put(swing, 128, -40, 1 + w * .04, w * 2);
++    put(fr, 0, 0, 1, Math.sin(t * 1.4) * 1.2);
++  }};
++}
+diff -ruN a/editorial/overlays/pieces/draw-tool-book.js b/editorial/overlays/pieces/draw-tool-book.js
+--- a/library/themes/editorial/overlays/pieces/draw-tool-book.js
++++ b/library/themes/editorial/overlays/pieces/draw-tool-book.js
+@@ -38,7 +38,7 @@
+   front.append('path').attr('d', 'M26 -4L64 -34L88 -14L116 -42L152 -4Z').attr('fill', C.wine).attr('stroke', C.ink).attr('stroke-width', 3).attr('stroke-linejoin', 'round');
+   front.append('path').attr('d', lines(28, 24, [124, 96, 112], 20)).attr('stroke', C.ink).attr('stroke-width', 2).attr('stroke-linecap', 'round').attr('opacity', .7);
+   back.append('path').attr('d', lines(28, -62, [116, 124, 100, 124, 80], 20)).attr('stroke', C.ink).attr('stroke-width', 2).attr('stroke-linecap', 'round').attr('opacity', .7);
+-  T.note({dot: [6, 148], to: [-150, 40], part: 'ribbon', anchor: 'end', caption: 'Turn the page. Keep your place.'});
++  T.note({dot: [6, 148], to: [-150, 40], part: 'ribbon', anchor: 'end', caption: p.caption ?? 'Turn the page. Keep your place.', fig: p.fig ?? 'Fig. 1'});
+ 
+   return {seek(t) {
+     T.frame(t);
+diff -ruN a/editorial/overlays/pieces/draw-tool-compass.js b/editorial/overlays/pieces/draw-tool-compass.js
+--- a/library/themes/editorial/overlays/pieces/draw-tool-compass.js
++++ b/library/themes/editorial/overlays/pieces/draw-tool-compass.js
+@@ -28,7 +28,7 @@
+   T.shape(needle, 'M0 104L15 0L-15 0Z', {fill: C.wine, reg: [3, 3], t0: 1.2, t1: 1.7, f0: 1.6});
+   T.hatch(needle, 'M0 -104L15 0H0Z', [-20, -108, 20, 4], {gap: 5, t0: 1.6, t1: 1.9, op: .8});
+   T.shape(needle, circD(0, 0, 13), {fill: C.surface, t0: 1.3, t1: 1.8, f0: 1.7}); T.shape(needle.parent ? c : c, circD(0, 0, 4), {fill: C.ink, stroke: null, t0: 1.7, f0: 1.8, fd: .3});
+-  T.note({dot: [64, -68], to: [130, -50], part: 'needle', caption: 'Wherever you go, find north.'});
++  T.note({dot: [64, -68], to: [130, -50], part: 'needle', caption: p.caption ?? 'Wherever you go, find north.', fig: p.fig ?? 'Fig. 1'});
+ 
+   return {seek(t) {
+     T.frame(t);
+diff -ruN a/editorial/overlays/pieces/draw-tool-hourglass.js b/editorial/overlays/pieces/draw-tool-hourglass.js
+--- a/library/themes/editorial/overlays/pieces/draw-tool-hourglass.js
++++ b/library/themes/editorial/overlays/pieces/draw-tool-hourglass.js
+@@ -32,7 +32,7 @@
+     T.hatch(g, rrD(-118, y, 236, 28, 14), [-118, y, 118, y + 28], {gap: 7, t0: 1.1, t1: 1.6, op: .5});
+     T.shape(g, `M0 ${y + 6}L7 ${y + 14}L0 ${y + 22}L-7 ${y + 14}Z`, {fill: C.wine, stroke: C.ink, sw: 2, t0: 1.2, t1: 1.6, f0: 1.5});
+   });
+-  T.note({dot: [28, 118], to: [190, 36], part: 'sand', caption: 'Time, grain by grain.'});
++  T.note({dot: [28, 118], to: [190, 36], part: 'sand', caption: p.caption ?? 'Time, grain by grain.', fig: p.fig ?? 'Fig. 1'});
+ 
+   return {seek(t) {
+     T.frame(t);
+diff -ruN a/editorial/overlays/pieces/draw-tool-magnifier.js b/editorial/overlays/pieces/draw-tool-magnifier.js
+--- a/library/themes/editorial/overlays/pieces/draw-tool-magnifier.js
++++ b/library/themes/editorial/overlays/pieces/draw-tool-magnifier.js
+@@ -34,7 +34,7 @@
+   T.shape(lens, circD(0, 0, R), {t0: .1, t1: 1.0, fill: null}); T.shape(lens, circD(0, 0, R - 15), {t0: .3, t1: 1.1, fill: null});
+   T.hatch(lens, `M0 ${-R}A${R} ${R} 0 0 1 0 ${R}A${R - 15} ${R - 15} 0 0 0 0 ${-(R - 15)}Z`, [0, -R, R, R], {gap: 6, t0: 1.1, t1: 1.7, op: .7});
+   T.shape(lens, 'M-76 -62A96 96 0 0 1 -34 -90', {stroke: C.surface, sop: .9, t0: 1.0, t1: 1.5});
+-  T.note({dot: [-165, -107], to: [0, -86], part: 'lens 1.7x', anchor: 'middle', caption: 'Look closer, and it checks out.'});
++  T.note({dot: [-165, -107], to: [0, -86], part: 'lens 1.7x', anchor: 'middle', caption: p.caption ?? 'Look closer, and it checks out.', fig: p.fig ?? 'Fig. 1'});
+ 
+   return {seek(t) {
+     T.frame(t);
+diff -ruN a/editorial/overlays/pieces/draw-tool-plant.js b/editorial/overlays/pieces/draw-tool-plant.js
+--- a/library/themes/editorial/overlays/pieces/draw-tool-plant.js
++++ b/library/themes/editorial/overlays/pieces/draw-tool-plant.js
+@@ -36,7 +36,7 @@
+   // the new leaf: the ONE gold spot colour
+   const sprout = tip.append('g');
+   leaf(T, sprout, 112, .95, {t0: 1.9, fill: C.accent, veins: true, gap: 6});
+-  T.note({dot: [38, -152], to: [150, -34], part: 'new leaf', caption: 'A seedling, leaf by leaf.'});
++  T.note({dot: [38, -152], to: [150, -34], part: 'new leaf', caption: p.caption ?? 'A seedling, leaf by leaf.', fig: p.fig ?? 'Fig. 1'});
+ 
+   return {seek(t) {
+     T.frame(t);
