@@ -1466,23 +1466,23 @@
     {
       "id": "we-succeed-entity-structure",
       "title": "Name the business that owns We Succeed",
-      "why": "We Succeed's paid services should be billed by a for-profit entity, not the United Under God 501(c)(3). Which of your entities that is has not been written down anywhere.",
+      "why": "We Succeed is now selling paid assessments ($495) and monthly improvement work (issue #96), and none of it can be collected: paid services must be billed by a for-profit entity with its own Stripe account, never the United Under God 501(c)(3) or another product's account. Issue #96 calls the business \"Helping You Succeed, Inc.\", but no registered entity, EIN or Stripe account under that name is recorded anywhere. Agents keep the offer, template and prospect list moving meanwhile; only payment waits.",
       "steps": [
-        "Name the entity that should own We Succeed, with its exact legal name and type (LLC, etc.)",
-        "If you rename it: file a name amendment with the Georgia Secretary of State. If you keep the name: register 'We Succeed' as a trade name with your county's Clerk of Superior Court and publish the required notice",
-        "Open a Stripe account under that entity (its own EIN), then tell an agent the legal name. It updates the site footer and invoices and connects that Stripe account",
-        "Our recommendation: Name the entity when the first paid We Succeed pack is sold; until then the site takes inquiries only. To go with it, type \"you decide\"."
+        "Confirm the exact legal name and type of the company that owns We Succeed (is it \"Helping You Succeed, Inc.\"?), and whether it has its own EIN",
+        "If it is a new or renamed company: file with the Georgia Secretary of State. If an existing company uses the name We Succeed: register it as a trade name with your county's Clerk of Superior Court",
+        "Open a Stripe account under that company (its own EIN), then tell an agent the legal name. It updates the site footer and invoice wording and connects that account (no checkout is built until then)",
+        "Our recommendation: do this before the first assessment is agreed, so the first customer can pay the day they say yes. To go with it, type \"you decide\"."
       ],
       "kind": "decision",
-      "priority": "recommended",
+      "priority": "blocker",
       "status": "open",
       "link": null,
-      "source": "Owner question in chat, 2026-11-05",
+      "source": "Owner question in chat, 2026-11-05; re-raised for LPL source-of-truth #96 (2026-12-18)",
       "requestedBy": "Claude (Remembered / We Succeed session 2026-11-05)",
       "app": "we-succeed",
       "addedOn": "2026-11-05",
       "verifiedOn": "2026-12-18",
-      "verifiedHow": "Re-checked in the 2026-12-18 cleanup: uug-succeed docs/MONTHLY-PACKS.md (main, 12-17): 'Lincoln approved a separate We Succeed Stripe account... The merchant decision remains tracked in AppEngine under we-succeed-entity-structure.' No We Succeed Stripe account in the connected Stripe list today."
+      "verifiedHow": "2026-12-18 (LPL #96 session): Stripe connected-account list has no We Succeed / Helping You Succeed account (accounts: FurFriend, KidSafe, Laser.Engrave.Market, Operate, Rally, Toner Management, Church Connect, EasyPeazy.Site, United Under God, Inc., plus sandboxes). \"Helping You Succeed\" appears in repos only as an old platform name (easypeazy memory/PRD.md, AppEngine ai-workforce doc), never as a registered entity. uug-succeed docs/MONTHLY-PACKS.md (main 7c46b12) keeps payment blocked on this task."
     },
     {
       "id": "operate-send-the-details-for-the-handyman-and-sign-company-websites-handyman-vid",
@@ -5541,6 +5541,53 @@
       "verifiedOn": "2026-12-18",
       "verifiedHow": "2026-12-18: created scheduled task trig_01N4aUiqhmYkGdkZJjNYTjdc; naming connectors was refused ('the calling session holds no connectors a Routine could carry'); the saved task shows mcp_connections empty.",
       "app": "churchconnect",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "we-succeed-first-ten-conversations",
+      "title": "Talk to the first We Succeed businesses (Dean's Tire and Country Kottage first)",
+      "why": "This is what turns We Succeed into revenue. Ten Vidalia businesses are researched and on your CRM desk with a dated next step. The only website inquiry so far was your own test, so these conversations are the first real leads. The work keeps moving without it: agents keep the pipeline, template and site ready.",
+      "steps": [
+        "Open your CRM desk and filter to business leads; each card shows its next step and due date",
+        "Start with Dean's Tire (due Dec 21) and Country Kottage (due Dec 22); ask the opening question from the brief, not a pitch",
+        "Where there's a real problem, offer the free 20-30 minute look, then the $495 assessment",
+        "Log each visit or call on the card the same day (what they said, next step, or do-not-contact)",
+        "Our recommendation: aim for 5 real conversations by Dec 31. Tell an agent the outcomes and it updates the weekly scorecard"
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://dashboard.unitedundergod.org/crm",
+      "doc": {
+        "title": "How to work the first 10 conversations",
+        "text": "How to work the first 10 We Succeed conversations\n\nThe 10 businesses are on your CRM desk (dashboard, CRM) as business leads. Each card shows the next step and the day it's due, from Dec 21 to Dec 31. The two A-priority ones come first. The full briefs (sources, what was seen, the opening question, the offer) are in the uug-succeed repo at docs/PROSPECT-BRIEFS-2026-12.md.\n\nAt each one:\n1. Ask the brief's opening question first. It's about their week: what gets missed, what takes too long. Anything marked \"Hypothesis\" is a question to ask, not something to tell them.\n2. If there's a real, costly problem, offer the free 20-30 minute look (the \"diagnostic\" in the brief).\n3. If they want help, the next step is the $495 paid assessment, or for Country Kottage a $1,500 fix. Don't take payment yet: We Succeed has no merchant account until you name its business (the other task on your list).\n4. Log it on the desk card the same day: visit or call, what they said, and the next step. If someone says no, mark it, and they won't be asked again.\n\nNothing has been sent to any of these businesses. Nobody but you contacts them.",
+        "from": "uug-succeed docs/WE-SUCCEED-PIPELINE.md"
+      },
+      "source": "uug-succeed PR #42; LPL source-of-truth #96",
+      "requestedBy": "Claude Code (We Succeed operations, LPL #96)",
+      "verifiedOn": "2026-12-18",
+      "verifiedHow": "2026-12-18: inserted the 10 op_leads rows (kind shop, send_invite false) and their 'note' activities with next_action_date Dec 21-31, then read them back by SQL; checked none existed before (name and phone match). uug_succeed_inquiries has 1 row, the owner's own Dec 12 test. Briefs merged in uug-succeed #42 (7c46b12). The desk card display itself was not viewed (owner sign-in).",
+      "app": "we-succeed",
+      "addedOn": "2026-12-18"
+    },
+    {
+      "id": "we-succeed-prospect-list-two-answers",
+      "title": "Two quick answers for the We Succeed prospect list (Lyons, and three shop names)",
+      "why": "These would add more businesses to the list. Red Stag Tavern was a strong fit but held back because Google lists it in Lyons, where you applied for the Main Street job. Three places from your drop list have no public listing under the names saved. The current 10 prospects go ahead without these answers.",
+      "steps": [
+        "Say yes or no: may We Succeed offer paid work to businesses in Lyons while the Main Street job is open or if you take it?",
+        "Give the exact business names for \"Vidalia Flower Shop\", \"Vidalia Barbershop\" and \"Kelly's Rentals\" (or say drop them)",
+        "Our recommendation: hold Lyons until the job question is settled, and send just the three names. To go with it, type \"you decide\"."
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://dashboard.unitedundergod.org/crm",
+      "source": "uug-succeed PR #42; LPL source-of-truth #96",
+      "requestedBy": "Claude Code (We Succeed operations, LPL #96)",
+      "verifiedOn": "2026-12-18",
+      "verifiedHow": "2026-12-18: Google Business Profile (via OpenSEO) lists Red Stag Tavern at 149 Mose Coleman Dr, Lyons GA. Web searches for the three drop-list names found no public listing. uug-succeed docs/MAIN_STREET_COMMUNITY_SCAN.md records the Lyons Main Street application and its conflict-of-interest note. Owner task 'Before your Lyons interview' is still open.",
+      "app": "we-succeed",
       "addedOn": "2026-12-18"
     }
   ]
