@@ -123,11 +123,19 @@ jobs:
           node -e "import('./pipeline/approve.mjs').then(m => m.approve('reel', 'owner standing approval 2026-12-18: make the reels automatic (ideas-reels workflow)'))"
           # Fails (and nothing is posted) when ContentSkills' quality check fails: text under the app's buttons, wrong size...
           node pipeline/make.mjs reel
-          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration,size -of compact projects/reel/out/cut.mp4
+          # ContentSkills keeps its master nearly lossless (21 MB for 40 s on the first live run; the reels bucket takes
+          # 20 MB). The posted copy is a standard social encode: the same picture to the eye (SSIM 0.998), a quarter the size.
+          ffmpeg -v error -y -i projects/reel/out/cut.mp4 -c:v libx264 -preset slow -crf 20 -maxrate 8M -bufsize 16M \
+            -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart "$RUNNER_TEMP/reel.mp4"
+          if [ "$(stat -c %s "$RUNNER_TEMP/reel.mp4")" -gt 19000000 ]; then
+            ffmpeg -v error -y -i projects/reel/out/cut.mp4 -c:v libx264 -preset slow -crf 24 -maxrate 5M -bufsize 10M \
+              -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "$RUNNER_TEMP/reel.mp4"
+          fi
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration,size -of compact "$RUNNER_TEMP/reel.mp4"
 
       - name: Store the reel on the piece
         if: steps.next.outputs.has_piece == 'true'
-        run: node scripts/reels/ideas.mjs done "$RUNNER_TEMP/next.json" "$CS_DIR/.pipeline/projects/reel/out/cut.mp4"
+        run: node scripts/reels/ideas.mjs done "$RUNNER_TEMP/next.json" "$RUNNER_TEMP/reel.mp4"
 
       - name: Record a failed try
         if: failure() && steps.next.outputs.has_piece == 'true'
