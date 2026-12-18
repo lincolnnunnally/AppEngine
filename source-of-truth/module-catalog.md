@@ -117,6 +117,8 @@ publishes or measures video or social posts.
 - **The one publisher is ChurchConnect's**: `meta_connect.py`, `youtube_connect.py`, `run_due_scheduled_posts()`
   and `cc_social_media_connections` / `cc_social_media_posts`. It is already multi-tenant. Other apps call it.
   New platforms are added there as providers (Blotato first, pending the owner), not as a second service.
+- **Per-platform copy is `lpl_articles.social_versions`**. The Ideas app writes it for eight platforms (ideas-app
+  `src/lib/socialVersions.ts`), and ChurchConnect's share posts it. Reuse it; do not write a second caption writer.
 - `content-publishing-scheduler` and `creator-analytics-coaching` are template generators. They make no
   platform calls, so do not mistake them for the publisher.
 - ContentSkills (Blotato, MIT) is a candidate render worker for polished reels. It does not pick moments.

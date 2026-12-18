@@ -135,6 +135,21 @@ runner. Other apps call it; they do not get their own copy. The shape:
 - **Snip's path.** Snip publishes a chosen reel through it. The returned URL is written to
   `snip_published_clips`, so the earnings ledger starts from a real post.
 
+**Copy for each platform and its readers (owner, 2026-12-18): built and live.**
+
+- **What it is.** Each library piece gets one version per platform in `lpl_articles.social_versions`:
+  Instagram, YouTube (with a search-phrase title), TikTok, LinkedIn, X, Threads, Bluesky and Pinterest.
+  Each is written for that platform's readers and the lane's audience, using only what the piece says.
+- **Where it lives.**
+  - The Ideas app writes, checks and proofreads them a few per hourly sweep: ideas-app #61,
+    `src/lib/socialVersions.ts` and `fillSocialVersions`. The limits follow Snip's `platforms.ts`.
+  - A version that breaks a rule is dropped for that platform alone.
+- **What posts them.**
+  - ChurchConnect's share posts the Instagram and YouTube versions (ChurchConnect #878).
+  - Facebook keeps the short line on the picture card with the link (the owner's format, 2026-12-14).
+  - The other six are ready for the `blotato` provider and wait on that decision.
+- **Reuse this.** Any app posting a library piece takes its copy from here, not from a second writer.
+
 **Blotato: the recommended first provider for the platforms we have no code for.**
 
 - **For it:**
