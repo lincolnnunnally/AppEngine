@@ -624,7 +624,7 @@
       "id": "ideas-direct-posting-credentials",
       "app": "ideas",
       "title": "Create the Google app so YouTube Shorts can post (LinkedIn can wait)",
-      "why": "YouTube Shorts is built and live in ChurchConnect: once a channel is connected it posts one Short a day, taking turns between the sites that fit United Under God. On 2026-12-15 the first 8-second reels were not good enough, so reels and Shorts are paused until you approve a better format (see the task about the sample reel). Do this only after you approve one. The missing piece is a Google app in your name, which only you can create. LinkedIn is not built yet and still needs a Company Page and its own developer app.",
+      "why": "YouTube Shorts is built and live in ChurchConnect: once a channel is connected it posts one Short a day, taking turns between the sites that fit United Under God. You approved the reel format on 2026-12-18 and reels are now made automatically every hour (narrated, illustrated, about 30-40 seconds), so this is no longer waiting on anything: they already post to Facebook and Instagram, and YouTube is the one place they cannot go yet. The missing piece is a Google app in your name, which only you can create. LinkedIn is not built yet and still needs a Company Page and its own developer app.",
       "steps": [
         "Pick the channel. Recommended: one United Under God YouTube channel. Only the sites that speak United Under God's why post there (Kids Need Dads, Rally, Kid Safe, Kindred, Aligned Souls, plus ChurchConnect and United Under God's own pieces). Business tools like Commons, EasyPeazy and the shops never do.",
         "Go to console.cloud.google.com. Use the project that already holds the Maps keys, or make a new one. Under APIs & Services, Library, turn on \"YouTube Data API v3\".",
@@ -644,7 +644,7 @@
       "addedOn": "2026-11-01",
       "status": "open",
       "verifiedOn": "2026-12-18",
-      "verifiedHow": "Re-checked in the 2026-12-18 cleanup: Today: church-connect Vercel env has no YOUTUBE_CLIENT_ID/SECRET. The reel format it was waiting on was approved today: ideas-app PR #53 merged 2026-12-18 ('make the reels automatic')."
+      "verifiedHow": "Re-checked in the 2026-12-18 cleanup: Today: church-connect Vercel env has no YOUTUBE_CLIENT_ID/SECRET. The reel format it was waiting on was approved today: ideas-app PR #53 merged 2026-12-18 ('make the reels automatic'). Also 2026-12-18: cc_social_media_connections for platform:churchconnect holds Facebook (Church Connect, United Under God) and Instagram (@churchconnect.cloud) and no YouTube connection; routes/youtube_connect.py reads YOUTUBE_CLIENT_ID/SECRET; two automatic reels stored on lpl_articles today (ideas-reels workflow)."
     },
     {
       "id": "toner-management-com-dns",
