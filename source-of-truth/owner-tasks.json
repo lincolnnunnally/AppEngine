@@ -4865,7 +4865,7 @@
         "Tell Claude \"sent\" in a LaserEngraving chat. The board logs each one as an email and sets the follow-up. Orders placed on a shop's page log themselves.",
         "Call the four with no published email (Savannah MLK Visitor Center, St. Simons Island welcome center, Metter, Claxton). The pack has the numbers and what to say. Ask who buys and for their email.",
         "Optional, adds to the emails: engrave the pitch ornaments under 'Samples to engrave' on the drop board and drop them on the coast trip.",
-        "Our recommendation: send the ten emails this week so they arrive before buyers plan spring stock in January,. To go with it, type \"you decide\" (Claude can't send from your Gmail, so the sending is yours)."
+        "Our recommendation: send the ten emails this week so they arrive before buyers plan spring stock in January. To go with it, type \"you decide\" (Claude can't send from your Gmail, so the sending is yours)."
       ],
       "kind": "other",
       "priority": "blocker",
