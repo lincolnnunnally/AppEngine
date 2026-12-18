@@ -117,6 +117,9 @@ publishes or measures video or social posts.
 - **The one publisher is ChurchConnect's**: `meta_connect.py`, `youtube_connect.py`, `run_due_scheduled_posts()`
   and `cc_social_media_connections` / `cc_social_media_posts`. It is already multi-tenant. Other apps call it.
   New platforms are added there as providers (Blotato first, pending the owner), not as a second service.
+- **Every app already has its own channels** (ChurchConnect `library_share.py` `APPS`, #880/#881). To post for
+  an app, add a `/guides` page, an Ideas lane and one `APPS` line; do not build posting into the app
+  (`creator-content-pipeline.md` §5).
 - **Per-platform copy is `lpl_articles.social_versions`**. The Ideas app writes it for eight platforms (ideas-app
   `src/lib/socialVersions.ts`), and ChurchConnect's share posts it. Reuse it; do not write a second caption writer.
 - `content-publishing-scheduler` and `creator-analytics-coaching` are template generators. They make no
