@@ -6,6 +6,7 @@
 //   node build-storyboard.mjs plan <next.json> <project dir>   writes storyboard.json and lines.json (what Ryan says)
 //   node build-storyboard.mjs timing <project dir>              after voice.mjs: each drawing lasts as long as its shot
 //   node build-storyboard.mjs brand <next.json> <theme.json>    paints the editorial theme in the piece's app's own colours
+//   node build-storyboard.mjs near <voice.log> <lines.json>     prints the missed lines heard with at most one word different
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 
@@ -80,6 +81,30 @@ export function branded(theme, palette) {
   return t;
 }
 
+// A run on 2026-12-19 failed on "God's no doesn't mean he's stopped working on your behalf.": every take of it was heard
+// as "...he stopped working...", so saying it again could never help. When what voice.mjs heard nearest a missed line
+// differs from the script by one word at most (a swallowed "'s", "know" for "no"), the line was said and the run takes
+// it with ContentSkills' own --accept, which marks it "accepted as heard". Two words or more still fail the run.
+const words = t => String(t).toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).filter(Boolean);
+
+export function wordsApart(a, b) {
+  const x = words(a), y = words(b);
+  let prev = Array.from({length: y.length + 1}, (_, j) => j);
+  for (let i = 1; i <= x.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= y.length; j++) row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
+    prev = row;
+  }
+  return prev[y.length];
+}
+
+export function nearlyHeard(log, lines) {
+  const said = new Map(lines);
+  return [...String(log).matchAll(/✗ (\S+)\s+not found[^\n]*\n[^\n]*· nearest, at [\d:.]+: "([^"\n]*)"/g)]
+    .filter(([, id, heard]) => said.has(id) && words(said.get(id)).length >= 4 && wordsApart(said.get(id), heard) <= 1)
+    .map(([, id]) => id);
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const [mode, a, b] = process.argv.slice(2);
   if (mode === 'plan') {
@@ -98,8 +123,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       writeFileSync(b, JSON.stringify(branded(JSON.parse(readFileSync(b, 'utf8')), found.colors), null, 2) + '\n');
       console.log(`Reel colours: ${found.app} (background ${found.colors.ink}, highlight ${found.colors.accent})`);
     }
+  } else if (mode === 'near') {
+    console.log(nearlyHeard(readFileSync(a, 'utf8'), JSON.parse(readFileSync(b, 'utf8'))).join(','));
   } else {
-    console.error('usage: build-storyboard.mjs plan <next.json> <project dir> | timing <project dir> | brand <next.json> <theme.json>');
+    console.error('usage: build-storyboard.mjs plan <next.json> <project dir> | timing <project dir> | brand <next.json> <theme.json> | near <voice.log> <lines.json>');
     process.exit(2);
   }
 }

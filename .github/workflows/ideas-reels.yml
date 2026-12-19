@@ -122,13 +122,23 @@ jobs:
           # The voice reads a line a little differently each time. Now and then voice.mjs cannot find one in the take
           # (4 of 21 runs on 2026-12-18, a different line each time). Say only those lines again, at most twice; --shot
           # keeps the lines already on the track. The check after the loop still fails the run if any line is missing.
-          node pipeline/voice.mjs reel --from "$RUNNER_TEMP/narration.wav" | tee "$RUNNER_TEMP/voice.log" || true
+          # A line heard one word apart from the script every time ("he stopped" for "he's stopped", 2026-12-19) is
+          # taken as heard with ContentSkills' --accept (build-storyboard.mjs near); two words apart still fails.
+          take() {
+            node pipeline/voice.mjs reel --from "$@" | tee "$RUNNER_TEMP/voice.log" || true
+            near=$(node "$GITHUB_WORKSPACE/scripts/reels/build-storyboard.mjs" near "$RUNNER_TEMP/voice.log" "$P/lines.json")
+            if [ -n "$near" ]; then
+              echo "Heard one word apart from the script, taken as heard: $near"
+              node pipeline/voice.mjs reel --from "$1" --shot "$near" --accept "$near" | tee "$RUNNER_TEMP/voice.log" || true
+            fi
+          }
+          take "$RUNNER_TEMP/narration.wav"
           for again in 1 2; do
             missing=$(sed -n 's/^Still not on the track: \(.*\)\.$/\1/p' "$RUNNER_TEMP/voice.log" | tail -1 | tr -d ' ')
             [ -z "$missing" ] && break
             echo "Saying again ($again of 2): $missing"
             say "$RUNNER_TEMP/again-$again.wav" "$missing"
-            node pipeline/voice.mjs reel --from "$RUNNER_TEMP/again-$again.wav" --shot "$missing" | tee "$RUNNER_TEMP/voice.log" || true
+            take "$RUNNER_TEMP/again-$again.wav" --shot "$missing"
           done
           node pipeline/voice.mjs reel
           node "$GITHUB_WORKSPACE/scripts/reels/build-storyboard.mjs" timing projects/reel
