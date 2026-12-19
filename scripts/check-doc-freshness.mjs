@@ -1,0 +1,103 @@
+#!/usr/bin/env node
+// Status docs that say what is true "now" must say when someone last checked that against the live thing.
+//
+// On 2026-12-19 the focus log and the completion board both still read "Last updated: 2026-07" while the
+// focus log had new decisions appended in December. An agent reading them could not tell current from old.
+// Each doc in source-of-truth/living-docs.json must carry a line like
+//   **Last verified:** 2026-12-19
+// (the first "Last verified" date in the file counts). This reports every doc whose date is older than its
+// allowance, or that has no such date, or that could not be read.
+//
+//   node scripts/check-doc-freshness.mjs [--today YYYY-MM-DD] [--report file.md]
+//
+// Docs in this repo are read from the working tree; docs in other repos from GitHub (`gh api`, main
+// branch), so a token that can read them is needed. Exit 1 when anything needs attention.
+
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..');
+const THIS_REPO = 'lincolnnunnally/AppEngine';
+const DAY = 24 * 60 * 60 * 1000;
+
+/** The first "Last verified" date in the text, as YYYY-MM-DD, or null. */
+export function findLastVerified(text) {
+  const match = /last verified\W{0,6}(\d{4}-\d{2}-\d{2})/i.exec(text);
+  return match ? match[1] : null;
+}
+
+/** One doc's state: { ok, verified, ageDays, problem }. */
+export function assess(entry, text, today) {
+  if (text == null) return { ok: false, verified: null, ageDays: null, problem: 'could not be read' };
+  const verified = findLastVerified(text);
+  if (!verified) return { ok: false, verified: null, ageDays: null, problem: 'has no "Last verified" date' };
+  const ageDays = Math.floor((Date.parse(today) - Date.parse(verified)) / DAY);
+  if (Number.isNaN(ageDays)) return { ok: false, verified, ageDays: null, problem: 'has an unreadable date' };
+  if (ageDays > entry.maxAgeDays) {
+    return { ok: false, verified, ageDays, problem: `last verified ${ageDays} days ago (allowed ${entry.maxAgeDays})` };
+  }
+  return { ok: true, verified, ageDays, problem: null };
+}
+
+export function report(results, today) {
+  const late = results.filter((r) => !r.state.ok);
+  const lines = [
+    `## Status docs: ${results.length - late.length} of ${results.length} verified recently (${today})`,
+    '',
+  ];
+  if (late.length) {
+    lines.push(
+      'Each of these says what is true now. Check it against the live thing (the page, the database, the',
+      'branch), fix what is wrong, then set its "Last verified" date. Do not just move the date.',
+      '',
+      '| Doc | Problem | What it is for |',
+      '|---|---|---|',
+      ...late.map((r) => `| ${r.entry.repo} \`${r.entry.path}\` | ${r.state.problem} | ${r.entry.why} |`),
+      '',
+    );
+  }
+  lines.push('List of docs: `source-of-truth/living-docs.json`.');
+  return lines.join('\n');
+}
+
+function readDoc(entry) {
+  if (entry.repo === THIS_REPO) {
+    try {
+      return readFileSync(path.join(ROOT, entry.path), 'utf8');
+    } catch {
+      return null;
+    }
+  }
+  try {
+    const res = JSON.parse(
+      execFileSync('gh', ['api', `repos/${entry.repo}/contents/${entry.path}?ref=main`], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      }),
+    );
+    return Buffer.from(res.content, 'base64').toString('utf8');
+  } catch {
+    return null;
+  }
+}
+
+function main(argv) {
+  const opt = (name) => {
+    const i = argv.indexOf(name);
+    return i >= 0 ? argv[i + 1] : undefined;
+  };
+  const today = opt('--today') ?? new Date().toISOString().slice(0, 10);
+  const { docs } = JSON.parse(readFileSync(path.join(ROOT, 'source-of-truth', 'living-docs.json'), 'utf8'));
+  const results = docs.map((entry) => ({ entry, state: assess(entry, readDoc(entry), today) }));
+  const text = report(results, today);
+  console.log(text);
+  if (opt('--report')) writeFileSync(opt('--report'), `${text}\n`);
+  return results.every((r) => r.state.ok) ? 0 : 1;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exit(main(process.argv.slice(2)));
+}

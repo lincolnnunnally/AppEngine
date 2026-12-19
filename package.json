@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --test src/lib/auth/*.test.ts src/lib/db/*.test.ts src/lib/engine/*.test.ts src/lib/group-buy/*.test.ts scripts/import-tech-directors.cli.test.ts scripts/import-nationwide-verified.cli.test.ts scripts/import-avl-referrals.cli.test.ts scripts/reels/build-storyboard.test.mjs",
+    "test": "node --test src/lib/auth/*.test.ts src/lib/db/*.test.ts src/lib/engine/*.test.ts src/lib/group-buy/*.test.ts scripts/import-tech-directors.cli.test.ts scripts/import-nationwide-verified.cli.test.ts scripts/import-avl-referrals.cli.test.ts scripts/reels/build-storyboard.test.mjs scripts/check-doc-freshness.test.mjs",
     "db:setup": "node scripts/setup-database.mjs",
     "env:compose": "node scripts/compose-app-env.mjs",
     "prompt:make": "node scripts/make-codex-prompt.js",
@@ -227,7 +227,8 @@
     "tasks:add": "node scripts/owner-task.mjs add",
     "agent-rules:sync": "node scripts/sync-agent-rules.mjs",
     "agent-rules:check": "node scripts/sync-agent-rules.mjs --check",
-    "agent-rules:fleet": "node scripts/sync-agent-rules.mjs --fleet"
+    "agent-rules:fleet": "node scripts/sync-agent-rules.mjs --fleet",
+    "docs:freshness": "node scripts/check-doc-freshness.mjs"
   },
   "dependencies": {
     "@auth/pg-adapter": "1.11.2",
