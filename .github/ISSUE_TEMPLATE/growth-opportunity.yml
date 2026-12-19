@@ -21,4 +21,17 @@ body:
   - type: textarea
     id: metric
     attributes:
-      label: Signal of success
+      label: Primary outcome and minimum useful improvement
+      description: Baseline, measurement window, denominator, source of truth, threshold and review date. Unknown is not zero.
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Comparison, tracking and cost
+      description: One change, campaign/variant ID, comparable conditions, existing capability, cost cap, approval and owner.
+  - type: textarea
+    id: learning
+    attributes:
+      label: Review and reusable lesson (complete after test)
+      description: Verified outcomes, costs, evidence links, limitations, stop/revise/repeat/transfer decision, next app and independent repeat. Never scale inconclusive results or bypass approval gates.
