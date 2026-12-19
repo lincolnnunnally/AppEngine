@@ -226,7 +226,8 @@
     "tasks:check": "node scripts/owner-task.mjs check",
     "tasks:add": "node scripts/owner-task.mjs add",
     "agent-rules:sync": "node scripts/sync-agent-rules.mjs",
-    "agent-rules:check": "node scripts/sync-agent-rules.mjs --check"
+    "agent-rules:check": "node scripts/sync-agent-rules.mjs --check",
+    "agent-rules:fleet": "node scripts/sync-agent-rules.mjs --fleet"
   },
   "dependencies": {
     "@auth/pg-adapter": "1.11.2",

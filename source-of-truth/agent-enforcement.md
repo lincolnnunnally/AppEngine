@@ -2,6 +2,11 @@
 
 These rules apply to ChatGPT, Codex, GitHub Actions, future agents, and monitoring services.
 
+> **Start with the map (2026-12-19).** Coding agents working in a repo: read the shared rules and
+> `source-of-truth/README.md`, then only the documents its "Where to look" table names for your task.
+> The lists below are the full set for AppEngine's own intake-to-packet pipeline. An item that says
+> "when ..." applies only when that condition matches your task.
+
 ## Before Acting
 
 - Check GitHub source of truth.
