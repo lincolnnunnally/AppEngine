@@ -5,6 +5,7 @@
 //
 //   node build-storyboard.mjs plan <next.json> <project dir>   writes storyboard.json and lines.json (what Ryan says)
 //   node build-storyboard.mjs timing <project dir>              after voice.mjs: each drawing lasts as long as its shot
+//   node build-storyboard.mjs brand <next.json> <theme.json>    paints the editorial theme in the piece's app's own colours
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 
@@ -59,6 +60,26 @@ export function withTiming(sb, voice) {
   return sb;
 }
 
+// The owner, 2026-12-19: every reel was the same maroon and gold; reels should look like the app's own site, and of
+// the samples he prefers the dark ones. The layout, type and drawings stay the editorial theme's; only its colour
+// roles change, all of them at once, so a video still has one palette (ContentSkills check.mjs refuses a mix).
+export const PALETTES = JSON.parse(readFileSync(new URL('./palettes.json', import.meta.url), 'utf8'));
+
+export function paletteFor(piece) {
+  const keys = [piece?.section, piece?.app].map(k => String(k || '').trim()).filter(Boolean);
+  const key = keys.find(k => k !== '_about' && PALETTES[k]);
+  return key ? {app: key, colors: PALETTES[key]} : null;
+}
+
+export function branded(theme, palette) {
+  const t = structuredClone(theme), p = palette;
+  for (const [role, hex] of Object.entries(p)) if (role in t.colors) t.colors[role] = hex;
+  Object.assign(t.look, {surface: p.surface, ink: p.ink, dim: p.umber, line: p.line, accent: p.accent, accent2: p.alert});
+  Object.assign(t.frame, {background: p.ink, headingColor: p.surface});
+  if (t.twoTone?.gold) t.twoTone.gold.bright = p.dark;
+  return t;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const [mode, a, b] = process.argv.slice(2);
   if (mode === 'plan') {
@@ -70,8 +91,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   } else if (mode === 'timing') {
     const f = join(a, 'storyboard.json');
     writeFileSync(f, JSON.stringify(withTiming(JSON.parse(readFileSync(f, 'utf8')), JSON.parse(readFileSync(join(a, 'voice', 'voice.json'), 'utf8'))), null, 1) + '\n');
+  } else if (mode === 'brand') {
+    const piece = JSON.parse(readFileSync(a, 'utf8')).piece, found = paletteFor(piece);
+    if (!found) console.log(`No palette for ${piece?.app}: the reel keeps the editorial colours.`);
+    else {
+      writeFileSync(b, JSON.stringify(branded(JSON.parse(readFileSync(b, 'utf8')), found.colors), null, 2) + '\n');
+      console.log(`Reel colours: ${found.app} (background ${found.colors.ink}, highlight ${found.colors.accent})`);
+    }
   } else {
-    console.error('usage: build-storyboard.mjs plan <next.json> <project dir> | timing <project dir>');
+    console.error('usage: build-storyboard.mjs plan <next.json> <project dir> | timing <project dir> | brand <next.json> <theme.json>');
     process.exit(2);
   }
 }

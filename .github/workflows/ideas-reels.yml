@@ -113,6 +113,8 @@ jobs:
         run: |
           P="$CS_DIR/.pipeline/projects/reel"
           node scripts/reels/build-storyboard.mjs plan "$RUNNER_TEMP/next.json" "$P"
+          # The reel takes its app's own colours (owner, 2026-12-19: the dark look, in each site's colours).
+          node scripts/reels/build-storyboard.mjs brand "$RUNNER_TEMP/next.json" "$CS_DIR/.pipeline/library/themes/editorial/theme.json"
           say() { HF_HOME="$TTS_DIR/hf" "$TTS_DIR/venv/bin/python" -I "$GITHUB_WORKSPACE/scripts/reels/ryan_lines.py" \
             "$TTS_DIR/hf/hub/models--${QWEN_MODEL/\//--}/snapshots/$QWEN_REV" "$P/lines.json" "$@"; }
           say "$RUNNER_TEMP/narration.wav"
