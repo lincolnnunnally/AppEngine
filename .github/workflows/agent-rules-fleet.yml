@@ -1,0 +1,68 @@
+name: Agent Rules Fleet Check
+
+# Weekly, because on 2026-12-19 the shared agent rules were in 21 of 67 repos and
+# the "Asks of Lincoln" rules were current in 1 of 67. `agent-rules:check` in PR
+# Verification only ever looked at this repo, so nothing noticed the other 66,
+# and a new repo started without the rules at all. This reads every repo's
+# CLAUDE.md and AGENTS.md on its default branch and keeps one rolling issue here.
+#
+# Reading private repos needs a token that can list and read them. It reuses the
+# Growth Loop's GROWTH_LOOP_GH_TOKEN; without it only public repos are checked and
+# the issue says so. Repos to leave out: repository variable AGENT_RULES_SKIP
+# (comma-separated names).
+on:
+  schedule:
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: agent-rules-fleet
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check every repo
+        id: fleet
+        env:
+          GH_TOKEN: ${{ secrets.GROWTH_LOOP_GH_TOKEN || github.token }}
+        run: |
+          set +e
+          node scripts/sync-agent-rules.mjs --fleet --skip "${{ vars.AGENT_RULES_SKIP }}" --report report.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Update the tracking issue
+        if: vars.APPENGINE_COST_GOVERNANCE_PAUSED != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          STATUS: ${{ steps.fleet.outputs.status }}
+        run: |
+          title="Agent rules are out of date in some repos"
+          open=$(gh api "repos/$REPO/issues?state=open&labels=agent-rules-drift&per_page=1" --jq '.[0].number // empty')
+          if [ "$STATUS" != "0" ]; then
+            body="$(cat report.md)
+
+          Run: ${{ github.server_url }}/$REPO/actions/runs/${{ github.run_id }}. Map: \`source-of-truth/README.md\`."
+            if [ -n "$open" ]; then
+              gh api -X PATCH "repos/$REPO/issues/$open" -f body="$body" > /dev/null
+            else
+              gh api -X POST "repos/$REPO/issues" -f title="$title" -f body="$body" -f "labels[]=agent-rules-drift" > /dev/null
+            fi
+          elif [ -n "$open" ]; then
+            gh api -X POST "repos/$REPO/issues/$open/comments" -f body="$(cat report.md)" > /dev/null
+            gh api -X PATCH "repos/$REPO/issues/$open" -f state=closed > /dev/null
+          fi
+          cat report.md
