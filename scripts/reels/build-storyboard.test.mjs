@@ -49,3 +49,24 @@ test('a plan that breaks the shape is refused', () => {
   noEnd.plan.shots.pop();
   assert.throws(() => storyboard(noEnd), /plan shape/);
 });
+
+test('a reel takes its app\'s own colours; an app without a palette keeps editorial', async () => {
+  const {paletteFor, branded, PALETTES} = await import('./build-storyboard.mjs');
+  const theme = {colors: {ink: '#4A1A26', surface: '#EFEBDF', accent: '#C1A85C', wine: '#5E2130', white: '#FFFFFF'},
+    look: {ink: '#4A1A26'}, frame: {background: '#4A1A26', headingColor: '#EFEBDF'}, twoTone: {gold: {bright: '#8A6D1F', dark: 'accent'}}};
+  assert.equal(paletteFor({app: 'kids-need-dads', section: 'rebuilding'}).app, 'kids-need-dads');
+  assert.equal(paletteFor({app: 'nobody'}), null);
+  assert.equal(paletteFor({app: '_about'}), null);
+  const t = branded(theme, PALETTES.churchconnect);
+  assert.equal(t.colors.ink, PALETTES.churchconnect.ink);
+  assert.equal(t.colors.accent, PALETTES.churchconnect.accent);
+  assert.equal(t.colors.white, '#FFFFFF');            // roles a palette does not name stay
+  assert.equal('dark' in t.colors, false);            // no new roles are added to the theme
+  assert.equal(t.frame.background, PALETTES.churchconnect.ink);
+  assert.equal(t.twoTone.gold.bright, PALETTES.churchconnect.dark);
+  assert.equal(theme.colors.ink, '#4A1A26');          // the input is not changed
+  for (const [app, p] of Object.entries(PALETTES)) {
+    if (app === '_about') continue;
+    for (const role of ['deep', 'ink', 'wine', 'umber', 'surface', 'accent', 'dark']) assert.match(p[role], /^#[0-9A-F]{6}$/, `${app} ${role}`);
+  }
+});
