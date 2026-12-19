@@ -34,3 +34,11 @@ test('the report lists only the docs that need attention', () => {
   assert.match(text, /`Y\.md` \| has no "Last verified" date/);
   assert.doesNotMatch(text, /`X\.md`/);
 });
+
+test('an unreadable doc says the token is the cause, and only then', () => {
+  const unreadable = report([{ entry, state: { ok: false, problem: 'could not be read' } }], '2026-12-19');
+  assert.match(unreadable, /this run's token, not the doc/);
+  assert.match(unreadable, /FLEET_READ_TOKEN/);
+  const stale = report([{ entry, state: { ok: false, problem: 'has no "Last verified" date' } }], '2026-12-19');
+  assert.doesNotMatch(stale, /FLEET_READ_TOKEN/);
+});

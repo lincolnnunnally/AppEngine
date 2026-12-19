@@ -6,9 +6,10 @@ name: Agent Rules Fleet Check
 # and a new repo started without the rules at all. This reads every repo's
 # CLAUDE.md and AGENTS.md on its default branch and keeps one rolling issue here.
 #
-# Reading private repos needs a token that can list and read them. It reuses the
-# Growth Loop's GROWTH_LOOP_GH_TOKEN; without it only public repos are checked and
-# the issue says so. Repos to leave out: repository variable AGENT_RULES_SKIP
+# Reading private repos needs a token that can list and read them: FLEET_READ_TOKEN
+# (read-only: Contents and Metadata on every repo), else the Growth Loop's
+# GROWTH_LOOP_GH_TOKEN. With neither, only public repos are checked, the private
+# status docs read as "could not be read", and the issue says why. Repos to leave out: repository variable AGENT_RULES_SKIP
 # (comma-separated names).
 #
 # The same run checks that the status docs in source-of-truth/living-docs.json
@@ -41,7 +42,7 @@ jobs:
       - name: Check every repo
         id: fleet
         env:
-          GH_TOKEN: ${{ secrets.GROWTH_LOOP_GH_TOKEN || github.token }}
+          GH_TOKEN: ${{ secrets.FLEET_READ_TOKEN || secrets.GROWTH_LOOP_GH_TOKEN || github.token }}
         run: |
           set +e
           node scripts/sync-agent-rules.mjs --fleet --skip "${{ vars.AGENT_RULES_SKIP }}" --report report.md
@@ -50,7 +51,7 @@ jobs:
       - name: Check the status docs are recent
         id: freshness
         env:
-          GH_TOKEN: ${{ secrets.GROWTH_LOOP_GH_TOKEN || github.token }}
+          GH_TOKEN: ${{ secrets.FLEET_READ_TOKEN || secrets.GROWTH_LOOP_GH_TOKEN || github.token }}
         run: |
           set +e
           node scripts/check-doc-freshness.mjs --report freshness.md

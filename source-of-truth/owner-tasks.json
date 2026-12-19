@@ -5625,6 +5625,28 @@
       "verifiedHow": "GitHub API 2026-12-19: both repos report default_branch claude/owner-todo-rule; compare shows main ahead by 1, behind by 0; the agent session's settings write was refused (HTTP 403).",
       "app": "toner-management",
       "addedOn": "2026-12-19"
+    },
+    {
+      "id": "appengine-give-the-weekly-rules-and-docs-check-a-read-only-github-token",
+      "title": "Give the weekly rules-and-docs check a read-only GitHub token",
+      "why": "The weekly check that keeps every repo's agent rules current, and checks the source-of-truth status docs are recent, can only see your 18 public repos. It cannot see the other 49 or read the source-of-truth repo, so drift there goes unnoticed (issue #776 shows 'could not be read'). Only you can create a GitHub token. It is read-only and changes nothing.",
+      "steps": [
+        "Open github.com/settings/personal-access-tokens/new (a fine-grained token)",
+        "Name it 'AppEngine fleet read'. Resource owner: lincolnnunnally. Repository access: All repositories",
+        "Repository permissions: Contents → Read-only (Metadata becomes Read-only by itself). Nothing else. Generate and copy it",
+        "Open github.com/lincolnnunnally/AppEngine/settings/secrets/actions → New repository secret → name FLEET_READ_TOKEN, paste, Add secret",
+        "Tell an agent. It runs the Agent Rules Fleet Check and confirms issue #776 lists all repos and reads the three status docs"
+      ],
+      "kind": "credential",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://github.com/settings/personal-access-tokens/new",
+      "source": "AppEngine PR (fleet read token)",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-19",
+      "verifiedHow": "Ran the Agent Rules Fleet Check on main 2026-12-19 (run 50547671921): it fell back to public repos only (18) and could not read the 3 docs in the private source-of-truth repo, which the same script reads fine with a signed-in gh. No existing owner task covers this. The workflow now prefers FLEET_READ_TOKEN, so the Growth Loop's cross-repo filing is unaffected. Actions secrets cannot be set from an",
+      "app": "appengine",
+      "addedOn": "2026-12-19"
     }
   ]
 }
