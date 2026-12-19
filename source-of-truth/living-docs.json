@@ -1,0 +1,23 @@
+{
+  "about": "Docs that say what is true now. Each must carry a 'Last verified: YYYY-MM-DD' line, set only after checking it against the live thing. scripts/check-doc-freshness.mjs reports any older than maxAgeDays; the weekly Agent Rules Fleet Check puts that report in its issue. Add a doc here when it starts making 'now' claims; dated snapshots do not belong here (list them in source-of-truth/README.md under 'Snapshots and history').",
+  "docs": [
+    {
+      "repo": "lincolnnunnally/life-produces-life-source-of-truth",
+      "path": "_SOURCE_OF_TRUTH/CURRENT_FOCUS.md",
+      "maxAgeDays": 30,
+      "why": "What the team is working on now (its 'Now' section)"
+    },
+    {
+      "repo": "lincolnnunnally/life-produces-life-source-of-truth",
+      "path": "_SOURCE_OF_TRUTH/ECOSYSTEM_APP_COMPLETION_BOARD.md",
+      "maxAgeDays": 30,
+      "why": "Per-app finish line: what stands between each app and done"
+    },
+    {
+      "repo": "lincolnnunnally/life-produces-life-source-of-truth",
+      "path": "_SOURCE_OF_TRUTH/01_ECOSYSTEM_MAP.md",
+      "maxAgeDays": 90,
+      "why": "Every app's purpose, plus its build-reality table (repo, URL, tables)"
+    }
+  ]
+}

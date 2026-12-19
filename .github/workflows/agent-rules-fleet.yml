@@ -10,6 +10,10 @@ name: Agent Rules Fleet Check
 # Growth Loop's GROWTH_LOOP_GH_TOKEN; without it only public repos are checked and
 # the issue says so. Repos to leave out: repository variable AGENT_RULES_SKIP
 # (comma-separated names).
+#
+# The same run checks that the status docs in source-of-truth/living-docs.json
+# were verified against the live thing recently (scripts/check-doc-freshness.mjs),
+# because on 2026-12-19 the focus log and the completion board still showed July.
 on:
   schedule:
     - cron: "23 14 * * 1"
@@ -43,21 +47,34 @@ jobs:
           node scripts/sync-agent-rules.mjs --fleet --skip "${{ vars.AGENT_RULES_SKIP }}" --report report.md
           echo "status=$?" >> "$GITHUB_OUTPUT"
 
+      - name: Check the status docs are recent
+        id: freshness
+        env:
+          GH_TOKEN: ${{ secrets.GROWTH_LOOP_GH_TOKEN || github.token }}
+        run: |
+          set +e
+          node scripts/check-doc-freshness.mjs --report freshness.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+
       - name: Update the tracking issue
         if: vars.APPENGINE_COST_GOVERNANCE_PAUSED != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           STATUS: ${{ steps.fleet.outputs.status }}
+          FRESHNESS: ${{ steps.freshness.outputs.status }}
         run: |
-          title="Agent rules are out of date in some repos"
+          title="Agent rules or status docs are out of date"
+          printf '\n' >> report.md
+          cat freshness.md >> report.md
+          if [ "$FRESHNESS" != "0" ]; then STATUS=1; fi
           open=$(gh api "repos/$REPO/issues?state=open&labels=agent-rules-drift&per_page=1" --jq '.[0].number // empty')
           if [ "$STATUS" != "0" ]; then
             body="$(cat report.md)
 
           Run: ${{ github.server_url }}/$REPO/actions/runs/${{ github.run_id }}. Map: \`source-of-truth/README.md\`."
             if [ -n "$open" ]; then
-              gh api -X PATCH "repos/$REPO/issues/$open" -f body="$body" > /dev/null
+              gh api -X PATCH "repos/$REPO/issues/$open" -f title="$title" -f body="$body" > /dev/null
             else
               gh api -X POST "repos/$REPO/issues" -f title="$title" -f body="$body" -f "labels[]=agent-rules-drift" > /dev/null
             fi

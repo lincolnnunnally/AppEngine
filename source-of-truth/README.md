@@ -35,6 +35,8 @@ below). They are Lincoln's (shared rule 6). This folder holds how AppEngine and 
 | AI features inside an app | `ai-runtime-standard.md`, `cost-governance-model-routing.md` | Shared AI services and agent workers: `ai-workforce-and-shared-services.md` |
 | Public pages, copy, SEO, ads | LPL `16_PUBLIC_PAGES_ARE_SALES_PAGES.md`, LPL `16_PUBLIC_PAGE_VOICE.md`, LPL `17_DISCOVERABILITY_PLAYBOOK.md` | Ads and campaign tags: `ad-attribution.md` |
 | Content and publishing | LPL `18_ECOSYSTEM_PUBLISHING.md`, `creator-content-pipeline.md` | |
+| A growth or sales experiment (did it work?) | LPL `17_DISCOVERABILITY_PLAYBOOK.md` §5A (how to judge it), then the experiment's own GitHub issue: the one record (FurFriend: AppEngine #765) | Weekly numbers: that playbook's §6 results log |
+| What the team is on now | LPL `CURRENT_FOCUS.md`, its "Now" section, and the homes it links | |
 | UI and design review | `design-quality-gate.md`, `ux-review-standard.md`, `design-intent-engine.md` | |
 | Release and deployment | `release-gate-standard.md`, `deployment-environment-standard.md`, `app-url-lifecycle-standard.md` | Subdomains: LPL `UUG_SUBDOMAIN_STANDARD.md`, `unitedundergod-subdomain-dns-plan.md` |
 | Reporting app health to Lincoln | `app-ops-reporting-standard.md`, `owner-status-report-standard.md` | |
@@ -53,6 +55,7 @@ below). They are Lincoln's (shared rule 6). This folder holds how AppEngine and 
 | App roster in code | `src/lib/engine/app-portfolio-registry.ts`, `ecosystem-portfolio-registry.json` (read by fleet health and URL status) | `ecosystem-portfolio-registry.md` (generated 2026-06-27) |
 | Is an app up right now | The Fleet Health workflow and the live URL | Any status table in a doc |
 | What AppEngine is working on | `CURRENT_SCOPE.md` and `BUILD-LEDGER.md` (repo root) | |
+| A growth or sales experiment's baseline, results and decision | Its GitHub issue (LPL §5A, "One record, one place") | A new doc, folder or table per experiment |
 
 ## Snapshots and history
 
@@ -66,11 +69,20 @@ anything in them.
 - `lincoln-master-source-of-truth.md` (2026-06-18), `uug-vision-verbatim-2026-07-10.md` and its two addenda
   (Lincoln's words, kept verbatim)
 - `production-readiness-snapshot.md`, `production-launch-blocker-report.md`, `controlled-use-readiness-summary.md`
-- LPL `CURRENT_FOCUS.md` (last updated 2026-07-23) and LPL `ECOSYSTEM_APP_COMPLETION_BOARD.md` (2026-07-30)
+- LPL `ECOSYSTEM_APP_COMPLETION_BOARD.md`: its per-app snapshot was last verified 2026-07-23. LPL `CURRENT_FOCUS.md` is
+  current only in its "Now" section; its July sections were not re-verified
 - `global-principles.md` and `life-produces-life.md` are pointers to `02-` and `03-`
+
+## Docs that say what is true now
+
+A doc that makes "now" claims carries a `Last verified: YYYY-MM-DD` line, set only after checking its claims against
+the live thing. It is listed in `living-docs.json`, and the weekly check below reports any whose date is older than
+its allowance (`npm run docs:freshness`). Moving the date without checking defeats it. A dated snapshot does not get
+the line; list it under "Snapshots and history" instead.
 
 ## Keeping this map right
 
 Add a row when you add a document someone must find; remove the row when you retire one. If a task had you
 open a document this map did not point to, add it. The weekly Agent Rules Fleet Check
-(`.github/workflows/agent-rules-fleet.yml`) checks that every repo carries the current shared rules.
+(`.github/workflows/agent-rules-fleet.yml`) checks that every repo carries the current shared rules and that the
+docs in `living-docs.json` were verified recently, and keeps one issue open (label `agent-rules-drift`) until both are.

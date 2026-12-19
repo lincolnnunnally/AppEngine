@@ -1,0 +1,36 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { assess, findLastVerified, report } from './check-doc-freshness.mjs';
+
+const entry = { repo: 'o/r', path: 'X.md', maxAgeDays: 30, why: 'test' };
+
+test('finds the first Last verified date in the usual forms', () => {
+  assert.equal(findLastVerified('- **Last verified:** 2026-12-19, for "Now" only'), '2026-12-19');
+  assert.equal(findLastVerified('## Now (last verified 2026-11-02)'), '2026-11-02');
+  assert.equal(findLastVerified('Last verified: 2026-01-01\nLast verified: 2026-12-01'), '2026-01-01');
+  assert.equal(findLastVerified('- **Last updated:** 2026-07-23'), null);
+});
+
+test('a doc inside its allowance is fine', () => {
+  const state = assess(entry, '**Last verified:** 2026-12-01', '2026-12-19');
+  assert.deepEqual(state, { ok: true, verified: '2026-12-01', ageDays: 18, problem: null });
+});
+
+test('an old, undated or unreadable doc is reported', () => {
+  assert.equal(assess(entry, '**Last verified:** 2026-07-23', '2026-12-19').problem, 'last verified 149 days ago (allowed 30)');
+  assert.equal(assess(entry, 'Last updated: 2026-12-19', '2026-12-19').problem, 'has no "Last verified" date');
+  assert.equal(assess(entry, null, '2026-12-19').problem, 'could not be read');
+});
+
+test('the report lists only the docs that need attention', () => {
+  const text = report(
+    [
+      { entry, state: { ok: true } },
+      { entry: { ...entry, path: 'Y.md' }, state: { ok: false, problem: 'has no "Last verified" date' } },
+    ],
+    '2026-12-19',
+  );
+  assert.match(text, /1 of 2 verified recently/);
+  assert.match(text, /`Y\.md` \| has no "Last verified" date/);
+  assert.doesNotMatch(text, /`X\.md`/);
+});
