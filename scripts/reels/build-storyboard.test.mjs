@@ -70,3 +70,21 @@ test('a reel takes its app\'s own colours; an app without a palette keeps editor
     for (const role of ['deep', 'ink', 'wine', 'umber', 'surface', 'accent', 'dark']) assert.match(p[role], /^#[0-9A-F]{6}$/, `${app} ${role}`);
   }
 });
+
+test('a missed line heard one word apart is taken as heard; two words apart is not', async () => {
+  const {nearlyHeard, wordsApart} = await import('./build-storyboard.mjs');
+  // The 2026-12-19 13:45 run, as voice.mjs printed it.
+  const log = `  ✗ s3  not found   God's no doesn't mean he's stopped working on your behalf.
+        · nearest, at 0:00.4: "God's no doesn't mean he stopped working on your behalf"
+`;
+  const lines = [['s2', 'Paul pleaded three times.'], ['s3', "God's no doesn't mean he's stopped working on your behalf."]];
+  assert.equal(wordsApart(lines[1][1], 'God’s no doesn’t mean he stopped working on your behalf'), 1);
+  assert.deepEqual(nearlyHeard(log, lines), ['s3']);
+  // "know" for "no" as well: two words apart, so the run still fails rather than put the wrong words on screen.
+  assert.deepEqual(nearlyHeard(log.replace('"God\'s no', '"God\'s know'), lines), []);
+  // A stretch with words left out (the first take dropped "God's no") is not the line.
+  assert.deepEqual(nearlyHeard(log.replace('"God\'s no doesn\'t', '"pain Doesn\'t'), lines), []);
+  // A line with nothing near it, or a short line, is never taken.
+  assert.deepEqual(nearlyHeard('  – not in this recording: s3\n', lines), []);
+  assert.deepEqual(nearlyHeard('  ✗ s2  not found   Paul pleaded three times.\n        · nearest, at 0:01.0: "Paul pleaded three"\n', [['s2', 'Paul pleaded.']]), []);
+});
