@@ -59,6 +59,14 @@ export function report(results, today) {
       '',
     );
   }
+  if (late.some((r) => r.state.problem === 'could not be read')) {
+    lines.push(
+      '"Could not be read" is this run\'s token, not the doc: the default workflow token reads only this',
+      'repo. Set `FLEET_READ_TOKEN` to a read-only token for the private repos; until then, run',
+      '`npm run docs:freshness` where `gh` is signed in.',
+      '',
+    );
+  }
   lines.push('List of docs: `source-of-truth/living-docs.json`.');
   return lines.join('\n');
 }
