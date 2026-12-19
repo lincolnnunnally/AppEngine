@@ -113,10 +113,22 @@ jobs:
         run: |
           P="$CS_DIR/.pipeline/projects/reel"
           node scripts/reels/build-storyboard.mjs plan "$RUNNER_TEMP/next.json" "$P"
-          HF_HOME="$TTS_DIR/hf" "$TTS_DIR/venv/bin/python" -I scripts/reels/ryan_lines.py \
-            "$TTS_DIR/hf/hub/models--${QWEN_MODEL/\//--}/snapshots/$QWEN_REV" "$P/lines.json" "$RUNNER_TEMP/narration.wav"
+          say() { HF_HOME="$TTS_DIR/hf" "$TTS_DIR/venv/bin/python" -I "$GITHUB_WORKSPACE/scripts/reels/ryan_lines.py" \
+            "$TTS_DIR/hf/hub/models--${QWEN_MODEL/\//--}/snapshots/$QWEN_REV" "$P/lines.json" "$@"; }
+          say "$RUNNER_TEMP/narration.wav"
           cd "$CS_DIR/.pipeline"
-          node pipeline/voice.mjs reel --from "$RUNNER_TEMP/narration.wav"
+          # The voice reads a line a little differently each time. Now and then voice.mjs cannot find one in the take
+          # (4 of 21 runs on 2026-12-18, a different line each time). Say only those lines again, at most twice; --shot
+          # keeps the lines already on the track. The check after the loop still fails the run if any line is missing.
+          node pipeline/voice.mjs reel --from "$RUNNER_TEMP/narration.wav" | tee "$RUNNER_TEMP/voice.log" || true
+          for again in 1 2; do
+            missing=$(sed -n 's/^Still not on the track: \(.*\)\.$/\1/p' "$RUNNER_TEMP/voice.log" | tail -1 | tr -d ' ')
+            [ -z "$missing" ] && break
+            echo "Saying again ($again of 2): $missing"
+            say "$RUNNER_TEMP/again-$again.wav" "$missing"
+            node pipeline/voice.mjs reel --from "$RUNNER_TEMP/again-$again.wav" --shot "$missing" | tee "$RUNNER_TEMP/voice.log" || true
+          done
+          node pipeline/voice.mjs reel
           node "$GITHUB_WORKSPACE/scripts/reels/build-storyboard.mjs" timing projects/reel
           # ContentSkills makes the final video only from an approved storyboard. The owner approved this format and
           # asked for it to run unattended (2026-12-18); each plan is checked against his rules by the Ideas app.
