@@ -5606,6 +5606,25 @@
       "verifiedHow": "2026-12-19 15:22 UTC: Supabase lpl_events (furfriend, 30d) 334 page_view sessions, 317 no referrer, 4 facebook; ff_tag_orders 0 positive-value paid orders, latest 2026-12-09; ff_partners 0; cc_social_media_posts has 0 posts ever about FurFriend; no FurFriend row in cc_social_media_connections. Post texts copied word for word from AppEngine #765. Gmail drafts were reported in #765 at 12:33; this se Update 2026-12-19: Lincoln approved the 3 post texts in chat (\"Approve FurFriend posts\"), so those steps were removed; recorded on AppEngine #765.",
       "app": "furfriend",
       "addedOn": "2026-12-19"
+    },
+    {
+      "id": "toner-management-make-main-the-default-branch-in-printerprotectorcustomer-and-tm",
+      "title": "Make main the default branch in PrinterProtectorCustomer and TM-Admin",
+      "why": "In both repos the default branch is a leftover agent branch (claude/owner-todo-rule), so every agent that copies the repo gets an older version of the rules than main has. Agents cannot change this setting from their sessions.",
+      "steps": [
+        "Open https://github.com/lincolnnunnally/PrinterProtectorCustomer/settings and, under Default branch, click the two-arrows button, choose main, then Update and confirm. Nothing is lost: main already has everything on the old branch plus one newer commit.",
+        "Do the same at https://github.com/lincolnnunnally/TM-Admin/settings and you are done."
+      ],
+      "kind": "other",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://github.com/lincolnnunnally/PrinterProtectorCustomer/settings",
+      "source": "AppEngine PR (agent rules follow-up)",
+      "requestedBy": "Claude (AppEngine session, agent rules sync)",
+      "verifiedOn": "2026-12-19",
+      "verifiedHow": "GitHub API 2026-12-19: both repos report default_branch claude/owner-todo-rule; compare shows main ahead by 1, behind by 0; the agent session's settings write was refused (HTTP 403).",
+      "app": "toner-management",
+      "addedOn": "2026-12-19"
     }
   ]
 }

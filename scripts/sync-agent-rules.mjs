@@ -165,6 +165,12 @@ function fileAt(repo, name, ref) {
   }
 }
 
+function ignoresAgentsMd(repo, ref) {
+  return fileAt(repo, '.gitignore', ref)
+    .split('\n')
+    .some((line) => ['AGENTS.md', '/AGENTS.md'].includes(line.trim()));
+}
+
 function listRepos(owner) {
   const all = [];
   let source = 'user/repos (every repo the token owns)';
@@ -214,6 +220,8 @@ function fleet() {
     try {
       const bad = FILES.filter((name) => {
         const text = fileAt(full, name, branch);
+        // A repo that deliberately ignores AGENTS.md (united-under-god, uug-website) is not stale.
+        if (!text && name === 'AGENTS.md' && ignoresAgentsMd(full, branch)) return false;
         return synced(text) !== text;
       });
       if (bad.length) stale.push(`${full} (${branch}): ${bad.join(', ')}`);
