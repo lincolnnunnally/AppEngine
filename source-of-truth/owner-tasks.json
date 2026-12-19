@@ -5612,8 +5612,8 @@
       "title": "Make main the default branch in PrinterProtectorCustomer and TM-Admin",
       "why": "In both repos the default branch is a leftover agent branch (claude/owner-todo-rule), so every agent that copies the repo gets an older version of the rules than main has. Agents cannot change this setting from their sessions.",
       "steps": [
-        "Open https://github.com/lincolnnunnally/PrinterProtectorCustomer/settings. Under Default branch, click the two-arrows button, choose main, then Update and confirm. Nothing is lost: main already has everything on the old branch plus one newer commit.",
-        "Do the same at https://github.com/lincolnnunnally/TM-Admin/settings."
+        "Open https://github.com/lincolnnunnally/PrinterProtectorCustomer/settings and, under Default branch, click the two-arrows button, choose main, then Update and confirm. Nothing is lost: main already has everything on the old branch plus one newer commit.",
+        "Do the same at https://github.com/lincolnnunnally/TM-Admin/settings and you are done."
       ],
       "kind": "other",
       "priority": "optional",
