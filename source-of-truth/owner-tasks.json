@@ -5591,13 +5591,9 @@
     },
     {
       "id": "furfriend-furfriend-approve-the-first-3-posts-and-send-the-3-partner-emails",
-      "title": "FurFriend: approve the first 3 posts and send the 3 partner emails",
-      "why": "FurFriend's shop works, but almost nobody outside reaches it: in 30 days 334 visits, 317 typed in directly, 4 from Facebook, and 0 real paid orders. Nothing about FurFriend has ever been posted, and the 3 Savannah partner emails are written but not sent. Posting and emailing need your exact approval.",
+      "title": "FurFriend: send the 3 partner emails (posts already approved)",
+      "why": "FurFriend has 0 real paid orders and almost no visitors from outside. You approved its first 3 posts on 2026-12-19; they go out once its Facebook Page is connected (your other task). The other half of this first push is 3 emails to Savannah pet businesses, written but not sent. Sending them is yours to do.",
       "steps": [
-        "Facebook post: \"Our pets are family. A little wooden tag can give someone who finds yours an easy way to get in touch with you. Choose a design, add their name if you'd like, and their own QR code is engraved on the back. A finder can scan it with a phone camera, no app needed. It's another way to help them get home. Which design would suit your best friend?\" with a link to furfriend.pet/tags.",
-        "Instagram post: \"Cute on the front. A little smarter on the back. A QR scan can connect a lost pet's finder with their family. No app for the finder. $12 per tag, $4.95 shipping per order. Try the demo at furfriend.pet/t/demo; shop in our bio.\"",
-        "YouTube Short: title \"How a QR dog tag helps a finder contact you\". Description: \"See how a FurFriend wooden QR pet ID tag works. $12 with a unique QR included. Shipping $4.95 per order. This is not GPS and does not replace a microchip. Try the real demo: https://furfriend.pet/t/demo\"",
-        "Tell Claude \"FurFriend posts approved\" (or what to change). They go on FurFriend's own Page once your other task, Connect a Facebook Page for each business, is done.",
         "Open Gmail, Drafts. Find the 3 drafts made 2026-12-19 to Neighborhood Groomer Alexx, Shady Pines and Woof Gang Starland (all Savannah). Read each. If it is right, add your business postal address and a line like \"Reply 'no thanks' and I won't write again\" at the bottom, then Send. If they are not there, tell Claude."
       ],
       "kind": "decision",
@@ -5607,7 +5603,7 @@
       "source": "AppEngine #765; LPL #98",
       "requestedBy": "Claude (ecosystem session)",
       "verifiedOn": "2026-12-19",
-      "verifiedHow": "2026-12-19 15:22 UTC: Supabase lpl_events (furfriend, 30d) 334 page_view sessions, 317 no referrer, 4 facebook; ff_tag_orders 0 positive-value paid orders, latest 2026-12-09; ff_partners 0; cc_social_media_posts has 0 posts ever about FurFriend; no FurFriend row in cc_social_media_connections. Post texts copied word for word from AppEngine #765. Gmail drafts were reported in #765 at 12:33; this se",
+      "verifiedHow": "2026-12-19 15:22 UTC: Supabase lpl_events (furfriend, 30d) 334 page_view sessions, 317 no referrer, 4 facebook; ff_tag_orders 0 positive-value paid orders, latest 2026-12-09; ff_partners 0; cc_social_media_posts has 0 posts ever about FurFriend; no FurFriend row in cc_social_media_connections. Post texts copied word for word from AppEngine #765. Gmail drafts were reported in #765 at 12:33; this se Update 2026-12-19: Lincoln approved the 3 post texts in chat (\"Approve FurFriend posts\"), so those steps were removed; recorded on AppEngine #765.",
       "app": "furfriend",
       "addedOn": "2026-12-19"
     }
