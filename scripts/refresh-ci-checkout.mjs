@@ -79,4 +79,9 @@ function main() {
   say(`moved from ${short(head)} (the commit this run was started for) to live main ${short(fetched)}`);
 }
 
-main();
+try {
+  main();
+} catch (error) {
+  // Leave the checkout as it is; the strict check that runs next decides.
+  say(`stopped on an unexpected git error, nothing more changed: ${String(error.message).split('\n')[0]}`);
+}

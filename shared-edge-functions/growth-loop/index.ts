@@ -314,6 +314,15 @@ Deno.serve(async (req: Request) => {
       .select('fingerprint');
     if (insertError) return json({ error: insertError.message }, 500);
     for (const row of inserted ?? []) newThisRun.add(row.fingerprint);
+    // A rule that fires again after its row was cleared (a dateless fingerprint
+    // such as no_activation_event:<app>) reopens that row; the upsert above
+    // skips it because the fingerprint already exists.
+    const { error: reopenError } = await admin
+      .from('lpl_growth_findings')
+      .update({ status: 'open', resolution: null, updated_at: new Date().toISOString() })
+      .in('fingerprint', findings.map((f) => f.fingerprint))
+      .eq('status', 'cleared');
+    if (reopenError) return json({ error: reopenError.message }, 500);
   }
 
   // The backlog: every open row with no issue yet, old weeks included.
@@ -325,7 +334,8 @@ Deno.serve(async (req: Request) => {
   if (openError) return json({ error: openError.message }, 500);
 
   const openRows = (open ?? []) as OpenRow[];
-  const plan = planDispatch(openRows, findings, summary.measured);
+  const measuredApps = (health as Health[]).filter((a) => a.measured_days >= MIN_MEASURED_DAYS).map((a) => a.app_slug);
+  const plan = planDispatch(openRows, findings, measuredApps);
 
   if (mode === 'run') {
     const today = new Date().toISOString().slice(0, 10);

@@ -24,6 +24,13 @@ export type CurrentFinding = { fingerprint: string; app_slug: string };
 
 export const subjectOf = (fingerprint: string) => fingerprint.replace(/:\d{4}-\d{2}-\d{2}$/, '');
 
+// The rules in index.ts. lpl_growth_findings is shared: ideas-app writes its
+// own rows there (kind 'owner_note'). Rows that are not this loop's are never
+// queued, superseded or cleared.
+export const RULE_PREFIXES = ['zero_traffic:', 'signup_rate:', 'activation_rate:', 'traffic_regression:', 'no_activation_event:'];
+export const isLoopFinding = (fingerprint: string) => RULE_PREFIXES.some((p) => fingerprint.startsWith(p));
+export const appOf = (fingerprint: string) => fingerprint.split(':')[1] ?? '';
+
 export type Plan = {
   // Rows to hand to CI this run, in the order of `current` (already prioritised).
   queue: { id: number; fingerprint: string; attempts: number; last_error: string | null }[];
@@ -35,10 +42,11 @@ export type Plan = {
 
 // openRows: rows with status 'open' and no issue link (the dispatch backlog).
 // current: everything the rules detect right now, in priority order, already
-// persisted (so each has a row). measuredApps: how many apps the rules could
-// judge; with none, nothing is cleared, because "not detected" would only mean
-// "not measured".
-export function planDispatch(openRows: OpenRow[], current: CurrentFinding[], measuredApps: number): Plan {
+// persisted (so each has a row). measuredApps: the apps the rules could judge
+// this run. A row is cleared only when its own app was measured and the rule
+// did not fire; an app that was not measured says nothing either way.
+export function planDispatch(openRows: OpenRow[], current: CurrentFinding[], measuredApps: Iterable<string>): Plan {
+  const measured = new Set(measuredApps);
   const currentByFingerprint = new Map(current.map((f, index) => [f.fingerprint, index]));
   const currentBySubject = new Map(current.map((f) => [subjectOf(f.fingerprint), f.fingerprint]));
 
@@ -47,7 +55,7 @@ export function planDispatch(openRows: OpenRow[], current: CurrentFinding[], mea
   const cleared: number[] = [];
 
   for (const row of openRows) {
-    if (row.status !== 'open' || row.github_issue_url) continue;
+    if (row.status !== 'open' || row.github_issue_url || !isLoopFinding(row.fingerprint)) continue;
 
     if (currentByFingerprint.has(row.fingerprint)) {
       queue.push({
@@ -62,7 +70,7 @@ export function planDispatch(openRows: OpenRow[], current: CurrentFinding[], mea
     const newer = currentBySubject.get(subjectOf(row.fingerprint));
     if (newer) {
       superseded.push({ id: row.id, by: newer });
-    } else if (measuredApps > 0) {
+    } else if (measured.has(appOf(row.fingerprint))) {
       cleared.push(row.id);
     }
   }

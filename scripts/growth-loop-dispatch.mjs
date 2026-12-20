@@ -24,6 +24,13 @@ export const subjectOf = (fingerprint) => fingerprint.replace(/:\d{4}-\d{2}-\d{2
 export const findingMarker = (fingerprint) => `growth-finding:${fingerprint}`;
 export const subjectMarker = (fingerprint) => `growth-subject:${subjectOf(fingerprint)}`;
 
+// Exact match: `growth-subject:no_activation_event:church` must not match text
+// about `...:churchconnect`. The marker may not be followed by a name character.
+export function hasMarker(text, marker) {
+  const escaped = marker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`${escaped}(?![\\w:-]|\\.\\w)`).test(String(text ?? ''));
+}
+
 function issueBody(finding, missingLabels) {
   return [
     finding.body,
@@ -111,8 +118,9 @@ export async function dispatch({ queue, github, endpoint, cap = MAX_WRITES_PER_R
       // 2. Open work for the same problem? Add this week's evidence to it.
       const existing = await github.findIssue(repo, subjectMarker(finding.fingerprint), { open: true });
       if (existing) {
-        await github.comment(repo, existing.number, commentBody(finding));
+        // Counted before the call: a write GitHub accepted but answered badly still counts.
         writes += 1;
+        await github.comment(repo, existing.number, commentBody(finding));
         await acknowledge(existing.url, 'commented');
         continue;
       }
@@ -122,8 +130,8 @@ export async function dispatch({ queue, github, endpoint, cap = MAX_WRITES_PER_R
       const have = repoLabels.get(repo);
       const labels = (finding.labels ?? []).filter((l) => have.has(l));
       const missing = (finding.labels ?? []).filter((l) => !have.has(l));
-      const created = await github.createIssue(repo, { title: finding.title, body: issueBody(finding, missing), labels });
       writes += 1;
+      const created = await github.createIssue(repo, { title: finding.title, body: issueBody(finding, missing), labels });
       await acknowledge(created.url, 'filed');
     } catch (error) {
       await fail(firstLine(error));

@@ -29,7 +29,7 @@
 
 import { execFileSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
-import { dispatch, outcome, MAX_WRITES_PER_RUN } from './growth-loop-dispatch.mjs';
+import { dispatch, hasMarker, outcome, MAX_WRITES_PER_RUN } from './growth-loop-dispatch.mjs';
 
 const APPLY = process.argv.includes('--apply');
 const NO_ISSUES = process.argv.includes('--no-issues');
@@ -66,6 +66,12 @@ function summarize(lines) {
 const response = await call({ mode: APPLY && !NO_ISSUES ? 'run' : 'analyze' });
 const { summary, findings, counts = {} } = response;
 const queue = response.queue ?? [];
+if (APPLY && !NO_ISSUES && !Array.isArray(response.queue)) {
+  // An endpoint older than this script answers `run` without a queue. Filing
+  // nothing and finishing green is exactly what this script must not do.
+  console.error('growth-loop endpoint returned no queue: it is older than scripts/growth-loop.mjs. Deploy shared-edge-functions/growth-loop.');
+  process.exit(1);
+}
 
 console.log(`\nFleet: ${summary.apps} active apps`);
 console.log(`  measured for a full week: ${summary.measured}`);
@@ -119,15 +125,29 @@ const github = {
   labels(repo) {
     return ghJson(['api', `repos/${repo}/labels?per_page=100`, '--jq', '[.[].name]']);
   },
-  // Search finds candidates; the marker text itself decides. A subject marker
-  // may sit in the body or a comment (that is how existing work claims it).
+  // Recent issues and comments are read directly first: the search index can
+  // lag minutes behind an issue a failed run just created. Search then covers
+  // older issues, and a marker someone commented on existing work. The marker
+  // text itself decides, matched exactly.
   findIssue(repo, marker, { open }) {
+    const since = new Date(Date.now() - 14 * 24 * 3600 * 1000).toISOString();
+    const recent = ghJson(['api', `repos/${repo}/issues?state=all&since=${since}&per_page=100`, '--jq', '[.[] | select(.pull_request == null) | {number, url: .html_url, body, state}]']) ?? [];
+    const hit = recent.find((i) => (!open || i.state === 'open') && hasMarker(i.body, marker));
+    if (hit) return hit;
+    const comments = ghJson(['api', `repos/${repo}/issues/comments?since=${since}&per_page=100`, '--jq', '[.[] | {issue_url, body}]']) ?? [];
+    for (const c of comments) {
+      if (!hasMarker(c.body, marker)) continue;
+      const number = Number(String(c.issue_url).split('/').pop());
+      const issue = ghJson(['api', `repos/${repo}/issues/${number}`, '--jq', '{number, url: .html_url, state, pr: (.pull_request != null)}']);
+      if (issue && !issue.pr && (!open || issue.state === 'open')) return issue;
+    }
+
     const q = `repo:${repo} is:issue "${marker}"${open ? ' is:open' : ''}`;
     const hits = ghJson(['api', '-X', 'GET', 'search/issues', '-f', `q=${q}`, '-f', 'per_page=10', '--jq', '[.items[] | {number, url: .html_url, body}]']);
-    for (const hit of hits ?? []) {
-      if (String(hit.body ?? '').includes(marker)) return hit;
-      const comments = ghJson(['api', `repos/${repo}/issues/${hit.number}/comments?per_page=100`, '--jq', '[.[].body]']);
-      if ((comments ?? []).some((c) => String(c).includes(marker))) return hit;
+    for (const h of hits ?? []) {
+      if (hasMarker(h.body, marker)) return h;
+      const all = ghJson(['api', `repos/${repo}/issues/${h.number}/comments?per_page=100`, '--jq', '[.[].body]']);
+      if ((all ?? []).some((c) => hasMarker(c, marker))) return h;
     }
     return null;
   },

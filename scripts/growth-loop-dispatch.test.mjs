@@ -8,7 +8,7 @@ import { createServer } from 'node:http';
 import { mkdtempSync, writeFileSync, chmodSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { dispatch, outcome, findingMarker, subjectMarker } from './growth-loop-dispatch.mjs';
+import { dispatch, hasMarker, outcome, findingMarker, subjectMarker } from './growth-loop-dispatch.mjs';
 import { planDispatch, byPriority } from '../shared-edge-functions/growth-loop/queue.ts';
 
 function finding(n, overrides = {}) {
@@ -34,9 +34,10 @@ function fakeDb() {
   let nextId = 1;
   return {
     rows,
-    run(current, measured = 1) {
+    run(current, measured = current.map((f) => f.app_slug)) {
       for (const f of current) {
         if (!rows.has(f.fingerprint)) rows.set(f.fingerprint, { id: nextId++, fingerprint: f.fingerprint, status: 'open', github_issue_url: null, attempts: 0, last_error: null });
+        else if (rows.get(f.fingerprint).status === 'cleared') rows.get(f.fingerprint).status = 'open';
       }
       const open = [...rows.values()].filter((r) => r.status === 'open' && !r.github_issue_url);
       const plan = planDispatch(open, current, measured);
@@ -79,7 +80,7 @@ function fakeGithub({ invisible = [], failCreateFor = [], labels = ['ai:growth',
       return labels;
     },
     async findIssue(repo, marker, { open }) {
-      return issues.find((i) => i.repo === repo && (!open || i.open) && (i.body.includes(marker) || i.comments.some((c) => c.includes(marker)))) ?? null;
+      return issues.find((i) => i.repo === repo && (!open || i.open) && (hasMarker(i.body, marker) || i.comments.some((c) => hasMarker(c, marker)))) ?? null;
     },
     async createIssue(repo, { title, body, labels: l }) {
       if (this.failCreateFor.has(repo.split('/')[1])) throw new Error('HTTP 502: Bad Gateway');
@@ -102,9 +103,9 @@ test('10 findings, cap 5, one failure: the rest stay queued and each is filed ex
   const current = Array.from({ length: 10 }, (_, i) => finding(i + 1));
 
   const first = await dispatch({ queue: db.run(current), github, endpoint: db.endpoint, cap: 5 });
-  assert.equal(first.filed.length, 5);
+  assert.equal(first.filed.length, 4, 'the failed attempt counts toward the cap: GitHub may have taken it');
   assert.equal(first.failed.length, 1);
-  assert.equal(first.deferred.length, 4);
+  assert.equal(first.deferred.length, 5);
   assert.equal(outcome(first).exitCode, 1, 'a run with a failed filing is not green');
   assert.equal(db.rows.get('signup_rate:app3:2026-12-14').attempts, 1);
   assert.match(db.rows.get('signup_rate:app3:2026-12-14').last_error, /502/);
@@ -114,11 +115,13 @@ test('10 findings, cap 5, one failure: the rest stay queued and each is filed ex
   github.failCreateFor.clear();
   const second = await dispatch({ queue: db.run(current), github, endpoint: db.endpoint, cap: 5 });
   assert.equal(second.filed.length, 5);
-  assert.equal(second.deferred.length, 0);
-  assert.equal(outcome(second).exitCode, 0);
+  assert.equal(second.deferred.length, 1);
+  assert.equal(outcome(second).exitCode, 0, 'held by the cap is not a failure');
 
   const third = await dispatch({ queue: db.run(current), github, endpoint: db.endpoint, cap: 5 });
-  assert.equal(third.filed.length + third.failed.length + third.deferred.length, 0, 'nothing left to do');
+  assert.equal(third.filed.length, 1);
+  const fourth = await dispatch({ queue: db.run(current), github, endpoint: db.endpoint, cap: 5 });
+  assert.equal(fourth.filed.length + fourth.failed.length + fourth.deferred.length, 0, 'nothing left to do');
 
   assert.equal(github.issues.length, 10, 'one issue per finding, no duplicates');
   for (const row of db.rows.values()) assert.equal(row.status, 'filed');
@@ -210,11 +213,44 @@ test('backlog planning: superseded by a newer week, cleared when no longer detec
     { id: 4, fingerprint: 'no_activation_event:c', status: 'open', github_issue_url: null },
   ];
   const current = [{ fingerprint: 'no_activation_event:c', app_slug: 'c' }, { fingerprint: 'zero_traffic:a:2026-12-14', app_slug: 'a' }];
-  const plan = planDispatch(open, current, 20);
+  const plan = planDispatch(open, current, ['a', 'b', 'c']);
   assert.deepEqual(plan.queue.map((q) => q.id), [4, 2], 'queue keeps the priority order of current');
   assert.deepEqual(plan.superseded, [{ id: 1, by: 'zero_traffic:a:2026-12-14' }]);
   assert.deepEqual(plan.cleared, [3]);
-  assert.deepEqual(planDispatch(open, [], 0).cleared, [], 'no app measured: nothing is called cleared');
+  assert.deepEqual(planDispatch(open, [], []).cleared, [], 'no app measured: nothing is called cleared');
+  assert.deepEqual(planDispatch(open, [], ['b']).cleared, [3], 'only the measured app is cleared');
+});
+
+test('rows the loop did not write (ideas-app owner notes share the table) are never touched', () => {
+  const open = [{ id: 9, fingerprint: 'owner_note:idea-1:abc123', status: 'open', github_issue_url: null }];
+  const plan = planDispatch(open, [], ['idea-1']);
+  assert.deepEqual(plan, { queue: [], superseded: [], cleared: [] });
+});
+
+test('a dateless finding cleared one week and detected again is reopened and filed', async () => {
+  const db = fakeDb();
+  const github = fakeGithub();
+  const f = finding(1, { fingerprint: 'no_activation_event:app1', kind: 'opportunity' });
+  db.run([], ['app1']);
+  db.rows.set(f.fingerprint, { id: 99, fingerprint: f.fingerprint, status: 'open', github_issue_url: null, attempts: 0, last_error: null });
+  db.run([], ['app1']);
+  assert.equal(db.rows.get(f.fingerprint).status, 'cleared');
+  const run = await dispatch({ queue: db.run([f]), github, endpoint: db.endpoint });
+  assert.equal(run.filed.length, 1);
+  assert.equal(db.rows.get(f.fingerprint).status, 'filed');
+});
+
+test('markers match exactly: one app is never linked to another app\'s issue', async () => {
+  assert.equal(hasMarker('`growth-subject:no_activation_event:churchconnect`', 'growth-subject:no_activation_event:church'), false);
+  assert.equal(hasMarker('Findings route here: growth-subject:signup_rate:churchconnect.', 'growth-subject:signup_rate:churchconnect'), true);
+  const db = fakeDb();
+  const github = fakeGithub();
+  const longer = finding(1, { app_slug: 'churchconnect', fingerprint: 'no_activation_event:churchconnect' });
+  const shorter = finding(1, { app_slug: 'church', fingerprint: 'no_activation_event:church' });
+  await dispatch({ queue: db.run([longer]), github, endpoint: db.endpoint });
+  const run = await dispatch({ queue: db.run([shorter]), github, endpoint: db.endpoint });
+  assert.equal(run.filed.length, 1, 'filed its own issue, not linked to churchconnect\'s');
+  assert.equal(github.issues.length, 2);
 });
 
 test('priority: ChurchConnect, then FurFriend, then commercial, then severity', () => {
@@ -278,6 +314,12 @@ test('CLI: cost-governance pause records findings and calls GitHub never', async
   const r = await runCli(['--apply'], { response: { summary, findings: queued, queue: queued, counts: {} }, env: { APPENGINE_COST_GOVERNANCE_PAUSED: 'true' } });
   assert.equal(r.code, 0);
   assert.deepEqual(r.calls.map((c) => c.mode), ['run']);
+  assert.equal(r.ghCalls.length, 0);
+});
+
+test('CLI: an endpoint too old to return a queue fails the run instead of filing nothing green', async () => {
+  const r = await runCli(['--apply'], { response: { summary, findings: queued } });
+  assert.equal(r.code, 1);
   assert.equal(r.ghCalls.length, 0);
 });
 
