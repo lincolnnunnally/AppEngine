@@ -72,6 +72,7 @@ jobs:
       contents: read
       issues: read
     outputs:
+      base_sha: ${{ steps.source.outputs.base_sha }}
       has_patch: ${{ steps.diff.outputs.has_patch }}
       issue_number: ${{ steps.mode.outputs.issue_number }}
       mode: ${{ steps.mode.outputs.mode }}
@@ -85,10 +86,27 @@ jobs:
         with:
           node-version: "22"
 
+      # An issues event (and every re-run of it) checks out main as it was when
+      # the issue was opened. If main has moved since, the strict check below
+      # rightly calls that checkout stale (run 50487871012, AppEngine #683).
+      # Move a clean CI checkout forward to live main when it is simply behind,
+      # then check. A merge landing between the two is retried; a checkout live
+      # main does not contain is never moved, and the strict check fails it.
+      # base_sha is the commit Codex works on; publish applies the patch to it.
       - name: Verify source of truth
+        id: source
         env:
           SOURCE_CHECK_STRICT: "true"
-        run: npm run source:check
+        run: |
+          for attempt in 1 2 3; do
+            node scripts/refresh-ci-checkout.mjs
+            if npm run source:check; then
+              echo "base_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            [ "$attempt" = 3 ] || sleep 10
+          done
+          exit 1
 
       - name: Select prompt mode
         id: mode
@@ -242,9 +260,12 @@ jobs:
       issues: write
       pull-requests: write
     steps:
+      # The patch was made on the commit the codex job checked (it may be newer
+      # than the event's commit), so apply it there.
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          ref: ${{ needs.codex.outputs.base_sha || github.sha }}
 
       - uses: actions/download-artifact@v4
         with:

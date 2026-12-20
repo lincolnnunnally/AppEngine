@@ -42,8 +42,11 @@ jobs:
         env:
           GROWTH_LOOP_SECRET: ${{ secrets.GROWTH_LOOP_SECRET }}
           # gh needs a token to open issues in each app's own repo. The default
-          # GITHUB_TOKEN is scoped to this repository only, so a PAT with repo
-          # scope is required for cross-repo filing.
+          # GITHUB_TOKEN is scoped to this repository only, so a token with
+          # Issues read/write on the app repos is required for cross-repo
+          # filing. Without one, every private repo answers "Could not resolve
+          # to a Repository": since 2026-12-20 the run then fails (red) with
+          # that reason per finding instead of finishing green (AppEngine #683).
           GH_TOKEN: ${{ secrets.GROWTH_LOOP_GH_TOKEN || github.token }}
           # Owner kill switch: set this repository variable to "true" to record
           # findings without filing anything while a budget pause is in effect.
