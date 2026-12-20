@@ -266,7 +266,7 @@ test('priority: ChurchConnect, then FurFriend, then commercial, then severity', 
 
 // The CLI against a local fake endpoint and a fake `gh` on PATH: the modes
 // that must never write to GitHub, and the exit code of a run that cannot.
-async function runCli(args, { response, env = {} }) {
+async function runCli(args, { response, env = {}, ghScript }) {
   const calls = [];
   const server = createServer((req, res) => {
     let raw = '';
@@ -282,7 +282,7 @@ async function runCli(args, { response, env = {} }) {
   const dir = mkdtempSync(path.join(tmpdir(), 'growth-gh-'));
   const ghLog = path.join(dir, 'gh.log');
   // Fake gh: every repo is invisible (404), and every call is logged.
-  writeFileSync(path.join(dir, 'gh'), `#!/bin/sh\necho "$@" >> "${ghLog}"\necho "gh: Not Found (HTTP 404)" >&2\nexit 1\n`);
+  writeFileSync(path.join(dir, 'gh'), ghScript ? ghScript(ghLog) : `#!/bin/sh\necho "$@" >> "${ghLog}"\necho "gh: Not Found (HTTP 404)" >&2\nexit 1\n`);
   chmodSync(path.join(dir, 'gh'), 0o755);
   const { promisify } = await import('node:util');
   const { execFile } = await import('node:child_process');
@@ -329,4 +329,37 @@ test('CLI: a run whose filing fails exits 1 and records the failure', async () =
   assert.deepEqual(r.calls.map((c) => c.mode), ['run', 'mark_failed']);
   assert.match(r.calls[1].error, /not visible to this token/);
   assert.match(r.stdout, /failed 1/);
+});
+
+// Codex review of #778: the search fallback read only an issue's first 100
+// comments, so a marker in comment 101 of an older issue was missed and the
+// finding filed a second time.
+test('CLI: a marker in comment 101 of an older issue links that issue instead of filing again', async () => {
+  const marker = findingMarker(queued[0].fingerprint);
+  const fakeGh = (log) => `#!${process.execPath}
+const fs = require('node:fs');
+const args = process.argv.slice(2);
+fs.appendFileSync(${JSON.stringify(log)}, args.join(' ') + '\\n');
+// The runner adds the owner to a bare repo name; routes below leave it out.
+const route = (args.find((a) => a.startsWith('repos/') || a.startsWith('search/')) || '').replace('repos/lincolnnunnally/repo1', 'repos/repo1');
+const out = (v) => { process.stdout.write(JSON.stringify(v)); process.exit(0); };
+if (route === 'repos/repo1') out(1);
+if (route.endsWith('/labels?per_page=100')) out(['ai:growth', 'ai:plan']);
+if (route.startsWith('repos/repo1/issues?state=all')) out([]);
+if (route.startsWith('repos/repo1/issues/comments?')) out([]);
+if (route === 'search/issues') out([{ number: 7, url: 'https://github.com/o/repo1/issues/7', body: 'older work' }]);
+if (route.startsWith('repos/repo1/issues/7/comments?')) {
+  if (route.endsWith('page=1')) out(Array.from({ length: 100 }, (_, i) => 'note ' + i));
+  if (route.endsWith('page=2')) out(['claimed here: \`' + ${JSON.stringify(marker)} + '\`']);
+  out([]);
+}
+process.stderr.write('unexpected gh call: ' + args.join(' '));
+process.exit(1);
+`;
+  const r = await runCli(['--apply'], { response: { summary, findings: [], queue: queued, counts: {} }, ghScript: fakeGh });
+  assert.equal(r.code, 0, r.stdout);
+  assert.deepEqual(r.calls.map((c) => c.mode), ['run', 'mark_filed']);
+  assert.equal(r.calls[1].url, 'https://github.com/o/repo1/issues/7');
+  assert.ok(r.ghCalls.some((c) => c.includes('issues/7/comments?per_page=100&page=2')));
+  assert.ok(!r.ghCalls.some((c) => c.includes('-X POST')), 'no issue or comment is created');
 });

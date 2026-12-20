@@ -14,6 +14,13 @@ on:
         type: choice
         options: ["false", "true"]
 
+# One run at a time. The queue does not reserve findings, so two overlapping runs
+# (a manual run during the Monday one) could both file the same finding before
+# either records it. Queued, the second run finds the first run's issue by its marker.
+concurrency:
+  group: growth-loop
+  cancel-in-progress: false
+
 # The detection rules and the database credential both live in the growth-loop
 # edge function, not here — this repo is public. CI holds only the endpoint
 # secret, which opens that one function and nothing else.
