@@ -5690,6 +5690,26 @@
       "verifiedHow": "Ran minijeep.py today: 8 solids, 0 overlaps, drawn slot 2.55 mm; no test cut exists, only the owner has the laser",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-20"
+    },
+    {
+      "id": "laser-engrave-market-small-parts-drawers-tell-claude-the-size-you-want-then-cut-",
+      "title": "Small-parts drawers: tell Claude the size you want, then cut one drawer first",
+      "why": "The drawer cabinet is drawn and passes the 3D check, but the size is a guess (3 levels, 2 across, 240 x 130 x 159 mm) and nothing has been cut. Whether drawers slide well can only be found on real wood.",
+      "steps": [
+        "Open the Laser design workshop page and pick Small-parts drawers; set levels, drawers across, width and depth for your parts and shelf",
+        "Cut one drawer and the cabinet; check the drawers slide without sticking or rattling",
+        "Tell Claude what to change (size, fit, a stop so drawers cannot fall out, dividers inside a drawer)"
+      ],
+      "kind": "other",
+      "priority": "optional",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving PR #317",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-20",
+      "verifiedHow": "Ran drawers.py today: 38 solids, 0 overlaps, 5 sheets; no test cut exists and only the owner has the laser and knows his parts",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-20"
     }
   ]
 }
