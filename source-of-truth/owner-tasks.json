@@ -5647,6 +5647,28 @@
       "verifiedHow": "Ran the Agent Rules Fleet Check on main 2026-12-19 (run 50547671921): it fell back to public repos only (18) and could not read the 3 docs in the private source-of-truth repo, which the same script reads fine with a signed-in gh. No existing owner task covers this. The workflow now prefers FLEET_READ_TOKEN, so the Growth Loop's cross-repo filing is unaffected. Actions secrets cannot be set from an",
       "app": "appengine",
       "addedOn": "2026-12-19"
+    },
+    {
+      "id": "appengine-let-the-growth-loop-open-issues-in-your-private-app-repos-one-github-t",
+      "title": "Let the Growth Loop open issues in your private app repos (one GitHub token)",
+      "why": "Every Monday the Growth Loop finds problems in the numbers (for example ChurchConnect: 1,322 visitors, 0 sign-ups) and is meant to open an issue in that app's repo. It cannot see private repos, so on Dec 14 all 5 it tried failed and none were filed. Since today the run turns red when that happens instead of claiming success. Only you can create a GitHub token.",
+      "steps": [
+        "Open github.com/settings/personal-access-tokens/new (Fine-grained token)",
+        "Name: growth-loop. Resource owner: lincolnnunnally. Expiration: 1 year. Repository access: All repositories",
+        "Permissions → Repository: Issues = Read and write. (Optional, to also fix the weekly rules check: Contents = Read-only.) Nothing else",
+        "Generate, copy the token",
+        "Open github.com/lincolnnunnally/AppEngine/settings/secrets/actions → if GROWTH_LOOP_GH_TOKEN is listed, Update it; otherwise New repository secret named GROWTH_LOOP_GH_TOKEN → paste → Save"
+      ],
+      "kind": "credential",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://github.com/settings/personal-access-tokens/new",
+      "source": "AppEngine #683 Growth Loop repair",
+      "requestedBy": "Claude (AppEngine #683 session)",
+      "verifiedOn": "2026-12-20",
+      "verifiedHow": "Dec 14 Growth Loop run 49292678419: gh answered 'Could not resolve to a Repository' for ChurchConnect, furfriend, TotalTonerManagement, LaserEngraving and commons; all four checked today are private repos. The Dec 19 fleet check (run 50547671921) uses the same FLEET_READ_TOKEN || GROWTH_LOOP_GH_TOKEN || github.token chain and saw only the 18 public repos, so GROWTH_LOOP_GH_TOKEN is either missing ",
+      "app": "appengine",
+      "addedOn": "2026-12-20"
     }
   ]
 }

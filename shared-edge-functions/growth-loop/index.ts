@@ -9,13 +9,20 @@
 // So CI holds only GROWTH_LOOP_SECRET, which opens exactly this endpoint and
 // nothing else, and the database credential never leaves Supabase.
 //
-//   POST /growth-loop  { "mode": "analyze" }   -> findings, writes nothing
-//   POST /growth-loop  { "mode": "run" }       -> persists, returns unfiled ones
+//   POST /growth-loop  { "mode": "analyze" }   -> findings + what a run would queue, writes nothing
+//   POST /growth-loop  { "mode": "run" }       -> persists, returns the dispatch queue
 //   POST /growth-loop  { "mode": "mark_filed", "id": 12, "url": "..." }
+//   POST /growth-loop  { "mode": "mark_failed", "id": 12, "error": "..." }
+//
+// `run` returns `queue`: every finding the rules detect NOW whose row is still
+// open and unlinked, new this run or not. A finding that failed to file or was
+// held back by CI's cap comes back next run (queue.ts explains why this was
+// rewritten on 2026-12-20).
 //
 // Header: x-growth-secret: <GROWTH_LOOP_SECRET>
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
+import { byPriority, planDispatch, type OpenRow } from './queue.ts';
 
 const admin = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -231,7 +238,7 @@ Deno.serve(async (req: Request) => {
     return json({ error: 'forbidden' }, 403);
   }
 
-  const { mode = 'analyze', id, url } = await req.json().catch(() => ({}));
+  const { mode = 'analyze', id, url, error: reqError } = await req.json().catch(() => ({}));
 
   if (mode === 'mark_filed') {
     if (!id) return json({ error: 'id required' }, 400);
@@ -243,18 +250,40 @@ Deno.serve(async (req: Request) => {
     return json({ ok: true });
   }
 
+  if (mode === 'mark_failed') {
+    if (!id) return json({ error: 'id required' }, 400);
+    // The row stays 'open', so it is queued again next run. The count and the
+    // reason are what tell a person it keeps failing.
+    const { data: row, error: readError } = await admin
+      .from('lpl_growth_findings')
+      .select('attempts')
+      .eq('id', id)
+      .maybeSingle();
+    if (readError) return json({ error: readError.message }, 500);
+    if (!row) return json({ error: `no finding ${id}` }, 404);
+    const now = new Date().toISOString();
+    const { error } = await admin
+      .from('lpl_growth_findings')
+      .update({
+        attempts: (row.attempts ?? 0) + 1,
+        last_error: String(reqError ?? 'unknown').slice(0, 500),
+        last_attempted_at: now,
+        updated_at: now,
+      })
+      .eq('id', id);
+    if (error) return json({ error: error.message }, 500);
+    return json({ ok: true });
+  }
+
   const { data: health, error } = await admin.from('lpl_app_health').select('*');
   if (error) return json({ error: error.message }, 500);
 
   const week = new Date().toISOString().slice(0, 10);
   const findings = (health as Health[])
     .flatMap((app) => detect(app, week))
-    // Commercial apps first, then by severity: spend the issue budget where a
-    // fix can actually turn into money.
-    .sort((a, b) => {
-      const sev: Record<string, number> = { high: 0, medium: 1, low: 2 };
-      return (a.is_commercial ? 0 : 1) - (b.is_commercial ? 0 : 1) || sev[a.severity] - sev[b.severity];
-    });
+    // The current focus apps first, then commercial apps, then by severity:
+    // spend the issue budget where a fix can actually turn into money.
+    .sort(byPriority);
 
   const summary = {
     apps: health.length,
@@ -262,37 +291,85 @@ Deno.serve(async (req: Request) => {
     with_traffic: (health as Health[]).filter((a) => a.visitors_7d > 0).length,
   };
 
-  if (mode === 'analyze') return json({ summary, findings });
+  if (mode !== 'analyze' && mode !== 'run') return json({ error: `unknown mode "${mode}"` }, 400);
 
-  if (mode !== 'run') return json({ error: `unknown mode "${mode}"` }, 400);
-  if (findings.length === 0) return json({ summary, findings: [] });
+  const newThisRun = new Set<string>();
+  if (mode === 'run' && findings.length > 0) {
+    // The unique index on fingerprint is what makes this safe to run on a
+    // schedule: a finding already recorded is ignored, never duplicated.
+    const { data: inserted, error: insertError } = await admin
+      .from('lpl_growth_findings')
+      .upsert(
+        findings.map((f) => ({
+          app_slug: f.app_slug,
+          kind: f.kind,
+          severity: f.severity,
+          title: f.title,
+          evidence: f.evidence,
+          fingerprint: f.fingerprint,
+          status: 'open',
+        })),
+        { onConflict: 'fingerprint', ignoreDuplicates: true },
+      )
+      .select('fingerprint');
+    if (insertError) return json({ error: insertError.message }, 500);
+    for (const row of inserted ?? []) newThisRun.add(row.fingerprint);
+  }
 
-  // The unique index on fingerprint is what makes this safe to run on a
-  // schedule: a finding already recorded is ignored, never duplicated.
-  const { data: inserted, error: insertError } = await admin
+  // The backlog: every open row with no issue yet, old weeks included.
+  const { data: open, error: openError } = await admin
     .from('lpl_growth_findings')
-    .upsert(
-      findings.map((f) => ({
-        app_slug: f.app_slug,
-        kind: f.kind,
-        severity: f.severity,
-        title: f.title,
-        evidence: f.evidence,
-        fingerprint: f.fingerprint,
-        status: 'open',
-      })),
-      { onConflict: 'fingerprint', ignoreDuplicates: true },
-    )
-    .select('id, fingerprint');
+    .select('id, fingerprint, status, github_issue_url, attempts, last_error')
+    .eq('status', 'open')
+    .is('github_issue_url', null);
+  if (openError) return json({ error: openError.message }, 500);
 
-  if (insertError) return json({ error: insertError.message }, 500);
+  const openRows = (open ?? []) as OpenRow[];
+  const plan = planDispatch(openRows, findings, summary.measured);
 
-  // Hand back only what is genuinely new, joined to the text CI needs to file it.
+  if (mode === 'run') {
+    const today = new Date().toISOString().slice(0, 10);
+    // Old rows are kept as history, never deleted. They leave the backlog
+    // with a reason a person can read.
+    for (const { id: rowId, by } of plan.superseded) {
+      const { error: e } = await admin
+        .from('lpl_growth_findings')
+        .update({ status: 'superseded', resolution: `same problem detected again on ${today} as ${by}`, updated_at: new Date().toISOString() })
+        .eq('id', rowId)
+        .eq('status', 'open');
+      if (e) return json({ error: e.message }, 500);
+    }
+    if (plan.cleared.length) {
+      const { error: e } = await admin
+        .from('lpl_growth_findings')
+        .update({ status: 'cleared', resolution: `rules no longer detect this on ${today}`, updated_at: new Date().toISOString() })
+        .in('id', plan.cleared)
+        .eq('status', 'open');
+      if (e) return json({ error: e.message }, 500);
+    }
+  }
+
   const byFingerprint = new Map(findings.map((f) => [f.fingerprint, f]));
-  const unfiled = (inserted ?? []).map((row) => ({
-    id: row.id,
-    ...byFingerprint.get(row.fingerprint)!,
+  const queue = plan.queue.map((q) => ({
+    ...byFingerprint.get(q.fingerprint)!,
+    id: q.id,
+    attempts: q.attempts,
+    last_error: q.last_error,
+    new_this_run: newThisRun.has(q.fingerprint),
   }));
 
-  return json({ summary, findings: unfiled });
+  const counts = {
+    detected: findings.length,
+    queued: queue.length,
+    superseded: plan.superseded.length,
+    cleared: plan.cleared.length,
+    backlog_before: openRows.length,
+  };
+
+  if (mode === 'analyze') {
+    // Nothing written: the plan is what a run would do. A finding detected
+    // now but never recorded has no row yet, so it is not in `queue`.
+    return json({ summary, findings, counts, would: plan });
+  }
+  return json({ summary, findings: queue.filter((q) => q.new_this_run), queue, counts });
 });

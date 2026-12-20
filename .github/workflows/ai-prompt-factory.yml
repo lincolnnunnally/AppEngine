@@ -85,10 +85,22 @@ jobs:
         with:
           node-version: "22"
 
+      # An issues event (and every re-run of it) checks out main as it was when
+      # the issue was opened. If main has moved since, the strict check below
+      # rightly calls that checkout stale (run 50487871012, AppEngine #683).
+      # Move a clean CI checkout forward to live main when it is simply behind,
+      # then check. A merge landing between the two is retried; a checkout live
+      # main does not contain is never moved, and the strict check fails it.
       - name: Verify source of truth
         env:
           SOURCE_CHECK_STRICT: "true"
-        run: npm run source:check
+        run: |
+          for attempt in 1 2 3; do
+            node scripts/refresh-ci-checkout.mjs
+            if npm run source:check; then exit 0; fi
+            [ "$attempt" = 3 ] || sleep 10
+          done
+          exit 1
 
       - name: Select prompt mode
         id: mode
