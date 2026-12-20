@@ -112,6 +112,18 @@ function gh(args, input) {
 }
 const ghJson = (args, input) => JSON.parse(gh(args, input) || 'null');
 
+// Every comment on one issue, oldest first, 100 a page and at most 1,000: a
+// marker in comment 101 of a long-running issue still counts.
+const issueComments = (repo, number) => {
+  const bodies = [];
+  for (let page = 1; page <= 10; page += 1) {
+    const batch = ghJson(['api', `repos/${repo}/issues/${number}/comments?per_page=100&page=${page}`, '--jq', '[.[].body]']) ?? [];
+    bodies.push(...batch);
+    if (batch.length < 100) break;
+  }
+  return bodies;
+};
+
 const github = {
   canSeeRepo(repo) {
     try {
@@ -146,8 +158,7 @@ const github = {
     const hits = ghJson(['api', '-X', 'GET', 'search/issues', '-f', `q=${q}`, '-f', 'per_page=10', '--jq', '[.items[] | {number, url: .html_url, body}]']);
     for (const h of hits ?? []) {
       if (hasMarker(h.body, marker)) return h;
-      const all = ghJson(['api', `repos/${repo}/issues/${h.number}/comments?per_page=100`, '--jq', '[.[].body]']);
-      if ((all ?? []).some((c) => hasMarker(c, marker))) return h;
+      if (issueComments(repo, h.number).some((c) => hasMarker(c, marker))) return h;
     }
     return null;
   },
