@@ -5670,6 +5670,26 @@
       "verifiedHow": "Dec 14 Growth Loop run 49292678419: gh answered 'Could not resolve to a Repository' for ChurchConnect, furfriend, TotalTonerManagement, LaserEngraving and commons; all four checked today are private repos. The Dec 19 fleet check (run 50547671921) uses the same FLEET_READ_TOKEN || GROWTH_LOOP_GH_TOKEN || github.token chain and saw only the 18 public repos, so GROWTH_LOOP_GH_TOKEN is either missing ",
       "app": "appengine",
       "addedOn": "2026-12-20"
+    },
+    {
+      "id": "laser-engrave-market-mini-4x4-ornament-cut-one-and-tell-claude-how-the-2-55-mm-s",
+      "title": "Mini 4x4 ornament: cut one and tell Claude how the 2.55 mm slots fit",
+      "why": "The mini 4x4 is drawn with 2.55 mm slots as you asked. Nothing has been cut, so nobody knows yet whether it presses together by hand or splits the wood.",
+      "steps": [
+        "Open the Laser design workshop page and pick Mini 4x4 ornament, or run minijeep.py",
+        "Cut one in 3 mm plywood and press it together",
+        "Tell Claude: did it go together by hand, need a mallet, or split? Did the windshield hold?"
+      ],
+      "kind": "other",
+      "priority": "optional",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving PR #316",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-20",
+      "verifiedHow": "Ran minijeep.py today: 8 solids, 0 overlaps, drawn slot 2.55 mm; no test cut exists, only the owner has the laser",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-20"
     }
   ]
 }
