@@ -5524,10 +5524,11 @@
     },
     {
       "id": "goal-team-routine-add-connectors",
-      "title": "Let the ChurchConnect goal team read the numbers (2 clicks)",
-      "why": "The team runs every weekday at 2:17pm ET for 30 days and measures claims, sign-ups and visits each run. A scheduled task can only use the database and Search Console if you attach them yourself; without them it still makes one fix a day, but its scoreboard says 'not measured'.",
+      "title": "Let the ChurchConnect goal team see its repo and numbers (3 clicks)",
+      "why": "The team is meant to run every weekday at 2:17pm ET and make one measured change. Its first run (Dec 18) did nothing: it had no GitHub access to ChurchConnect or AppEngine, so it could not even read its charter, and no database connector. Since Dec 20 the scoreboard is posted on ChurchConnect issue #833 every weekday, so GitHub access is the part that matters most; the connectors add Search Console clicks and deeper checks.",
       "steps": [
         "Open the link and choose Edit on 'ChurchConnect goal team (30 days)'.",
+        "Under repositories, add lincolnnunnally/ChurchConnect and lincolnnunnally/AppEngine (it opens pull requests, so allow pushing), then save.",
         "Under connectors, add Supabase and OpenSEO, then save. Both are already connected to your account; they only read.",
         "While you are there, the 'Kindred Monday numbers' task needs the same Supabase connector (its own card), or turn it off for the ChurchConnect month."
       ],
@@ -5535,10 +5536,10 @@
       "priority": "blocker",
       "status": "open",
       "link": "https://claude.ai/code/routines/trig_01N4aUiqhmYkGdkZJjNYTjdc",
-      "source": "ChurchConnect #877, AppEngine #752",
+      "source": "ChurchConnect #877, AppEngine #752, AppEngine #683",
       "requestedBy": "Claude Code (goal-team setup session)",
-      "verifiedOn": "2026-12-18",
-      "verifiedHow": "2026-12-18: created scheduled task trig_01N4aUiqhmYkGdkZJjNYTjdc; naming connectors was refused ('the calling session holds no connectors a Routine could carry'); the saved task shows mcp_connections empty.",
+      "verifiedOn": "2026-12-20",
+      "verifiedHow": "2026-12-20: read the routine (trig_01N4aUiqhmYkGdkZJjNYTjdc): mcp_connections still empty, last run 2026-12-18. That run's own transcript shows every gh api call to ChurchConnect and AppEngine answered 403 'GitHub access to this repository is not enabled for this session' and no connector was attached, so it measured and changed nothing. An agent cannot attach repositories or connectors to a routine. Next run 2026-12-21 19:17 UTC. 2026-12-18: created scheduled task trig_01N4aUiqhmYkGdkZJjNYTjdc; naming connectors was refused ('the calling session holds no connectors a Routine could carry'); the saved task shows mcp_connections empty.",
       "app": "churchconnect",
       "addedOn": "2026-12-18"
     },
