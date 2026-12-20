@@ -134,7 +134,7 @@ const github = {
     const recent = ghJson(['api', `repos/${repo}/issues?state=all&since=${since}&per_page=100`, '--jq', '[.[] | select(.pull_request == null) | {number, url: .html_url, body, state}]']) ?? [];
     const hit = recent.find((i) => (!open || i.state === 'open') && hasMarker(i.body, marker));
     if (hit) return hit;
-    const comments = ghJson(['api', `repos/${repo}/issues/comments?since=${since}&per_page=100`, '--jq', '[.[] | {issue_url, body}]']) ?? [];
+    const comments = ghJson(['api', `repos/${repo}/issues/comments?since=${since}&sort=created&direction=desc&per_page=100`, '--jq', '[.[] | {issue_url, body}]']) ?? [];
     for (const c of comments) {
       if (!hasMarker(c.body, marker)) continue;
       const number = Number(String(c.issue_url).split('/').pop());

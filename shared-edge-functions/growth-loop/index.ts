@@ -22,7 +22,7 @@
 // Header: x-growth-secret: <GROWTH_LOOP_SECRET>
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
-import { byPriority, planDispatch, type OpenRow } from './queue.ts';
+import { byPriority, isLoopFinding, planDispatch, type OpenRow } from './queue.ts';
 
 const admin = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -373,7 +373,7 @@ Deno.serve(async (req: Request) => {
     queued: queue.length,
     superseded: plan.superseded.length,
     cleared: plan.cleared.length,
-    backlog_before: openRows.length,
+    backlog_before: openRows.filter((r) => isLoopFinding(r.fingerprint)).length,
   };
 
   if (mode === 'analyze') {
