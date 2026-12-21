@@ -45,15 +45,37 @@ if (!SECRET) {
   process.exit(1);
 }
 
+// A transient answer from the endpoint (the shared database restarting, a 522
+// from the edge) is retried a few times before the run fails. On 2026-12-21 the
+// scheduled run died on one 522 while the database was briefly down. Every mode
+// is safe to repeat: `run` inserts by unique fingerprint, and mark_* sets a row.
+const RETRY_DELAY_MS = Number(process.env.GROWTH_LOOP_RETRY_DELAY_MS ?? 30_000);
+const RETRIES = 3;
+const transient = (status) => status === 429 || status >= 500;
+
 async function call(payload) {
-  const response = await fetch(ENDPOINT, {
-    method: 'POST',
-    headers: { 'x-growth-secret': SECRET, 'content-type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  const text = await response.text();
-  if (!response.ok) throw new Error(`growth-loop ${response.status}: ${text}`);
-  return JSON.parse(text);
+  for (let attempt = 0; ; attempt += 1) {
+    let status = 0;
+    let text = '';
+    try {
+      const response = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'x-growth-secret': SECRET, 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      status = response.status;
+      text = await response.text();
+      if (response.ok) return JSON.parse(text);
+    } catch (error) {
+      text = error.message; // network failure: status stays 0, counted as transient
+    }
+    if ((status !== 0 && !transient(status)) || attempt >= RETRIES) {
+      throw new Error(`growth-loop ${status}: ${text}`);
+    }
+    const wait = RETRY_DELAY_MS * 2 ** attempt;
+    console.error(`growth-loop ${status || 'network error'} (${payload.mode}); retrying in ${wait / 1000}s`);
+    await new Promise((resolve) => setTimeout(resolve, wait));
+  }
 }
 
 function summarize(lines) {

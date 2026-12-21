@@ -98,3 +98,12 @@ export function byPriority(
   for (let i = 0; i < pa.length; i += 1) if (pa[i] !== pb[i]) return pa[i] - pb[i];
   return 0;
 }
+
+// A sign-up rate only means something for an app that reports sign-ups. Most apps
+// never send `signup_completed`, so their rate reads 0% whatever people do, and the
+// rule filed false "0.0% of visitors sign up" issues (furfriend#88,
+// TotalTonerManagement#20, LaserEngraving#318; AppEngine #683, 2026-12-21).
+// `signups_ever` comes from lpl_app_health; an app with none is not judged.
+export function measuresSignups(app: { signups_ever?: number | string | null }) {
+  return Number(app.signups_ever ?? 0) > 0;
+}
