@@ -98,6 +98,13 @@ CSV, and a QR poster. No account for the person signing up. Home: Commons
 ChurchConnect, Operate (charity), Live on Mission, Kindred and Rally is Commons `docs/EVENTS.md`.
 Neighborly reads every verified town's events from Commons `GET /api/public/events`. Reuse this shape;
 do not build another sign-up sheet.
+Who gets a place, who waits and who moves up (a party counts as every person; a full event keeps a
+waiting list, oldest first; one sign-up at a time per event) are shared **place rules**, version 1:
+`placesUsed`, `initialStatus`, `promoteFromWaitlist` in Commons `events.ts`, pinned by
+`contracts/event-places.v1.json`. An app runs them in its own code and its own tables, copies the file
+with Commons `scripts/sync-event-places.mjs`, and runs every case in CI. Runs them now: Commons.
+ChurchConnect public RSVP (`backend/utils/event_places.py`) follows in ChurchConnect #886. Add a new app
+under `consumers` there.
 
 ## AI calls (2026-12-11)
 
