@@ -9,7 +9,7 @@ import { mkdtempSync, writeFileSync, chmodSync, readFileSync, existsSync } from 
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { dispatch, hasMarker, outcome, findingMarker, subjectMarker } from './growth-loop-dispatch.mjs';
-import { planDispatch, byPriority } from '../shared-edge-functions/growth-loop/queue.ts';
+import { planDispatch, byPriority, measuresSignups } from '../shared-edge-functions/growth-loop/queue.ts';
 
 function finding(n, overrides = {}) {
   return {
@@ -221,6 +221,18 @@ test('backlog planning: superseded by a newer week, cleared when no longer detec
   assert.deepEqual(planDispatch(open, [], ['b']).cleared, [3], 'only the measured app is cleared');
 });
 
+test('sign-up rate is judged only for apps that report sign-ups', () => {
+  // Shapes as lpl_app_health returns them (bigint may arrive as a string).
+  assert.equal(measuresSignups({ signups_ever: 6 }), true, 'ChurchConnect records signup_completed');
+  assert.equal(measuresSignups({ signups_ever: '1' }), true);
+  assert.equal(measuresSignups({ signups_ever: 0 }), false, 'FurFriend sends no signup_completed: its 0% is not a finding');
+  assert.equal(measuresSignups({ signups_ever: null }), false);
+  assert.equal(measuresSignups({}), false);
+  // A false sign-up finding already queued is cleared once the rule stops firing for that app.
+  const open = [{ id: 219, fingerprint: 'signup_rate:childfirst:2026-12-21', status: 'open', github_issue_url: null }];
+  assert.deepEqual(planDispatch(open, [], ['childfirst']).cleared, [219]);
+});
+
 test('rows the loop did not write (ideas-app owner notes share the table) are never touched', () => {
   const open = [{ id: 9, fingerprint: 'owner_note:idea-1:abc123', status: 'open', github_issue_url: null }];
   const plan = planDispatch(open, [], ['idea-1']);
@@ -266,14 +278,21 @@ test('priority: ChurchConnect, then FurFriend, then commercial, then severity', 
 
 // The CLI against a local fake endpoint and a fake `gh` on PATH: the modes
 // that must never write to GitHub, and the exit code of a run that cannot.
-async function runCli(args, { response, env = {}, ghScript }) {
+async function runCli(args, { response, env = {}, ghScript, failFirst = 0 }) {
   const calls = [];
+  let transientFailures = failFirst;
   const server = createServer((req, res) => {
     let raw = '';
     req.on('data', (c) => (raw += c));
     req.on('end', () => {
       const body = JSON.parse(raw);
       calls.push(body);
+      if (transientFailures > 0) {
+        transientFailures -= 1;
+        res.statusCode = 522;
+        res.end('error code: 522');
+        return;
+      }
       res.setHeader('content-type', 'application/json');
       res.end(JSON.stringify(body.mode === 'mark_filed' || body.mode === 'mark_failed' ? { ok: true } : response));
     });
@@ -290,7 +309,7 @@ async function runCli(args, { response, env = {}, ghScript }) {
   let stdout = '';
   try {
     ({ stdout } = await promisify(execFile)(process.execPath, ['scripts/growth-loop.mjs', ...args], {
-      env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, GROWTH_LOOP_URL: `http://127.0.0.1:${server.address().port}`, GROWTH_LOOP_SECRET: 'test', GITHUB_STEP_SUMMARY: '', ...env },
+      env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, GROWTH_LOOP_URL: `http://127.0.0.1:${server.address().port}`, GROWTH_LOOP_SECRET: 'test', GITHUB_STEP_SUMMARY: '', GROWTH_LOOP_RETRY_DELAY_MS: '5', ...env },
     }));
   } catch (error) {
     code = error.code;
@@ -302,6 +321,18 @@ async function runCli(args, { response, env = {}, ghScript }) {
 
 const summary = { apps: 2, measured: 2, with_traffic: 1 };
 const queued = [{ ...finding(1), id: 7 }];
+
+test('CLI: a transient 522 from the endpoint is retried and the run goes on', async () => {
+  const r = await runCli([], { response: { summary, findings: [], queue: [], counts: {} }, failFirst: 2 });
+  assert.equal(r.code, 0, 'two 522s, then an answer: the run completes');
+  assert.equal(r.calls.length, 3);
+});
+
+test('CLI: an endpoint that stays down still fails the run, after the retries', async () => {
+  const r = await runCli([], { response: { summary, findings: [], queue: [], counts: {} }, failFirst: 10 });
+  assert.notEqual(r.code, 0);
+  assert.equal(r.calls.length, 4, 'one try and three retries, then it gives up loudly');
+});
 
 test('CLI: analyse-only mode writes nothing', async () => {
   const r = await runCli([], { response: { summary, findings: [finding(1)], counts: {}, would: { queue: [1], superseded: [], cleared: [] } } });

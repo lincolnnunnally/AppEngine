@@ -22,7 +22,7 @@
 // Header: x-growth-secret: <GROWTH_LOOP_SECRET>
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
-import { byPriority, isLoopFinding, planDispatch, type OpenRow } from './queue.ts';
+import { byPriority, isLoopFinding, measuresSignups, planDispatch, type OpenRow } from './queue.ts';
 
 const admin = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -57,6 +57,7 @@ type Health = {
   activated_7d: number;
   signup_rate_7d: number | null;
   activation_rate_7d: number | null;
+  signups_ever?: number;
 };
 
 type Finding = {
@@ -117,7 +118,12 @@ function detect(app: Health, week: string): Finding[] {
   }
 
   // 2. People arrive and leave without signing up.
-  if (app.visitors_7d >= MIN_VISITORS_FOR_RATE && (app.signup_rate_7d ?? 0) < SIGNUP_RATE_FLOOR) {
+  // Only for apps that report sign-ups at all (queue.ts, measuresSignups).
+  if (
+    measuresSignups(app) &&
+    app.visitors_7d >= MIN_VISITORS_FOR_RATE &&
+    (app.signup_rate_7d ?? 0) < SIGNUP_RATE_FLOOR
+  ) {
     out.push({
       ...base,
       kind: 'funnel_dropoff',
