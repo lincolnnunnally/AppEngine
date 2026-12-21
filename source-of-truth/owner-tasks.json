@@ -5712,24 +5712,23 @@
       "addedOn": "2026-12-20"
     },
     {
-      "id": "churchconnect-restart-the-shared-database-it-has-not-answered-since-6-05-pm-sund",
-      "title": "Restart the shared database: it has not answered since 6:05 PM Sunday, so church pages, EasyPeazy and customer sites are down",
-      "why": "The Supabase database every app shares (Life Produces Life project) stopped answering at about 6:05 PM Eastern on Sunday Dec 20 and is still not answering on Monday morning. Its own log stops at 6:03 PM; every data request since returns error 522; the connection pooler keeps timing out reaching it. Supabase's dashboard still calls the project healthy and its status page shows no outage, so nothing will fix it on its own. ChurchConnect church pages, EasyPeazy and the AI Website Design customer sites all need it. No agent can restart it: the tools we hold can read logs but have no restart. The V",
+      "id": "churchconnect-restart-the-shared-database-every-app-has-been-down-since-6-pm-eas",
+      "title": "Restart the shared database: every app has been down since 6 PM Eastern Sunday",
+      "why": "The Life Produces Life database that ChurchConnect, Easy Peazy, Commons and the other apps share stopped answering at about 6:00 PM Eastern on Sunday Dec 20 and was still not answering at 6:45 AM Eastern Monday Dec 21. Church pages, sign-ups and Easy Peazy's API fail until it comes back. Supabase's own status says healthy, but every connection to it times out. Claude cannot restart it: that button is only on Supabase's dashboard, behind your sign-in. Nothing is lost by restarting; it takes a minute or two.",
       "steps": [
-        "Before restarting, take a screenshot of the Memory, CPU and Disk IO charts covering Sunday Dec 20 from about 5 to 7 PM Eastern (Observability, Database in the left menu). This also answers your older task about the charts, and the restart may reset what the charts show.",
-        "Open the link (the project's settings). Look for Restart project; Supabase offers a fast database reboot and a full project restart. Choose the full restart. Claude could not confirm the exact button from here, so if it is not on that page, use the dashboard's search for restart.",
-        "Wait about 5 minutes, then tell Claude it is done. Claude will check that the database answers and that church pages load.",
-        "If it is still not answering 10 minutes after the restart, open a support ticket from the dashboard (Support, in the help menu) and say: the database has not answered since Dec 20 23:05 UTC, Postgres logs stop at 23:03, the pooler reports DbHandler connection timeouts, and the REST API answers 522.",
-        "Send Claude the chart screenshots. Whether a bigger database is worth paying for is your call once those are in; nothing was bought or changed."
+        "Open the link and sign in to Supabase. It opens the General settings of the Life Produces Life project.",
+        "Find Restart project (or Fast database reboot) and click it. Confirm.",
+        "Wait two minutes, then open https://www.churchconnect.cloud/api/health. When it says healthy instead of degraded, tell Claude, and Claude will check every app.",
+        "If the restart does not bring it back, take a screenshot of the Memory, CPU and Disk charts on the project's database health page and send it to Claude."
       ],
-      "kind": "other",
-      "priority": "recommended",
+      "kind": "account",
+      "priority": "blocker",
       "status": "open",
       "link": "https://supabase.com/dashboard/project/uqhqulrqcygsmmzdzemx/settings/general",
-      "source": "ChurchConnect incident Dec 20-21: ChurchConnect and AppEngine branch claude/peaceful-mendel-7qcwru",
-      "requestedBy": "Claude (ChurchConnect incident session, Dec 21)",
+      "source": "AppEngine #782 (fleet health), LPL issue #103 session",
+      "requestedBy": "Claude (shared capabilities session)",
       "verifiedOn": "2026-12-21",
-      "verifiedHow": "Checked live on 2026-12-21 up to 11:59 UTC: Supabase postgres_logs have no line after 2026-12-20 23:03:40 UTC; edge_logs show every REST request answering 522 since 00:00 UTC; a REST query with the publishable key returned 522 after 19.8 s at 11:59 UTC; execute_sql fails with 'Connection terminated due to connection timeout'; supavisor logs show 13,350 'DbHandler: Connection failed {:error, :timeo",
+      "verifiedHow": "2026-12-21 11:45 UTC: www.churchconnect.cloud/api/health returned degraded with 'database check failed'; easypeazy-api health returned 500; Commons production logs show 'Failed to connect to database: timeout'; Supabase SQL through the connector failed with connection timeout; Supabase pooler logs show thousands of connection timeouts every hour from 23:00 UTC Dec 20 onward and Postgres logs are e",
       "app": "churchconnect",
       "addedOn": "2026-12-21"
     }
