@@ -5723,7 +5723,7 @@
       ],
       "kind": "account",
       "priority": "blocker",
-      "status": "open",
+      "status": "done",
       "link": "https://supabase.com/dashboard/project/uqhqulrqcygsmmzdzemx/settings/general",
       "source": "AppEngine #782 (fleet health), LPL issue #103 session",
       "requestedBy": "Claude (shared capabilities session)",
