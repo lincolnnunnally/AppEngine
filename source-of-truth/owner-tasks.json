@@ -5710,6 +5710,27 @@
       "verifiedHow": "Ran drawers.py today: 38 solids, 0 overlaps, 5 sheets; no test cut exists and only the owner has the laser and knows his parts",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-20"
+    },
+    {
+      "id": "churchconnect-restart-the-shared-database-every-app-has-been-down-since-6-pm-eas",
+      "title": "Restart the shared database: every app has been down since 6 PM Eastern Sunday",
+      "why": "The Life Produces Life database that ChurchConnect, Easy Peazy, Commons and the other apps share stopped answering at about 6:00 PM Eastern on Sunday Dec 20 and was still not answering at 6:45 AM Eastern Monday Dec 21. Church pages, sign-ups and Easy Peazy's API fail until it comes back. Supabase's own status says healthy, but every connection to it times out. Claude cannot restart it: that button is only on Supabase's dashboard, behind your sign-in. Nothing is lost by restarting; it takes a minute or two.",
+      "steps": [
+        "Open the link and sign in to Supabase. It opens the General settings of the Life Produces Life project.",
+        "Find Restart project (or Fast database reboot) and click it. Confirm.",
+        "Wait two minutes, then open https://www.churchconnect.cloud/api/health. When it says healthy instead of degraded, tell Claude, and Claude will check every app.",
+        "If the restart does not bring it back, take a screenshot of the Memory, CPU and Disk charts on the project's database health page and send it to Claude."
+      ],
+      "kind": "account",
+      "priority": "blocker",
+      "status": "open",
+      "link": "https://supabase.com/dashboard/project/uqhqulrqcygsmmzdzemx/settings/general",
+      "source": "AppEngine #782 (fleet health), LPL issue #103 session",
+      "requestedBy": "Claude (shared capabilities session)",
+      "verifiedOn": "2026-12-21",
+      "verifiedHow": "2026-12-21 11:45 UTC: www.churchconnect.cloud/api/health returned degraded with 'database check failed'; easypeazy-api health returned 500; Commons production logs show 'Failed to connect to database: timeout'; Supabase SQL through the connector failed with connection timeout; Supabase pooler logs show thousands of connection timeouts every hour from 23:00 UTC Dec 20 onward and Postgres logs are e",
+      "app": "churchconnect",
+      "addedOn": "2026-12-21"
     }
   ]
 }
