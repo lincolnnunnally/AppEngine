@@ -176,7 +176,7 @@ function loadApps() {
     }));
 }
 
-async function probe(url) {
+async function probe(url, extraHeaders = {}) {
   const started = Date.now();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -184,10 +184,15 @@ async function probe(url) {
     const response = await fetch(url, {
       redirect: 'follow',
       signal: controller.signal,
-      headers: { 'user-agent': 'appengine-fleet-health' },
+      headers: { 'user-agent': 'appengine-fleet-health', ...extraHeaders },
     });
     const body = await response.text();
+    let json = null;
+    if ((response.headers.get('content-type') ?? '').includes('json')) {
+      try { json = JSON.parse(body); } catch { /* not JSON after all */ }
+    }
     return {
+      json,
       status: response.status,
       ms: Date.now() - started,
       contentType: response.headers.get('content-type') ?? '',
@@ -213,15 +218,51 @@ async function probe(url) {
 
 // Apps marked `dataless` have no server of their own — the browser calls the shared
 // LPL Supabase directly. Their data layer is therefore one shared dependency, and one
-// probe settles it for all of them. An unauthenticated GET returns 401, which is not a
-// failure: it proves PostgREST is answering. Only a non-answer means the data layer is
-// down. The URL is public by construction (it ships in every frontend bundle), so this
-// needs no secret and is safe from a public repo.
+// probe settles it for all of them — and it is behind most of the other apps too.
+//
+// The probe must make POSTGRES answer, not just the gateway. Until 2026-12-21 it sent
+// GET /rest/v1/ with no key; Supabase's gateway answers that 401 itself, in 0.2 s,
+// without touching the database. So on 2026-12-20 Postgres stopped answering at 23:05
+// UTC, every real query returned 522 for 12 hours, and this probe said "up" the whole
+// time: the issue listed six separately broken apps and never named the one cause.
+//
+// Now it reads one row through PostgREST with the publishable key. That key ships in
+// every frontend bundle and is already committed (src/lib/engine/app-backend-deploy.ts),
+// so this still needs no secret. Any answer FROM Postgres proves it is up: rows, an
+// empty list (RLS), or a permission error carrying a Postgres/PostgREST code. A 5xx,
+// a 522 or no answer means it is not.
 const SUPABASE_REST = 'https://uqhqulrqcygsmmzdzemx.supabase.co/rest/v1/';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_7XktmGTAP0Ka52rhchT5mQ_xYXPs7e-';
+const SUPABASE_PROJECT = 'https://supabase.com/dashboard/project/uqhqulrqcygsmmzdzemx';
+const SHARED_DATA_PROBE = `${SUPABASE_REST}lpl_app_registry?select=app_slug&limit=1`;
 
 async function probeSharedData() {
-  const result = await probe(SUPABASE_REST);
-  return { up: result.status > 0 && result.status < 500, result };
+  const result = await probe(SHARED_DATA_PROBE, { apikey: SUPABASE_PUBLISHABLE_KEY });
+  const fromPostgres = Array.isArray(result.json)
+    || (result.json && typeof result.json.code === 'string'); // e.g. 42501, PGRST116
+  if (result.status >= 200 && result.status < 300 && fromPostgres) return { up: true, result };
+  if (result.status >= 400 && result.status < 500 && fromPostgres) return { up: true, result };
+  if (result.status >= 400 && result.status < 500) {
+    // The gateway refused the request itself (a rotated key, say). That proves
+    // nothing about Postgres either way: say so, do not call it up or down.
+    return { up: null, result };
+  }
+  return { up: false, result };
+}
+
+// An app can answer 200 and still say, in its own words, that its database is
+// gone: ChurchConnect's /api/health returns 200 with "database": "error: ...".
+// Read what the health body says, not just its status code.
+function healthBodyProblem(json) {
+  if (!json || typeof json !== 'object') return null;
+  const database = typeof json.database === 'string' ? json.database : '';
+  if (/^error|unreachable|failed/i.test(database)) return `API reports its database: ${database}`;
+  if (json.database && typeof json.database === 'object' && json.database.ok === false) {
+    return `API reports its database is not ok${json.database.detail ? `: ${json.database.detail}` : ''}`;
+  }
+  const status = typeof json.status === 'string' ? json.status.toLowerCase() : '';
+  if (['unhealthy', 'down', 'error'].includes(status)) return `API reports status "${json.status}"`;
+  return null;
 }
 
 function judge(root, api, shared, apiPath) {
@@ -253,11 +294,14 @@ function judge(root, api, shared, apiPath) {
       problems.push(`API path returned HTML (${api.status}), not data — the /api rewrite is not wired and the SPA catch-all is swallowing it`);
     } else if (api.status >= 400) {
       problems.push(`API returned ${api.status}`);
+    } else {
+      const said = healthBodyProblem(api.json);
+      if (said) problems.push(said);
     }
   }
 
   // Shared-Supabase apps: their data layer is that one dependency.
-  if (shared && !shared.up) {
+  if (shared && shared.up === false) {
     problems.push(`the shared LPL Supabase is not answering (${shared.result.status || shared.result.error}) — every browser-direct app is down with it`);
   }
 
@@ -271,6 +315,8 @@ function judge(root, api, shared, apiPath) {
 
 const apps = loadApps();
 const shared = await probeSharedData();
+const sharedDown = shared.up === false;
+const sharedWhy = shared.result.status ? `HTTP ${shared.result.status} after ${shared.result.ms}ms` : shared.result.error;
 const credentials = await probeCredentials();
 const brokenCredentials = credentials.filter((c) => c.state === 'broken');
 const results = [];
@@ -295,7 +341,7 @@ const unverified = results.filter((r) => r.state === 'unverified');
 const healthy = results.filter((r) => r.state === 'healthy');
 
 if (AS_JSON) {
-  console.log(JSON.stringify({ checkedAt: new Date().toISOString(), results, credentials }, null, 2));
+  console.log(JSON.stringify({ checkedAt: new Date().toISOString(), shared: { up: shared.up, why: sharedWhy }, results, credentials }, null, 2));
 } else {
   console.log(`\nFleet health — ${results.length} apps\n`);
   for (const r of results) {
@@ -307,6 +353,8 @@ if (AS_JSON) {
     for (const p of r.problems) console.log(`         ${p}`);
   }
   console.log(`\n  ${healthy.length} healthy · ${degraded.length} degraded · ${down.length} down · ${unverified.length} unverified`);
+  console.log(`\nShared LPL database (a real query through PostgREST): ${
+    shared.up === true ? 'answering' : shared.up === false ? `NOT ANSWERING (${sharedWhy})` : `not proven (${sharedWhy})`}`);
   console.log(`\nCredentials — set is not the same as works\n`);
   for (const c of credentials) {
     const mark = { ok: ' ok ', broken: 'FAIL', unknown: '  ? ' }[c.state];
@@ -327,6 +375,18 @@ function body() {
     `**${down.length} down** · ${degraded.length} degraded · ${healthy.length} healthy · ${unverified.length} unverified`,
     '',
   ];
+  if (sharedDown) {
+    // One cause first. On 2026-12-20 this issue listed six broken apps for 12 hours
+    // and never said they were all the same database.
+    lines.push('## Likely one cause: the shared LPL database is not answering');
+    lines.push(`A real query to the shared Supabase (\`lpl_app_registry\`, one row) failed: ${sharedWhy}.`);
+    lines.push('Every app that keeps its data there is affected, so the apps below are probably one problem, not several.');
+    lines.push('');
+    lines.push(`- Check it: ${SUPABASE_PROJECT} — project status, Postgres logs, Database → Reports (memory, CPU, disk I/O).`);
+    lines.push('- If Postgres logs have stopped and queries time out, a **Restart** (Project Settings → General) is the usual fix. Restarting is the project owner\'s step.');
+    lines.push('- Fix the database before changing any app: app-side changes will not bring it back.');
+    lines.push('');
+  }
   for (const r of [...down, ...degraded]) {
     lines.push(`### ${r.name}`);
     lines.push(`${r.url} — root \`${r.root.status}\`${r.api ? `, API \`${r.api.status}\` (${r.api.contentType.split(';')[0] || 'no content-type'})` : ''}`);
@@ -347,6 +407,12 @@ function body() {
   lines.push('');
   lines.push('This issue is opened, edited and closed automatically. It does not need triage comments — fix the apps and it closes itself on the next run.');
   return lines.join('\n');
+}
+
+function issueTitle() {
+  return sharedDown
+    ? `${ISSUE_TITLE} (${down.length}) — shared database not answering`
+    : `${ISSUE_TITLE} (${down.length})`;
 }
 
 function gh(args, input, stderr = 'inherit') {
@@ -377,13 +443,13 @@ if (APPLY) {
   );
   const openIssue = existing[0]?.number;
 
-  if (down.length || degraded.length || brokenCredentials.length) {
+  if (down.length || degraded.length || brokenCredentials.length || sharedDown) {
     if (openIssue) {
-      gh(['issue', 'edit', String(openIssue), '--repo', SLUG, '--body-file', '-'], body());
+      gh(['issue', 'edit', String(openIssue), '--repo', SLUG, '--title', issueTitle(), '--body-file', '-'], body());
       console.log(`\nUpdated issue #${openIssue}`);
     } else {
       const url = gh(['issue', 'create', '--repo', SLUG,
-                      '--title', `${ISSUE_TITLE} (${down.length})`,
+                      '--title', issueTitle(),
                       '--label', ISSUE_LABEL, '--body-file', '-'], body());
       console.log(`\nOpened ${url}`);
     }
