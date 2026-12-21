@@ -9,6 +9,7 @@
 // Anything else is rejected. No raw IP or user-agent string is ever persisted.
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
+import { isCrawler } from './crawler.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -179,6 +180,9 @@ Deno.serve(async (req: Request) => {
 
   const incoming = Array.isArray(body.events) ? body.events.slice(0, MAX_EVENTS_PER_REQUEST) : [];
   if (incoming.length === 0) return new Response(null, { status: 204, headers: cors });
+
+  // A crawler is not a visitor (crawler.ts): acknowledged, not stored.
+  if (isCrawler(req.headers.get('user-agent'))) return new Response(null, { status: 204, headers: cors });
 
   // Geo comes from the edge headers. The IP itself is never read or stored.
   const country =
