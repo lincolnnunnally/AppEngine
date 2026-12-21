@@ -5743,7 +5743,7 @@
       ],
       "kind": "money",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": "https://supabase.com/dashboard/org/yptkdyrkkqddmnsgjscu/billing",
       "source": "AppEngine #784 incident",
       "requestedBy": "Claude (ChurchConnect incident session, Dec 21)",
