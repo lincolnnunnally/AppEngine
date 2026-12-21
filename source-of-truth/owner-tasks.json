@@ -5731,6 +5731,26 @@
       "verifiedHow": "2026-12-21 11:45 UTC: www.churchconnect.cloud/api/health returned degraded with 'database check failed'; easypeazy-api health returned 500; Commons production logs show 'Failed to connect to database: timeout'; Supabase SQL through the connector failed with connection timeout; Supabase pooler logs show thousands of connection timeouts every hour from 23:00 UTC Dec 20 onward and Postgres logs are e",
       "app": "churchconnect",
       "addedOn": "2026-12-21"
+    },
+    {
+      "id": "churchconnect-decide-turn-off-supabase-s-spend-cap-so-a-small-overage-can-t-shut",
+      "title": "Decide: turn off Supabase's spend cap so a small overage can't shut every app off",
+      "why": "The Supabase plan is Pro with the spend cap on, and the grace period ended Nov 26. With the cap on, going over any included amount again lets Supabase restrict every project with no new warning: answering 402, read-only, or paused. Only one line on the usage page is over: disk size, 7,080 GB-hours this cycle, about 10 GB on average against 8 GB included, worth about 25 cents a month. Egress is at 216.7 of 250 GB (87%) with one day left in the cycle. With the cap off, Supabase bills overages instead of restricting, and there is no ceiling. That is a money decision, so it is yours. Separately, t",
+      "steps": [
+        "On supabase.com, open the Realize Org organization, then Billing, then Cost Control (the usage page's 'Disable spend cap' button goes to the same place).",
+        "If you agree, turn the spend cap off. If not, leave it on and tell Claude; Claude will then work on getting disk and egress under the included amounts.",
+        "Either way, tell Claude what you chose."
+      ],
+      "kind": "money",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://supabase.com/dashboard/org/yptkdyrkkqddmnsgjscu/billing",
+      "source": "AppEngine #784 incident",
+      "requestedBy": "Claude (ChurchConnect incident session, Dec 21)",
+      "verifiedOn": "2026-12-21",
+      "verifiedHow": "Lincoln's screenshots of the Supabase usage page on 2026-12-21: Pro Plan, cycle 22 Nov to 22 Dec, 'grace period ended 26 Nov', Disk Size 7,080 GB-Hrs, Egress 216.713/250 GB, Small compute 708 hours. Supabase docs (billing FAQ, disk size) checked the same day: 8 GB disk included, overage $0.000171 per GB-Hr, restrictions answer 402 or switch to read-only or pause, and disabling the spend cap lifts ",
+      "app": "churchconnect",
+      "addedOn": "2026-12-21"
     }
   ]
 }
