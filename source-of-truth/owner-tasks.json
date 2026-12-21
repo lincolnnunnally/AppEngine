@@ -5662,7 +5662,7 @@
       ],
       "kind": "credential",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": "https://github.com/settings/personal-access-tokens/new",
       "source": "AppEngine #683 Growth Loop repair",
       "requestedBy": "Claude (AppEngine #683 session)",
