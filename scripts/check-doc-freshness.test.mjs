@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { assess, findLastVerified, report } from './check-doc-freshness.mjs';
+import { assess, findLastVerified, report, assessNote, inboxReport } from './check-doc-freshness.mjs';
 
 const entry = { repo: 'o/r', path: 'X.md', maxAgeDays: 30, why: 'test' };
 
@@ -41,4 +41,15 @@ test('an unreadable doc says the token is the cause, and only then', () => {
   assert.match(unreadable, /FLEET_READ_TOKEN/);
   const stale = report([{ entry, state: { ok: false, problem: 'has no "Last verified" date' } }], '2026-12-19');
   assert.doesNotMatch(stale, /FLEET_READ_TOKEN/);
+});
+
+test('an inbox note is reported when it has no status or has been open too long', () => {
+  const inbox = { repo: 'o/r', path: 'knowledge/inbox', maxOpenDays: 7 };
+  const check = (text) => assessNote(inbox, '2026-12-10-topic.md', text, '2026-12-22');
+  assert.equal(check('**Status:** filed'), null);
+  assert.equal(check('Status: open'), 'open for 12 days (allowed 7)');
+  assert.equal(assessNote(inbox, '2026-12-20-topic.md', 'Status: open', '2026-12-22'), null);
+  assert.match(check('We talked about the status of things'), /has no "Status/);
+  assert.match(inboxReport([{ inbox, name: 'a.md', problem: 'open for 12 days (allowed 7)' }]), /knowledge\/inbox\/a\.md`: open for 12 days/);
+  assert.match(inboxReport([{ inbox, name: 'a.md', problem: null }]), /nothing waiting too long/);
 });
