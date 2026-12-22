@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -58,4 +60,41 @@ test('refuses to write private decisions into this public repo', () => {
     () => execFileSync('node', [path.join(root, 'scripts/decision-index.mjs'), '--out', path.join(root, 'x'), root], { stdio: 'pipe' }),
     /public repo/,
   );
+});
+
+test('something still waiting for his decision is not listed', () => {
+  assert.equal(decisionsIn('Status: DRAFT — owner decision required. Written 2026-07-03 after the audit.').length, 0);
+  assert.equal(decisionsIn('Terms page (drafts for Lincoln\'s approval), Lincoln, 2026-11-11').length, 0);
+  assert.equal(decisionsIn('A separate product (owner decision 2026-07-03). *(Details proposed for owner approval.)*').length, 1);
+  assert.equal(decisionsIn("What needs the owner's attention on orders (owner, 2026-12-11).").length, 1);
+});
+
+test('end to end: finds a rulings page, drops withdrawn pages, and refuses a run that would lose repos', () => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const dir = mkdtempSync(path.join(tmpdir(), 'decision-index-'));
+  const repo = (name, file, text) => {
+    const at = path.join(dir, name);
+    if (!existsSync(at)) {
+      mkdirSync(at);
+      execFileSync('git', ['-C', at, 'init', '-q', '-b', 'main']);
+      execFileSync('git', ['-C', at, 'remote', 'add', 'origin', `https://github.com/o/${name}.git`]);
+    }
+    writeFileSync(path.join(at, file), text);
+    execFileSync('git', ['-C', at, 'add', '-A']);
+    execFileSync('git', ['-C', at, '-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'x']);
+    execFileSync('git', ['-C', at, 'update-ref', 'refs/remotes/origin/main', 'HEAD']);
+    return at;
+  };
+  const out = path.join(dir, 'out');
+  const run = (...repos) => execFileSync('node', [path.join(root, 'scripts/decision-index.mjs'), '--out', out, ...repos], { stdio: 'pipe', encoding: 'utf8' });
+
+  const a = repo('a', 'owner-rulings.md', '## 2026-11-05 — Remembered wood coasters are $5 each\n\nNot $7.\n');
+  const b = repo('b', 'x.md', 'Pro is $49 a month (owner, 2026-12-04).\n');
+  run(a, b);
+  assert.match(readFileSync(path.join(out, 'a.md'), 'utf8'), /coasters are \$5 each/);
+  assert.throws(() => run(a), /b\.md came from repos missing/);
+  repo('b', 'x.md', 'Withdrawn.\n');
+  run(a, b);
+  assert.equal(existsSync(path.join(out, 'b.md')), false);
+  assert.equal(existsSync(path.join(out, 'a.md')), true);
 });

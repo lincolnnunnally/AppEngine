@@ -50,6 +50,9 @@ test('an inbox note is reported when it has no status or has been open too long'
   assert.equal(check('Status: open'), 'open for 12 days (allowed 7)');
   assert.equal(assessNote(inbox, '2026-12-20-topic.md', 'Status: open', '2026-12-22'), null);
   assert.match(check('We talked about the status of things'), /has no "Status/);
-  assert.match(inboxReport([{ inbox, name: 'a.md', problem: 'open for 12 days (allowed 7)' }]), /knowledge\/inbox\/a\.md`: open for 12 days/);
+  const late = [{ inbox, name: 'a.md', problem: 'open for 12 days (allowed 7)' }];
+  assert.match(inboxReport(late), /1 to look at/);
+  assert.doesNotMatch(inboxReport(late), /a\.md/, 'note names are private and this report is posted publicly');
+  assert.match(inboxReport(late, { details: true }), /knowledge\/inbox\/a\.md`: open for 12 days/);
   assert.match(inboxReport([{ inbox, name: 'a.md', problem: null }]), /nothing waiting too long/);
 });
