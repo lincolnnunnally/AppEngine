@@ -152,7 +152,8 @@ function describeRepo(dir) {
 
 const DOC = /\.mdx?$/i;
 const RULINGS = /owner-rulings\.md$/;
-const SKIP = /(?:^|\/)(?:node_modules|dist|build|vendor|archive|knowledge\/decisions)\/|(?:^|\/)(?:tests?|__tests__)\/|\.(?:test|spec)\.|(?:^|\/)test_|\.min\./i;
+// The last entry is this script: its comments show how a decision is written, and are not decisions.
+const SKIP = /(?:^|\/)(?:node_modules|dist|build|vendor|archive|knowledge\/decisions)\/|(?:^|\/)(?:tests?|__tests__)\/|\.(?:test|spec)\.|(?:^|\/)test_|\.min\.|scripts\/decision-index\./i;
 
 function readRepo(repo) {
   const ref = `origin/${repo.branch}`;
