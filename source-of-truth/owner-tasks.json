@@ -5785,6 +5785,32 @@
       "verifiedHow": "Read accept_job and maker sign-up in makers_router.py on main 2026-12-22; the live database gives new maker profiles status active by default; 4 maker accounts exist",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-22"
+    },
+    {
+      "id": "churchconnect-approve-the-outreach-wording-that-stops-offering-your-help",
+      "title": "Approve the outreach wording that stops offering your help",
+      "why": "The note you get when a church signs up from an outreach email still suggests you offer to help set up their first event, and eleven lines in our outreach letters still promise a person's help. The new wording is ready. Those files are locked, so only your own comment can release them.",
+      "steps": [
+        "Tap Read it here to see the old and new wording.",
+        "In a browser signed in to GitHub as lincolnnunnally, go to github.com/lincolnnunnally/ChurchConnect/pull/900",
+        "Scroll to the comment box at the bottom and paste exactly this, with nothing before or after it: Authorize outreach 8ecaece9b4c2254935c142a22143b57210f0b555",
+        "Press Comment. That is all; an agent finishes it and puts it live."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": null,
+      "doc": {
+        "title": "The old and new wording",
+        "text": "# What changes\n\nWording only. Nothing about who gets an email, when, or how many.\n\n## The note you get when a church signs up from an outreach email\n\n- Now: \"A short welcome and an offer to help set up their first event is a good next step.\"\n- New: \"They get a welcome email with their first steps. There is nothing you need to do.\"\n\n## The outreach letters to churches\n\n- \"I'll help you bring your member list over\" becomes \"You can bring your member list in yourself from a spreadsheet.\"\n- \"Will someone help us get started?\" is now answered \"Yes. Your welcome email gives you three first steps, each with a link, and you can bring your member list in from a spreadsheet.\"\n- \"Reply and I'll set up your next event with you\" becomes \"Put your next event in and see it work in a few minutes.\"\n- \"I'll walk your office through it myself\" becomes \"Your office can try it at its own pace.\"\n- \"A real person (me) to help you set it up\" becomes \"You can set it up yourself in a few minutes.\"\n- \"I'll help you set up your first event\" becomes \"You can put your first event in yourself in a few minutes.\"\n- \"A real person helps you set up your first event\" becomes \"Your first event takes a few minutes.\"\n- \"A real person helps you set up your first one\" becomes \"Your first one takes a few minutes.\"\n- \"I'm glad to answer questions or help your team get started\" becomes \"Your team can start on its own, with three short first steps.\"\n- About changing websites, \"A real person helps you set it up, start to finish\" becomes \"You pick a look, and your church's details are filled in for you.\"\n- About already having a website, \"A real person helps you set up the new one\" becomes \"It stays up until you're ready to switch.\"",
+        "from": "ChurchConnect PR #900"
+      },
+      "source": "ChurchConnect PR #900",
+      "requestedBy": "Claude (ChurchConnect session)",
+      "verifiedOn": "2026-12-22",
+      "verifiedHow": "2026-12-22: PR 900 is open at that exact revision, automated review found nothing, and the only failing check is the owner lock, whose workflow asks for this exact comment from lincolnnunnally. Wording only; no sending rule changes.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-22"
     }
   ]
 }
