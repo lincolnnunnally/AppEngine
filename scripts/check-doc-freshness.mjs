@@ -8,10 +8,11 @@
 // (the first "Last verified" date in the file counts). This reports every doc whose date is older than its
 // allowance, or that has no such date, or that could not be read.
 //
-//   node scripts/check-doc-freshness.mjs [--today YYYY-MM-DD] [--report file.md]
+//   node scripts/check-doc-freshness.mjs [--details] [--today YYYY-MM-DD] [--report file.md]
 //
 // It also reads each folder under "inboxes" (LPL knowledge/inbox). A note there is captured, not finished: it
-// must say "Status: open" or "Status: filed", and an open one older than maxOpenDays is reported.
+// must say "Status: open" or "Status: filed", and an open one older than maxOpenDays is counted. The weekly
+// check posts this report in a public issue and the notes are private, so names appear only with --details.
 //
 // Docs in this repo are read from the working tree; docs in other repos from GitHub (`gh api`, main
 // branch), so a token that can read them is needed. Exit 1 when anything needs attention.
@@ -87,7 +88,7 @@ export function assessNote(inbox, name, text, today) {
 }
 
 /** notes: [{ inbox, name, problem }]; name null when the folder itself could not be read. */
-export function inboxReport(notes) {
+export function inboxReport(notes, { details = false } = {}) {
   const late = notes.filter((n) => n.problem);
   const lines = [`## Knowledge inbox: ${late.length ? `${late.length} to look at` : 'nothing waiting too long'}`];
   if (late.length) {
@@ -96,7 +97,9 @@ export function inboxReport(notes) {
       'File each note: put it in the document or issue that owns the topic, link that from the note, and set',
       '"Status: filed". An idea stays an idea; filing it does not approve it.',
       '',
-      ...late.map((n) => `- ${n.inbox.repo} \`${n.inbox.path}${n.name ? `/${n.name}` : ''}\`: ${n.problem}`),
+      ...(!details
+        ? ['Which ones: run `npm run docs:freshness -- --details` where `gh` can read the private repo. Do not paste that here.']
+        : late.map((n) => `- ${n.inbox.repo} \`${n.inbox.path}${n.name ? `/${n.name}` : ''}\`: ${n.problem}`)),
     );
   }
   return lines.join('\n');
@@ -147,7 +150,7 @@ function main(argv) {
   const { docs, inboxes = [] } = JSON.parse(readFileSync(path.join(ROOT, 'source-of-truth', 'living-docs.json'), 'utf8'));
   const results = docs.map((entry) => ({ entry, state: assess(entry, readDoc(entry), today) }));
   const notes = inboxes.flatMap((inbox) => readInbox(inbox, today));
-  const text = `${report(results, today)}\n\n${inboxReport(notes)}`;
+  const text = `${report(results, today)}\n\n${inboxReport(notes, { details: argv.includes('--details') })}`;
   console.log(text);
   if (opt('--report')) writeFileSync(opt('--report'), `${text}\n`);
   return results.every((r) => r.state.ok) && notes.every((n) => !n.problem) ? 0 : 1;
