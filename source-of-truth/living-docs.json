@@ -18,6 +18,20 @@
       "path": "_SOURCE_OF_TRUTH/01_ECOSYSTEM_MAP.md",
       "maxAgeDays": 90,
       "why": "Every app's purpose, plus its build-reality table (repo, URL, tables)"
+    },
+    {
+      "repo": "lincolnnunnally/life-produces-life-source-of-truth",
+      "path": "knowledge/decisions/README.md",
+      "maxAgeDays": 10,
+      "why": "Lookup of Lincoln's dated decisions; regenerate it with npm run decisions:index"
+    }
+  ],
+  "inboxes": [
+    {
+      "repo": "lincolnnunnally/life-produces-life-source-of-truth",
+      "path": "knowledge/inbox",
+      "maxOpenDays": 7,
+      "why": "Captured notes waiting to be filed in the document or issue that owns the topic"
     }
   ]
 }

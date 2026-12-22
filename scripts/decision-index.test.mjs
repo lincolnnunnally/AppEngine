@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+import { decisionDate, decisionsIn, dedupe, page } from './decision-index.mjs';
+
+test('knows the ways a decision is dated in our files', () => {
+  assert.equal(decisionDate('7. **Finish means live** (owner, 2026-12-07).'), '2026-12-07');
+  assert.equal(decisionDate('**Price (owner decision, 2026-11-17): $9/month**'), '2026-11-17');
+  assert.equal(decisionDate('focus the team (Lincoln-approved 2026-12-13)'), '2026-12-13');
+  assert.equal(decisionDate('- **2026-12-21 — owner clarification:** one goal'), '2026-12-21');
+});
+
+test('a date near the word owner is not a decision by itself', () => {
+  assert.equal(decisionDate('| owner-task queue | 2026-12-07 |'), null);
+  assert.equal(decisionDate('Last verified 2026-12-19'), null);
+  assert.equal(decisionDate('the site owner page changed. Checked 2026-12-19'), null);
+});
+
+test('the shared rules copied into every repo are not listed again', () => {
+  const text = [
+    '<!-- LPL-SHARED-AGENT-RULES:START -->',
+    '7. Finish means live; leave nothing open (owner, 2026-12-07). Work is not done at a draft.',
+    '<!-- LPL-SHARED-AGENT-RULES:END -->',
+    'Judge every customer screen by the job the person is doing (owner, 2026-11-06)',
+  ].join('\n');
+  assert.deepEqual(decisionsIn(text).map((d) => [d.date, d.line]), [['2026-11-06', 4]]);
+});
+
+test('reads the whole sentence from comments and docstrings, and stops at the code', () => {
+  const ts = '// The seal keeps the\n// old wording (owner, 2026-10-24: "leave it").\nconst secret = 1;';
+  assert.equal(decisionsIn(ts, { code: true })[0].text, 'The seal keeps the old wording (owner, 2026-10-24: "leave it").');
+  const py = 'def send():\n    """Greet the person by first name\n    (owner, 2026-12-16: make it personal)."""\n    return token';
+  assert.equal(decisionsIn(py, { code: true })[0].text, 'Greet the person by first name (owner, 2026-12-16: make it personal).');
+});
+
+test('a rulings heading counts without the word owner; elsewhere it does not', () => {
+  const text = '## 2026-11-05 — Remembered wood coasters are $5 each\n\nNot $7.';
+  assert.equal(decisionsIn(text, { rulings: true }).length, 1);
+  assert.equal(decisionsIn(text).length, 0);
+});
+
+test('the same decision twice in one repo is listed once', () => {
+  const a = { date: '2026-12-07', text: 'Finish means **live**' };
+  assert.equal(dedupe([a, { ...a, text: 'Finish means live' }, { ...a, date: '2026-12-08' }]).length, 2);
+});
+
+test('a page links each line to its home', () => {
+  const text = page({ full: 'o/r', name: 'r', branch: 'main' }, [{ date: '2026-12-07', text: 'x', file: 'docs/a b.md', line: 3, code: false }]);
+  assert.match(text, /https:\/\/github\.com\/o\/r\/blob\/main\/docs\/a%20b\.md#L3/);
+});
+
+test('refuses to write private decisions into this public repo', () => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  assert.throws(
+    () => execFileSync('node', [path.join(root, 'scripts/decision-index.mjs'), '--out', path.join(root, 'x'), root], { stdio: 'pipe' }),
+    /public repo/,
+  );
+});
