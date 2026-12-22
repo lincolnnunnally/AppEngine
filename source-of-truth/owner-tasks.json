@@ -5748,6 +5748,43 @@
       "verifiedHow": "Lincoln's screenshots of the Supabase usage page on 2026-12-21: Pro Plan, cycle 22 Nov to 22 Dec, 'grace period ended 26 Nov', Disk Size 7,080 GB-Hrs, Egress 216.713/250 GB, Small compute 708 hours. Supabase docs (billing FAQ, disk size) checked the same day: 8 GB disk included, overage $0.000171 per GB-Hr, restrictions answer 402 or switch to read-only or pause, and disabling the spend cap lifts ",
       "app": "churchconnect",
       "addedOn": "2026-12-21"
+    },
+    {
+      "id": "laser-engrave-market-laser-home-page-should-products-come-before-the-business-of",
+      "title": "Laser home page: should products come before the business offers?",
+      "why": "Today a phone visitor scrolls past the bank and business offers before the first product (about 2,760 px down, versus 1,510 with the change). You picked the current layout from pictures on Dec 19, so it stays until you say so. The before and after picture is in the Claude chat from Dec 22.",
+      "steps": [
+        "Open the home page on your phone and scroll to 'Pieces people order most'.",
+        "Tell Claude 'products first' or 'leave it'."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://laser.engrave.market/",
+      "source": "LaserEngraving PR #320",
+      "requestedBy": "Claude (Laser Engrave session)",
+      "verifiedOn": "2026-12-22",
+      "verifiedHow": "Measured the current and proposed home pages in a browser at phone and computer size on 2026-12-22; read PR #314 for the earlier choice",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-22"
+    },
+    {
+      "id": "laser-engrave-market-should-new-makers-need-your-ok-before-they-can-take-a-job",
+      "title": "Should new makers need your OK before they can take a job?",
+      "why": "Anyone can sign up under Sell your work and accept a paid order right away, and then sees that customer's name and address. Claude closed the part where they could see every customer without accepting. Claude's advice: yes, you approve each maker first.",
+      "steps": [
+        "Tell Claude 'approve makers first' or 'keep it open'."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://laser.engrave.market/",
+      "source": "LaserEngraving PR #323",
+      "requestedBy": "Claude (Laser Engrave session)",
+      "verifiedOn": "2026-12-22",
+      "verifiedHow": "Read accept_job and maker sign-up in makers_router.py on main 2026-12-22; the live database gives new maker profiles status active by default; 4 maker accounts exist",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-22"
     }
   ]
 }
