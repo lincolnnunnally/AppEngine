@@ -121,7 +121,8 @@ publishes or measures video or social posts.
 
 - Snip.show is the editorial brain: it finds complete thoughts in long recordings and keeps each reel
   faithful to what was said (snip-landing `src/lib/ai.ts`, `src/lib/reel-guard.ts`, `src/lib/platforms.ts`).
-- **The one publisher is ChurchConnect's**: `meta_connect.py`, `youtube_connect.py`, `run_due_scheduled_posts()`
+- **Moving (owner, 2026-12-22): social posting becomes its own shared service, the Social Publisher, that no app controls** (`social-publisher.md`). Until its step 4 is done, ChurchConnect's publisher below still sends the live posts.
+- **The one publisher today is ChurchConnect's**: `meta_connect.py`, `youtube_connect.py`, `run_due_scheduled_posts()`
   and `cc_social_media_connections` / `cc_social_media_posts`. It is already multi-tenant. Other apps call it.
   New platforms are added there as providers (Blotato first, pending the owner), not as a second service.
 - **Every app already has its own channels** (ChurchConnect `library_share.py` `APPS`, #880/#881). To post for

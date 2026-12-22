@@ -108,7 +108,9 @@ This extends `ai-runtime-standard.md` (rule 5 limits, rule 6 logs) to image, vid
 
 ## 5. Publishing as one shared service
 
-**Home: ChurchConnect's publisher.** It is already multi-tenant: by church, or by
+**Moving (owner, 2026-12-22): social posting becomes its own shared service, the Social Publisher, that no app controls** (`social-publisher.md`). Until its step 4 is done, ChurchConnect's publisher below still sends the live posts.
+
+**Home today: ChurchConnect's publisher.** It is already multi-tenant: by church, or by
 `platform:<owner>` for company channels. It already has OAuth, tokens, a post table and an hourly
 runner. Other apps call it; they do not get their own copy. The shape:
 
