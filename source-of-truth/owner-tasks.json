@@ -3053,7 +3053,7 @@
       "why": "A Vidalia neighbor registered on Plenty and asked five times for food delivered to her home. Vidalia Plenty has no food yet, and nobody has answered her. She chose to be reached in person; her phone is on the request.",
       "steps": [
         "Open the pickup desk (link below) and find Ruby Davis, 301 Peachtree St, Vidalia.",
-        "Call or text her. Tell her Plenty is not giving out food yet and point her to food she can get now: God's Store House, 300 McIntosh St, Vidalia, (912) 538-1730, Mon-Fri 9-4; or dial 211 for other Toombs County pantries.",
+        "Call or text her. Tell her Plenty is not giving out food yet and point her to food she can get now: His Works Ministry food bank, 120 E Liberty Ave, Lyons, (912) 388-8043, Mon-Wed 10-2; the full list of pantries open now is at plenty.unitedundergod.org/around; or dial 211. (Not God's Store House: its building was empty and for sale on Sep 10.)",
         "Back in Claude, say she was reached and Claude will close her five requests so the reminders stop."
       ],
       "kind": "other",
@@ -3062,8 +3062,8 @@
       "link": "https://plenty.unitedundergod.org/run/pickups",
       "source": "Plenty chat 2026-12-01 (no PR)",
       "requestedBy": "Claude (Plenty session)",
-      "verifiedOn": "2026-12-21",
-      "verifiedHow": "2026-12-21: plenty_pickups still has the 5 requests from 2026-11-29, all needs_scheduling, no new ones since Dec 18; plenty_inventory 0 rows.",
+      "verifiedOn": "2026-12-22",
+      "verifiedHow": "2026-12-22: still needed, no reply recorded; plenty_pickups still has her 5 requests from 2026-11-29, needs_scheduling (checked 2026-12-21). Pantry in the step checked live today on plenty.unitedundergod.org/around (His Works, Mon-Wed 10-2). God's Store House removed: Plenty field notes say its building was empty and for sale on 2026-09-10.",
       "app": "plenty",
       "addedOn": "2026-12-01"
     },
@@ -3077,12 +3077,12 @@
       ],
       "kind": "decision",
       "priority": "blocker",
-      "status": "open",
+      "status": "done",
       "link": "https://plenty.unitedundergod.org/need-food",
       "source": "Plenty chat 2026-12-01 (no PR)",
       "requestedBy": "Claude (Plenty session)",
-      "verifiedOn": "2026-12-21",
-      "verifiedHow": "2026-12-21 live: plenty.unitedundergod.org/need-food still titled 'Free Groceries in Vidalia, GA — No Income Test' and offers delivery; plenty_inventory 0 rows.",
+      "verifiedOn": "2026-12-22",
+      "verifiedHow": "2026-12-22: Lincoln answered 'plenty is not giving out food at this time.' Done in plenty#12 (live, deploy dpl_FUm76cpYn1unGimg1MzwHn8Yne8R): / and /need-food now say 'Plenty is not giving out food yet', link to /around and 211, no 'No Income Test' or delivery form; recorded in LPL 14_PLENTY__SOURCE_OF_TRUTH.md (#106).",
       "app": "plenty",
       "addedOn": "2026-12-01"
     },
