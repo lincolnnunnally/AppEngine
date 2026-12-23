@@ -29,29 +29,34 @@ export async function connectAction(formData: FormData): Promise<void> {
   redirect(r.data.oauth_url);
 }
 
-export async function assignAction(formData: FormData): Promise<void> {
-  if (!(await canAccessEngineOwner())) return;
-  const id = field(formData, "channel_id");
-  await ownerCall("POST", `channels/${encodeURIComponent(id)}/assign`, { brand_slug: field(formData, "brand_slug") || null }, await who());
+/** Run an owner change and come back to the page saying what happened, including when it was refused. */
+async function change(path: string, body: Record<string, unknown>, success: string): Promise<never> {
+  const r = await ownerCall<{ cancelled?: number }>("POST", path, body, await who());
   revalidatePath("/social");
+  const cancelled = r.ok && r.data?.cancelled ? ` ${r.data.cancelled} scheduled post(s) for the old brand were cancelled.` : "";
+  redirect(`/social?notice=${encodeURIComponent(r.ok ? success + cancelled : r.message)}`);
+}
+
+export async function assignAction(formData: FormData): Promise<void> {
+  if (!(await canAccessEngineOwner())) redirect("/social?connect_error=owner_only");
+  const brand = field(formData, "brand_slug") || null;
+  await change(`channels/${encodeURIComponent(field(formData, "channel_id"))}/assign`, { brand_slug: brand },
+    brand ? `Channel assigned to ${brand}.` : "Channel taken off its brand.");
 }
 
 export async function disconnectAction(formData: FormData): Promise<void> {
-  if (!(await canAccessEngineOwner())) return;
-  await ownerCall("POST", `channels/${encodeURIComponent(field(formData, "channel_id"))}/disconnect`, {}, await who());
-  revalidatePath("/social");
+  if (!(await canAccessEngineOwner())) redirect("/social?connect_error=owner_only");
+  await change(`channels/${encodeURIComponent(field(formData, "channel_id"))}/disconnect`, {}, "Channel disconnected.");
 }
 
 export async function revokeKeyAction(formData: FormData): Promise<void> {
-  if (!(await canAccessEngineOwner())) return;
-  await ownerCall("POST", `grants/${encodeURIComponent(field(formData, "grant_id"))}/revoke`, {}, await who());
-  revalidatePath("/social");
+  if (!(await canAccessEngineOwner())) redirect("/social?connect_error=owner_only");
+  await change(`grants/${encodeURIComponent(field(formData, "grant_id"))}/revoke`, {}, "Key revoked.");
 }
 
 export async function cancelPostAction(formData: FormData): Promise<void> {
-  if (!(await canAccessEngineOwner())) return;
-  await ownerCall("POST", `posts/${encodeURIComponent(field(formData, "post_id"))}/cancel`, {}, await who());
-  revalidatePath("/social");
+  if (!(await canAccessEngineOwner())) redirect("/social?connect_error=owner_only");
+  await change(`posts/${encodeURIComponent(field(formData, "post_id"))}/cancel`, {}, "Post cancelled.");
 }
 
 export async function issueKeyAction(_prev: SocialFormState, formData: FormData): Promise<SocialFormState> {
@@ -72,6 +77,14 @@ export async function saveSettingAction(_prev: SocialFormState, formData: FormDa
   const saved: string[] = [];
   for (const [name, raw] of formData.entries()) {
     const value = String(raw).trim();
+    // A blank field keeps what is saved; "clear_<name>" removes an optional setting (the login configuration).
+    const clear = name.startsWith("clear_") && SETTINGS.has(name.slice(6));
+    if (clear) {
+      const r = await ownerCall("POST", "settings", { name: name.slice(6), value: "" }, await who());
+      if (!r.ok) return done(false, r.message);
+      saved.push(name.slice(6));
+      continue;
+    }
     if (!SETTINGS.has(name) || !value) continue;
     const r = await ownerCall("POST", "settings", { name, value }, await who());
     if (!r.ok) return done(false, r.message);

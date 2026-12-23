@@ -79,6 +79,13 @@ export function ProviderSettingsForm({ provider }: { provider: "meta" | "google"
           </label>
         </p>
       ))}
+      {provider === "meta" ? (
+        <p className="dx-row">
+          <label style={{ ...CHECK_LABEL, whiteSpace: "normal" }}>
+            <input type="checkbox" name="clear_social_meta_login_config_id" style={CHECK_BOX} /> Remove the saved login configuration ID
+          </label>
+        </p>
+      ) : null}
       <button className="dx-btn dx-btn--primary" type="submit" disabled={pending}>
         {pending ? "Saving…" : "Save"}
       </button>
