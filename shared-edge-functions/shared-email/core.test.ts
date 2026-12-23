@@ -35,6 +35,15 @@ test('marketing carries the stop link, the address and one-click; service carrie
   assert.equal(s.headers, undefined);
 });
 
+test('a PDF or picture goes through as given; anything else is refused rather than dropped', () => {
+  const pdf = { filename: 'receipt-2026.pdf', content: 'JVBERi0xLjQ=' };
+  const service = { ...base, kind: 'service' };
+  assert.deepEqual(resendPayload(shapeMail({ ...service, attachments: [pdf] }, grant, now), grant, 'u').attachments, [pdf]);
+  assert.equal('attachments' in resendPayload(shapeMail(service, grant, now), grant, 'u'), false);
+  for (const attachments of ['x', [null], [pdf, pdf, pdf, pdf], [{ ...pdf, filename: 'run.exe' }], [{ ...pdf, filename: '../a.pdf' }],
+    [{ ...pdf, content: '' }], [{ ...pdf, content: 'not base64!' }], [{ ...pdf, content: 'A'.repeat(7_000_004) }]]) refused({ ...service, attachments });
+});
+
 test('a refusal is failed; no answer is tried once more with the same key, then unknown', async () => {
   const run = async (answers: (number | null)[]) => {
     const keys: string[] = [];
