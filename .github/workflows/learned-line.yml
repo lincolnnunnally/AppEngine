@@ -1,0 +1,30 @@
+name: Learned and saved
+
+# A finished job says what it learned and where that was saved, or "none" and why (LPL #104).
+# ChurchConnect calls this same file, so the check lives once. How to write the line:
+# scripts/check-learned-line.mjs. Editing the description runs it again; no push is needed.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: learned-line-${{ github.repository }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  learned:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: lincolnnunnally/AppEngine
+          ref: ${{ github.repository == 'lincolnnunnally/AppEngine' && github.sha || 'main' }}
+          sparse-checkout: scripts/check-learned-line.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: node scripts/check-learned-line.mjs

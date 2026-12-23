@@ -75,12 +75,15 @@ export function report(results, today) {
   return lines.join('\n');
 }
 
+// "Filed in: [name](link)"; notes from before 2026-12-23 say "Curated:" or "Curated destination:".
+const RECEIPT = /^\W*(?:filed in|curated(?: destination)?)\W*:\W*[^\n]*\[[^\]\n]+\]\([^)\s]+\)/im;
+
 /** One inbox note's problem, or null. Its date is the one its file name starts with. */
 export function assessNote(inbox, name, text, today) {
   if (text == null) return 'could not be read';
   const status = /^\W*status\W{1,6}(open|filed)\b/im.exec(text)?.[1].toLowerCase();
   if (!status) return 'has no "Status: open" or "Status: filed" line';
-  if (status === 'filed') return null;
+  if (status === 'filed') return RECEIPT.test(text) ? null : 'is marked filed but has no "Filed in:" line linking to where it went';
   const date = /^\d{4}-\d{2}-\d{2}/.exec(name)?.[0];
   if (!date) return 'is open and its name does not start with a date';
   const days = Math.floor((Date.parse(today) - Date.parse(date)) / DAY);

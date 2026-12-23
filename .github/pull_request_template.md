@@ -21,6 +21,14 @@ Closes #<!-- issue number -->
 ## Verification run
 <!-- Paste the command(s) and result — e.g. `npm run typecheck`, `npm run build`, and the browser/console check. -->
 
+## Learned and saved (required, checked)
+<!-- Fill in one. This repo is public: for anything private write "Saved: the private brain", no link or note name.
+     **Learned:** the decision, result or lesson. **Saved:** file, issue or link
+     **Learned:** none, because ...
+     If the job changed one of Lincoln's decisions, update that app's decision page after merging: CLAUDE.md,
+     "Save what a job learned". -->
+**Learned:**
+
 ## QA gate (definition of done)
 - [ ] Primary workflow works; app builds without errors (`npm run build`) and `npm run typecheck` passes
 - [ ] Browser/console checks clean for affected surfaces
