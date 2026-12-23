@@ -7,7 +7,7 @@ Base: `https://uqhqulrqcygsmmzdzemx.supabase.co/functions/v1/shared-email`
 
 | Call | Who | What it does |
 |---|---|---|
-| `POST /v1/send` | an app, with its key | Sends one email. `kind` (`service` or `marketing`), `to`, `subject`, `html`, optional `text`, `external_ref` (a retry sends once), optional `attachments` (up to 3 `{filename, content}`, base64 PDF/PNG/JPG, 5 MB in all). Marketing also needs `opted_in_at`. |
+| `POST /v1/send` | an app, with its key | Sends one email. `kind` (`service` or `marketing`), `to`, `subject`, `html`, optional `text`, `external_ref` (a retry sends once), optional `attachments` (up to 3 `{filename, content}`, base64 PDF/PNG/JPG, 5 MB in all), optional `reply_to` (service only: one address, when the answer should go to someone other than the key's reply address, like a website visitor). Marketing also needs `opted_in_at`. |
 | `POST /v1/stop` | an app, with its key | `{ "email": "..." }`: this person asked that app to stop. |
 | `/u/<token>` | the reader | GET shows the page; POST (the button, or the mail app's one-click) stops. |
 | `POST /sync` | pg_cron `shared-email-sync`, hourly at :23 | People who marked our email as spam go on the list. |
