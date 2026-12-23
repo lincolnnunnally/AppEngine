@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  asShared, planAll, planFamilyShare, planShares, planYoutubeShorts, slotId, trackedUrl, youtubePool, type Chan, type Shared,
+  asShared, forOwnChannels, planAll, planFamilyShare, planShares, planYoutubeShorts, slotId, trackedUrl, youtubePool, type Chan, type Shared,
 } from './library.ts';
 
 const chan = (id: string, platform: string, brand: string, extra: Partial<Chan> = {}): Chan => ({
@@ -15,8 +15,9 @@ const UUG = chan('uug-fb', 'facebook', 'uug');
 // 2026-12-22 is a Tuesday; 14:00 UTC is 9am Eastern, 21:00 UTC is 4pm.
 const MORNING = new Date('2026-12-22T14:00:00Z');
 const AFTERNOON = new Date('2026-12-22T21:00:00Z');
+// Church Connect's channels share only its story section (owner, 2026-12-23), so its test pieces are stories.
 const piece = (app: string, slug: string, extra: Record<string, unknown> = {}) => ({
-  id: `id-${slug}`, app, slug, kind: 'article', title: `T ${slug}`, excerpt: `E ${slug}`, published_at: '2026-12-22T06:00:00Z', ...extra,
+  id: `id-${slug}`, app, slug, section: app === 'churchconnect' ? 'church-office' : null, kind: 'article', title: `T ${slug}`, excerpt: `E ${slug}`, published_at: '2026-12-22T06:00:00Z', ...extra,
 });
 
 test('one post per channel a day, guides before devotionals, never before 8am Eastern', () => {
@@ -116,4 +117,13 @@ test('a Short does not go out on a day the YouTube channel already has a post ma
   const hand: Shared = { connection_id: 'cc-yt', status: 'scheduled', scheduled_at: '2026-12-22T22:00:00Z', created_at: '2026-12-22T12:00:00Z' };
   assert.deepEqual(planAll([reel], [yt], [hand], [], MORNING), []);
   assert.equal(planAll([reel], [yt], [], [], MORNING).length, 1);
+});
+
+test('Church Connect channels share only its need-and-feature stories (owner, 2026-12-23)', () => {
+  const story = piece('churchconnect', 'story', { section: 'church-office', social_line: 'Retyping one announcement five times.' });
+  const pastoral = piece('churchconnect', 'devo', { section: null, social_line: 'You can stop rushing.' });
+  assert.deepEqual(planShares([pastoral], [CC], [], MORNING), []);
+  assert.deepEqual(planShares([pastoral, story], [CC], [], MORNING).map((p) => p.library_ref), ['churchconnect:story']);
+  assert.deepEqual(planShares([pastoral, story], [CC_IG], [], MORNING, 'instagram').map((p) => p.library_ref), ['churchconnect:story']);
+  assert.equal(forOwnChannels(piece('laser', 'x')), true, 'an app with no sections shares every piece');
 });
