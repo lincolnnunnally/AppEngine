@@ -36,7 +36,7 @@ table still says who asked for its emails; the shared list says who must not get
 |---|---|
 | 1. List functions, send service, stop page, hourly spam-complaint check | Built 2026-12-23 |
 | 2. Engrave Market's note list and FurFriend's newsletter use the one list, keeping their own senders | 2026-12-23, see each repo |
-| 3. Move app senders to `/v1/send`, small ones first, one at a time | Not started. No app has a key yet |
+| 3. Move app senders to `/v1/send`, small ones first, one at a time | Started. FurFriend's newsletter welcome, partner emails and order emails moved 2026-12-23 (owner: "Move FurFriend first", "Move partner emails", "Move order emails"); its tag alerts, tag setup links and password resets still use its own sender |
 | 4. Operate's prospect list joins the one list | Not started. Its database has not been checked |
 | 5. Keys and sends on the owner dashboard, as `/social` does for posting | Not started |
 
