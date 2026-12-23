@@ -5812,6 +5812,25 @@
       "verifiedHow": "2026-12-22: PR 900 is open at that exact revision, automated review found nothing, and the only failing check is the owner lock, whose workflow asks for this exact comment from lincolnnunnally. Wording only; no sending rule changes.",
       "app": "churchconnect",
       "addedOn": "2026-12-22"
+    },
+    {
+      "id": "appengine-say-which-business-stands-behind-snip-show-remembered-and-local-beef-c",
+      "title": "Say which business stands behind Snip.show, Remembered and Local Beef Club",
+      "why": "Their new privacy and terms pages say each is part of the United Under God family of apps, because no record names the company that sells through them. Customers should be able to see who they are dealing with. The pages work as they are.",
+      "steps": [
+        "Open snip.show/terms, remembered.unitedundergod.org/terms and beef.unitedundergod.org/terms and read the first line (about a minute each)",
+        "Tell Claude the business name for each one, or say they are all United Under God, Inc. Claude changes the pages"
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://snip.show/terms",
+      "source": "lincolnnunnally/snip-landing#15",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-23",
+      "verifiedHow": "2026-12-23: all three /terms pages answer 200 live with that first line; searched the apps' code and the source-of-truth repo and found no company named for them",
+      "app": "appengine",
+      "addedOn": "2026-12-23"
     }
   ]
 }
