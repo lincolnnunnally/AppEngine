@@ -8,6 +8,7 @@
 //
 //   node scripts/decision-index.mjs --out <LPL checkout>/knowledge/decisions <repoDir...>
 //       Write one page per repo plus README.md. Reads origin/<default branch> of each clone (fetch first).
+//       Add --keep-others to pass only the repos that changed (the daily refresh): other pages stay as they are.
 //   node scripts/decision-index.mjs --find "word word" <repoDir...>
 //       Print the matching decisions, newest first. Writes nothing.
 //
@@ -185,7 +186,7 @@ function main(argv) {
   const find = opt('--find');
   const dirs = argv.filter((a) => !a.startsWith('--') && a !== out && a !== find);
   if (!dirs.length || !(out || find)) {
-    console.error('Usage: decision-index.mjs (--out <dir> | --find "words") <repoDir...>');
+    console.error('Usage: decision-index.mjs (--out <dir> [--keep-others] | --find "words") <repoDir...>');
     return 2;
   }
   if (out && !path.relative(ROOT, path.resolve(out)).startsWith('..')) {
@@ -210,14 +211,22 @@ function main(argv) {
   const scanned = new Set(dirs.map((dir) => `${describeRepo(dir).name}.md`));
   const old = readdirSync(out).filter((f) => f.endsWith('.md') && f !== 'README.md' && readFileSync(path.join(out, f), 'utf8').includes(GENERATED));
   const unscanned = old.filter((f) => !scanned.has(f));
-  if (unscanned.length) {
-    console.error(`Not run: ${unscanned.join(', ')} came from repos missing from this run. Clone them and pass them too, or delete the page if the repo is gone.`);
+  // --keep-others is the daily run: only the repos that changed are passed, and every other page stays as it is.
+  const keep = argv.includes('--keep-others');
+  if (unscanned.length && !keep) {
+    console.error(`Not run: ${unscanned.join(', ')} came from repos missing from this run. Clone them and pass them too, add --keep-others to update only the repos passed, or delete the page if the repo is gone.`);
     return 1;
   }
-  for (const f of old) rmSync(path.join(out, f));
+  const rows = unscanned.map((f) => {
+    const dates = [...readFileSync(path.join(out, f), 'utf8').matchAll(/^- \*\*(\d{4}-\d{2}-\d{2})\*\*/gm)].map((m) => m[1]);
+    return { name: f.slice(0, -3), count: dates.length, newest: dates.sort().at(-1) };
+  });
+  for (const f of old) if (scanned.has(f)) rmSync(path.join(out, f));
   for (const { repo, items } of repos) writeFileSync(path.join(out, `${repo.name}.md`), page(repo, items));
-  repos.sort((a, b) => b.items.length - a.items.length || a.repo.name.localeCompare(b.repo.name));
-  const total = repos.reduce((n, r) => n + r.items.length, 0);
+  rows.push(...repos.map(({ repo, items }) => ({ name: repo.name, count: items.length, newest: items.map((d) => d.date).sort().at(-1) })));
+  rows.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  const total = rows.reduce((n, r) => n + r.count, 0);
+  const read = keep ? `${dirs.length} changed repos read again, the other pages kept` : `generated from ${dirs.length} repos`;
   writeFileSync(
     path.join(out, 'README.md'),
     [
@@ -226,18 +235,18 @@ function main(argv) {
       `${total} dated decisions, found in the files where they were written down. Look here before asking him or proposing`,
       'a direction: open the page for the app and search it for the topic. The newest decision on a topic wins.',
       '',
-      `Last verified: ${new Date().toISOString().slice(0, 10)} (generated from ${dirs.length} repos) by AppEngine \`scripts/decision-index.mjs\`. Do not edit these pages. A`,
+      `Last verified: ${new Date().toISOString().slice(0, 10)} (${read}) by AppEngine \`scripts/decision-index.mjs\`. Do not edit these pages. A`,
       'line can also be a note about a decision, so read the linked file before calling something settled. A',
       'decision shows up here only when the line that records it says "owner" or "Lincoln" beside its date, for example',
       '`(owner, 2026-12-22)`. Something missing here may still have been decided; search the app\'s repo too.',
       '',
       '| App or repo | Decisions | Newest |',
       '|---|---|---|',
-      ...repos.map(({ repo, items }) => `| [${repo.name}](${repo.name}.md) | ${items.length} | ${items.map((d) => d.date).sort().at(-1)} |`),
+      ...rows.map((r) => `| [${r.name}](${r.name}.md) | ${r.count} | ${r.newest} |`),
       '',
     ].join('\n'),
   );
-  console.log(`${total} decisions from ${repos.length} of ${dirs.length} repos written to ${out}`);
+  console.log(`${total} decisions on ${rows.length} pages (${read}) in ${out}`);
   return 0;
 }
 
