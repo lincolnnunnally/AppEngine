@@ -5831,6 +5831,26 @@
       "verifiedHow": "2026-12-23: all three /terms pages answer 200 live with that first line; searched the apps' code and the source-of-truth repo and found no company named for them",
       "app": "appengine",
       "addedOn": "2026-12-23"
+    },
+    {
+      "id": "laser-engrave-market-say-if-you-can-still-get-the-small-6x9-acacia-board",
+      "title": "Say if you can still get the small 6x9 acacia board",
+      "why": "The shop still sells a 6x9 acacia board for $35 (11 in stock) with the photo of the board you can no longer get. The two new, bigger boards are $25, so it looks overpriced. The ring-handle board is also listed out of stock online at Hobby Lobby.",
+      "steps": [
+        "Look at the 6x9 board on the shop page.",
+        "Tell Claude: keep it (with a photo and price), or take it off the shop.",
+        "Check your store shelf for the ring-handle board before you promise one."
+      ],
+      "kind": "decision",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://laser.engrave.market/products?category=cutting-boards",
+      "source": "LaserEngraving PR 342",
+      "requestedBy": "Claude",
+      "verifiedOn": "2026-12-23",
+      "verifiedHow": "Read the live product row on 2026-12-23: CE-Acacia_Cutting_Board-6x9 is active at 15 + 20 with 11 in stock and the old photo; the Hobby Lobby listing for the ring-handle board showed out of stock online",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-23"
     }
   ]
 }
