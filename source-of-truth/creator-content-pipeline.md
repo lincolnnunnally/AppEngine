@@ -24,7 +24,7 @@ stays on the device; only finished clips go up. Everything below keeps that.
 | Server-side 9:16 render with burned captions (ffmpeg) | ChurchConnect `backend/routes/_sermon_video.py` `render_vertical_clip()`; sermon highlight clips `routes/sermon_audio.py` | Live code, writes to local/tmp disk |
 | Long-audio transcription (Whisper, split with ffmpeg) | ideas-app `src/lib/whisper.ts`, `longAudio.ts` | Live |
 | **Publishing: Facebook Pages, Instagram (image, Reel), YouTube Shorts; scheduled runner; multi-tenant** | ChurchConnect `backend/routes/meta_connect.py`, `youtube_connect.py`, `run_due_scheduled_posts()`, tables `cc_social_media_connections` / `cc_social_media_posts` | Facebook/Instagram verified live 2026-11-11 for app testers. **Meta declined 3 of 6 permissions on 2026-12-11** (owner task `churchconnect-send-meta-s-reasons-...`), so other people cannot connect yet. YouTube code is deployed and waits on the Google app (`ideas-direct-posting-credentials`). |
-| Distribution planning rules (one post per Page per day, share window, retries) | ChurchConnect `backend/utils/library_share.py` | Live |
+| Distribution planning rules (one post per Page per day, share window, retries) | Social Publisher `shared-edge-functions/social-publisher/library.ts` (moved from ChurchConnect `library_share.py` 2026-12-23) | Live |
 | Inbox and replies (Facebook/Instagram/Threads comments and DMs) | ChurchConnect `routes/social_engagement.py` | Live. Its "analytics" count conversations only. |
 | Published clips, earnings entered by hand, Snip's 20% | LPL Supabase `snip_published_clips`, `snip_clip_earnings`; snip.show `/earnings`, `/manager` | Live. Nothing is pulled from platforms. |
 | Usage limits and logs for AI calls | `ai-runtime-standard.md`; `snip_brain_usage`; `cc_ai_usage`; `kindred_ai_call_log`; `marketing_ai_usage` | Live, per app |
@@ -108,7 +108,7 @@ This extends `ai-runtime-standard.md` (rule 5 limits, rule 6 logs) to image, vid
 
 ## 5. Publishing as one shared service
 
-**Moving (owner, 2026-12-22): social posting becomes its own shared service, the Social Publisher, that no app controls** (`social-publisher.md`). Until its step 4 is done, ChurchConnect's publisher below still sends the live posts.
+**Moving (owner, 2026-12-22): social posting becomes its own shared service, the Social Publisher, that no app controls** (`social-publisher.md`). **The company library share moved on 2026-12-23**: the service sends it (`shared-edge-functions/social-publisher/library.ts`) to each channel whose Library share switch is on (dashboard `/social`), and ChurchConnect's own share is off (`LIBRARY_SHARE=off`). Posts made by hand in Super Admin and calls to ChurchConnect's `/api/publish` still go through ChurchConnect's publisher below until they are forwarded.
 
 **Home today: ChurchConnect's publisher.** It is already multi-tenant: by church, or by
 `platform:<owner>` for company channels. It already has OAuth, tokens, a post table and an hourly
@@ -132,7 +132,7 @@ runner. Other apps call it; they do not get their own copy. The shape:
 - **Safety rules carried over.**
   - Nothing is posted without a person approving that exact post.
   - New accounts post private or draft first where the platform allows it.
-  - One post per account per day unless the owner says otherwise (`library_share.py`).
+  - One post per account per day unless the owner says otherwise (`library.ts`).
   - Failures land in the row, not only in a log.
 - **Snip's path.** Snip publishes a chosen reel through it. The returned URL is written to
   `snip_published_clips`, so the earnings ledger starts from a real post.
@@ -159,10 +159,11 @@ to post for"). Built and live.**
   - The Ideas app writes for every app (a lane each in ideas-app `src/lib/lanes.ts`).
   - Each app's own site shows its pieces at `/guides/<slug>` (or `/articles/<slug>`).
   - ChurchConnect's share posts them. Groundwork and Snip.show are not posters; they are apps like the rest.
-- **Where each app posts.** `APPS` in ChurchConnect `backend/utils/library_share.py` (#880, #881) lists every
-  app's page and the Facebook Page names it posts to.
-  - A Page is matched by name, ignoring capitals, spaces and punctuation. An Instagram follows the Page it is
-    linked to, and a YouTube channel named for an app takes only that app's reels.
+- **Where each app posts.** `APPS` in the Social Publisher `library.ts` (from ChurchConnect #880, #881) lists every
+  app's page and the brand whose channels carry it.
+  - A channel is matched by the brand the owner assigns it to on the dashboard (`/social`), and shares only when its
+    Library share switch is on. A YouTube channel takes only its own brand's reels; United Under God's takes the
+    family sites'.
   - An app posts nowhere until its own Page is connected (owner task
     `churchconnect-connect-a-facebook-page-for-each-business-so-its-guides-post-to-it`).
   - Sanctuary AVL falls back to the Church Connect Page.
