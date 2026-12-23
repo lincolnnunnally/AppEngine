@@ -303,7 +303,7 @@ exists**; we do not put a new gateway in front of every app:
 | Transcription | ideas-app `whisper.ts` / `longAudio.ts` pattern | Copy the pattern into the app's wrapper; same provider key |
 | Clip finding, captions, share pack | Snip (snip-landing, snip-show-mobile `/detect-snips`) | Snip's API |
 | Video polish render | ContentSkills render worker (after the render-host decision) | Job queue |
-| Social publishing | ChurchConnect `/api/publish` | HTTPS, a token per app |
+| Social publishing | ChurchConnect `/api/publish` today; moving to the Social Publisher (`social-publisher.md`, owner 2026-12-22) | HTTPS, a key per app |
 | Voice | Section 4.2 | Batch job |
 | Paid image/video/voice spend | `*_spend_ledger` per app, rules in `creator-content-pipeline.md` §4 | In-process, server-enforced |
 
