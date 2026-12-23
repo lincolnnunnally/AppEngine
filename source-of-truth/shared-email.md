@@ -25,6 +25,9 @@ table still says who asked for its emails; the shared list says who must not get
 - **If the list can't be read, nothing goes out.**
 - Every marketing email carries an unsubscribe link, one-click unsubscribe and a mailing address. Opening the link
   stops nothing (mail scanners open links); the button does.
+- PDFs and pictures can go with an email (receipts, flyers). One that breaks the rules is refused, so a receipt never
+  goes without its PDF.
+- One person per email. A list in one "To" line shows everyone who else is on it.
 - `external_ref` makes a retry send once. An email that may have gone out is never sent again.
 - Each key has its own from address and a daily limit. The key is stored only as a hash.
 - Bounced addresses stay with Resend, which already refuses them for every app on the account. A bounce is not a

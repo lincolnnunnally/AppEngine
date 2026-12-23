@@ -14,10 +14,33 @@ export type Grant = {
   postal_address: string | null; daily_limit: number; revoked_at: string | null;
 };
 
+export type Attachment = { filename: string; content: string };
+
 export type Mail = {
   kind: 'service' | 'marketing'; to: string; subject: string; html: string; text: string | null;
-  external_ref: string; opted_in_at: string | null;
+  external_ref: string; opted_in_at: string | null; attachments?: Attachment[];
 };
+
+const MAX_FILES = 3;
+const MAX_FILE_CHARS = 7_000_000; // base64, all files together: about 5 MB
+
+/** PDFs and pictures only, as base64. Anything else is refused, never dropped: a receipt must not go without its PDF. */
+function shapeAttachments(value: unknown): Attachment[] | undefined {
+  if (value === undefined || value === null) return undefined;
+  const bad = (m: string) => new HttpError(400, m);
+  if (!Array.isArray(value) || value.length > MAX_FILES) throw bad(`Give up to ${MAX_FILES} attachments.`);
+  let size = 0;
+  const files = value.map((v) => {
+    const filename = String(v?.filename ?? '');
+    const content = typeof v?.content === 'string' ? v.content : '';
+    if (!/^[\w][\w .-]{0,99}\.(pdf|png|jpe?g)$/i.test(filename)) throw bad('An attachment needs a plain file name ending in .pdf, .png or .jpg.');
+    size += content.length;
+    if (size > MAX_FILE_CHARS) throw bad('The attachments are too large (5 MB in all).');
+    if (!content || content.length % 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(content)) throw bad('An attachment needs its content as base64.');
+    return { filename, content };
+  });
+  return files.length ? files : undefined;
+}
 
 const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/;
 
@@ -47,7 +70,7 @@ export function shapeMail(body: Record<string, unknown>, grant: Grant, now: Date
     }
     yes = when.toISOString();
   }
-  return { kind: body.kind, to, subject, html, text: typeof body.text === 'string' && body.text.trim() ? body.text : null, external_ref: ref, opted_in_at: yes };
+  return { kind: body.kind, to, subject, html, text: typeof body.text === 'string' && body.text.trim() ? body.text : null, external_ref: ref, opted_in_at: yes, attachments: shapeAttachments(body.attachments) };
 }
 
 export function esc(s: string): string {
@@ -62,6 +85,7 @@ export function resendPayload(mail: Mail, grant: Grant, stopUrl: string): Record
   };
   if (mail.text) out.text = mail.text;
   if (grant.reply_to) out.reply_to = grant.reply_to;
+  if (mail.attachments) out.attachments = mail.attachments;
   if (mail.kind === 'marketing') {
     const address = grant.postal_address ?? '';
     const foot = '<p style="font:12px/1.5 Arial,sans-serif;color:#6b7280;margin:28px 0 0">You asked for these emails from '
