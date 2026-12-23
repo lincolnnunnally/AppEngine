@@ -44,6 +44,17 @@ test('a PDF or picture goes through as given; anything else is refused rather th
     [{ ...pdf, content: '' }], [{ ...pdf, content: 'not base64!' }], [{ ...pdf, content: 'A'.repeat(7_000_004) }]]) refused({ ...service, attachments });
 });
 
+test('a service email can name who gets the reply; otherwise replies go to the key\'s address', () => {
+  const service = { ...base, kind: 'service' };
+  const reply = (body: Record<string, unknown>, g = grant) => resendPayload(shapeMail(body, g, now), g, 'u').reply_to;
+  assert.equal(reply({ ...service, reply_to: ' Visitor@Example.org ' }), 'visitor@example.org');
+  assert.equal(reply(service), 'a@b.org');
+  assert.equal(reply({ ...service, reply_to: null }), 'a@b.org');
+  assert.equal(reply(service, { ...grant, reply_to: null }), undefined);
+  for (const bad of ['', 'call me', 'a@b.org, c@d.org', 'a@b.org\r\nBcc: c@d.org', ['a@b.org']]) refused({ ...service, reply_to: bad });
+  refused({ ...base, reply_to: 'visitor@example.org' });
+});
+
 test('a refusal is failed; no answer is tried once more with the same key, then unknown', async () => {
   const run = async (answers: (number | null)[]) => {
     const keys: string[] = [];

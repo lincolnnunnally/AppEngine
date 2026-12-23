@@ -18,7 +18,7 @@ export type Attachment = { filename: string; content: string };
 
 export type Mail = {
   kind: 'service' | 'marketing'; to: string; subject: string; html: string; text: string | null;
-  external_ref: string; opted_in_at: string | null; attachments?: Attachment[];
+  external_ref: string; opted_in_at: string | null; attachments?: Attachment[]; reply_to?: string;
 };
 
 const MAX_FILES = 3;
@@ -70,7 +70,14 @@ export function shapeMail(body: Record<string, unknown>, grant: Grant, now: Date
     }
     yes = when.toISOString();
   }
-  return { kind: body.kind, to, subject, html, text: typeof body.text === 'string' && body.text.trim() ? body.text : null, external_ref: ref, opted_in_at: yes, attachments: shapeAttachments(body.attachments) };
+  // A website visitor's message is answered by writing back to the visitor, not to the app's own address.
+  let reply: string | undefined;
+  if (body.reply_to !== undefined && body.reply_to !== null) {
+    if (body.kind !== 'service') throw bad('Only service email can name its own reply address.');
+    reply = cleanEmail(body.reply_to);
+    if (!reply) throw bad('Give one full email address to reply to (reply_to), or leave it out.');
+  }
+  return { kind: body.kind, to, subject, html, text: typeof body.text === 'string' && body.text.trim() ? body.text : null, external_ref: ref, opted_in_at: yes, attachments: shapeAttachments(body.attachments), reply_to: reply };
 }
 
 export function esc(s: string): string {
@@ -84,7 +91,8 @@ export function resendPayload(mail: Mail, grant: Grant, stopUrl: string): Record
     to: [mail.to], subject: mail.subject, html: mail.html,
   };
   if (mail.text) out.text = mail.text;
-  if (grant.reply_to) out.reply_to = grant.reply_to;
+  const reply = mail.reply_to ?? grant.reply_to;
+  if (reply) out.reply_to = reply;
   if (mail.attachments) out.attachments = mail.attachments;
   if (mail.kind === 'marketing') {
     const address = grant.postal_address ?? '';
