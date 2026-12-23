@@ -108,8 +108,8 @@ brand's Page (`platform:churchconnect`).
 
 | Step | State |
 |---|---|
-| 1 Foundation | Live 2026-12-22: tables, Vault, 29 brands from the registry, service deployed, hourly run at :07. Checked live: refusals, approval hash, one a day, duplicates, cross-brand 404, mixed-kind key refused, a due post claimed and sent to Facebook and the refusal recorded without the token (fake token, nothing posted). |
-| 2 Owner page | Not started |
+| 1 Foundation | Live 2026-12-22: tables, Vault, 29 brands from the registry, service deployed, hourly run at :07. Checked live: refusals, approval hash, one a day, duplicates, cross-brand 404, mixed-kind key refused, a due post claimed and sent to Facebook and the refusal recorded without the token (fake token, nothing posted). Review fixes 2026-12-23 (#806): one a day held by a unique index (two posts at the same moment: 200 and 409), a key reads only its own brands' posts, a post never goes out after its channel moves to another brand. |
+| 2 Owner page | Built 2026-12-23: connect, brand checklist, channels and brand assignment, app keys (shown once), posts and cancel, provider settings. Listed on the Tools page. |
 | 3 Connect from the dashboard | Not started |
 | 4 Company channels move | Not started |
 | 5 ChurchConnect Super Admin | Not started |

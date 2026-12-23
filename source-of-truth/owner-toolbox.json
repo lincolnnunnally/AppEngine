@@ -510,6 +510,20 @@
       "verifiedOn": "2026-12-05"
     },
     {
+      "id": "dashboard-social",
+      "name": "Social (connect Pages and accounts, give apps a posting key)",
+      "job": "run-the-businesses",
+      "does": "One place for every brand's Facebook Pages, Instagram and YouTube: connect them, say which brand each belongs to, give an app a key that posts only for its own brands, and see what went out.",
+      "useIt": "Connect Facebook once and every Page you manage appears; pick the brand for each. The checklist shows which brands still have no channel. A key is shown once: paste it into the app. Nothing posts without an approved post.",
+      "url": "/social",
+      "audience": "owner",
+      "state": "partial",
+      "app": "appengine",
+      "pinned": true,
+      "sameJobAs": "",
+      "verifiedOn": "2026-12-23"
+    },
+    {
       "id": "dashboard-money",
       "name": "Money",
       "job": "run-the-businesses",
