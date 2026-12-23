@@ -94,6 +94,27 @@ export type SocialPost = {
   error_message?: string | null;
 };
 
+/** A post sent by the shared Social Publisher (social_posts), read the way ChurchConnect's rows are read. */
+export type PublisherPost = {
+  channel_id?: string; status?: string; source?: string; post_url?: string | null; text?: string;
+  created_at?: string; error_message?: string | null;
+};
+export type PublisherChannel = { id: string; account_name?: string | null; platform?: string };
+
+/**
+ * Company posts moved from ChurchConnect to the Social Publisher on 2026-12-23 (owner, 2026-12-22). Both tables
+ * are read so a Page shows its whole week; a Page has the same name in both, so its posts land on one row.
+ */
+export function publisherPosts(rows: PublisherPost[], channels: PublisherChannel[]): { posts: SocialPost[]; names: Record<string, string> } {
+  const names: Record<string, string> = {};
+  for (const c of channels) names[c.id] = `${c.account_name || "Channel"} (${c.platform || "?"})`;
+  const posts = rows.map((r) => ({
+    connection_id: r.channel_id, status: r.status, source: r.source, post_url: r.post_url ?? null, content: r.text,
+    created_at: r.created_at, error_message: r.error_message ?? null
+  }));
+  return { posts, names };
+}
+
 export type PageSummary = {
   page: string;
   published: number;
