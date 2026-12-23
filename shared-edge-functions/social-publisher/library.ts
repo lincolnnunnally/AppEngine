@@ -7,7 +7,7 @@
 // ChurchConnect's, unchanged; only the way a channel is found changed: ChurchConnect matched a Page by its name, the
 // service uses the brand the owner assigned the channel to on the dashboard, and only channels marked auto_share.
 //
-//   - Facebook: the app's own brand's Page, then its fallback (Sanctuary AVL -> Church Connect). Instagram: the
+//   - Facebook: the app's own brand's Page (no fallback since 2026-12-23). Instagram: the
 //     app's own brand only, and only pieces with a picture card. YouTube: one Short a day from pieces with a reel.
 //   - A piece with a short line (social_line) goes out as its picture card with that line and the link (owner,
 //     2026-12-14). Instagram and YouTube use the piece's version for that platform (social_versions, owner 2026-12-18).
@@ -49,8 +49,13 @@ export const APPS: Record<string, { url: string; brand: string }> = {
   'snip': { url: 'https://snip.show/guides/{slug}', brand: 'snip' },
 };
 
-/** A brand whose Facebook Page also takes an app's pieces when the app's own Page is busy or not connected. */
-export const FALLBACK_BRANDS: Record<string, string[]> = { 'sanctuary-avl': ['churchconnect'] };
+/**
+ * A brand whose Facebook Page also takes an app's pieces when the app's own Page is busy or not connected. Empty on
+ * purpose: Sanctuary AVL no longer posts on the Church Connect Page (owner, 2026-12-23: "This AVL post doesn't make
+ * sense without some other context ... let's just stop posting Sanctuary AVL on Church Connect"). A business without
+ * its own connected Page is not shared anywhere.
+ */
+export const FALLBACK_BRANDS: Record<string, string[]> = {};
 
 /** Sister sites whose pieces speak United Under God's own why (06_UNITED_UNDER_GOD__VISION.md). */
 export const FAMILY_MAP: Record<string, string> = {

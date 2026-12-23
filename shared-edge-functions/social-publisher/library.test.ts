@@ -50,9 +50,9 @@ test('only channels the owner turned on, connected, with a sign-in; nothing for 
   assert.deepEqual(planShares([piece('kindred', 'a')], [CC, UUG], [], MORNING), []);
 });
 
-test('Sanctuary AVL falls back to the Church Connect Page, never its Instagram', () => {
+test('Sanctuary AVL never posts on the Church Connect Page or its channels (owner, 2026-12-23)', () => {
   const p = piece('sanctuary-avl', 'sound', { social_line: 'Line' });
-  assert.equal(planShares([p], [CC], [], MORNING)[0]?.connection_id, 'cc-fb');
+  assert.deepEqual(planShares([p], [CC], [], MORNING), []);
   assert.deepEqual(planShares([p], [CC_IG], [], MORNING, 'instagram'), []);
 });
 
@@ -86,9 +86,9 @@ test('the family share does not use the Page own daily slot', () => {
 test('a YouTube channel takes its own brand reels (and its fallbacks); United Under God never takes business sites', () => {
   const cc = chan('cc-yt', 'youtube', 'churchconnect');
   const uug = chan('uug-yt', 'youtube', 'uug');
-  assert.deepEqual(Object.keys(youtubePool(cc)).sort(), ['churchconnect', 'sanctuary-avl']);
+  assert.deepEqual(Object.keys(youtubePool(cc)).sort(), ['churchconnect']);
   assert.ok(!('commons' in youtubePool(uug)) && 'kindred' in youtubePool(uug));
-  const reel = piece('sanctuary-avl', 'r', { social_line: 'L', reel_url: 'https://x/r.mp4' });
+  const reel = piece('churchconnect', 'r', { social_line: 'L', reel_url: 'https://x/r.mp4' });
   const plan = planYoutubeShorts([reel], [cc], [], MORNING);
   assert.equal(plan[0]?.title, 'L');
   assert.match(plan[0].text, /#Shorts$/);
