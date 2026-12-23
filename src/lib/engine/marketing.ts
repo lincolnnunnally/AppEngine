@@ -121,7 +121,8 @@ export async function loadMarketing(now = new Date()): Promise<MarketingReport> 
   }
   const moved = publisherPosts(servicePosts || [], serviceChannels || []);
   Object.assign(names, moved.names);
-  const allPosts = posts || servicePosts ? [...(posts || []).map((p) => p.doc || {}), ...moved.posts] : null;
+  // Both post tables (and the channel names) must read: a partial week would undercount and look complete.
+  const allPosts = posts && servicePosts && serviceChannels ? [...posts.map((p) => p.doc || {}), ...moved.posts] : null;
   const total = usage ? sumUsage(usage) : null;
   return {
     state: "ok",
