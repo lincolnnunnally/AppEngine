@@ -32,7 +32,8 @@ export function learnedProblem(body, { isPublic = false } = {}) {
   // The line may wrap; it ends at a blank line, a heading or a checklist.
   const said = text.slice(start.index + start[0].length).split(/\n\s*(?:\n|#|- \[)/)[0].replace(/[*_]/g, '').replace(/\s+/g, ' ').trim();
   if (isPublic && PRIVATE.test(said)) return 'This repo is public and the "Learned:" line points into the private one.';
-  const none = /^(?:none|nothing(?: new)?|n\/a|no)\b[\s,.:;-]*(?:because|since|as)?\s*(.*)$/i.exec(said);
+  // Only a plain "none" counts: "No retries happen when..." and "None of the scans..." are lessons and need a place.
+  const none = /^(?:none|nothing(?: new)?|n\/a)(?:\s*$|\s*[,.:;(\u2013\u2014-]+\s*(?:because|since|as)?\s*|\s+(?:because|since|as)\s+)(.*)$/i.exec(said);
   const split = /\bsaved(?: in| to)?\s*:\s*/i.exec(said);
   if (none && !split) return none[1].length >= 10 ? null : 'The "Learned:" line says none but not why.';
   if (!split) return 'The "Learned:" line does not say where it was saved ("Saved: ...").';
