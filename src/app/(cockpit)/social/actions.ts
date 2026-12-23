@@ -49,6 +49,13 @@ export async function disconnectAction(formData: FormData): Promise<void> {
   await change(`channels/${encodeURIComponent(field(formData, "channel_id"))}/disconnect`, {}, "Channel disconnected.");
 }
 
+export async function autoShareAction(formData: FormData): Promise<void> {
+  if (!(await canAccessEngineOwner())) redirect("/social?connect_error=owner_only");
+  const on = field(formData, "on") === "1";
+  await change(`channels/${encodeURIComponent(field(formData, "channel_id"))}/auto_share`, { on },
+    on ? "This channel now shares new library pieces by itself." : "This channel no longer shares library pieces by itself.");
+}
+
 export async function revokeKeyAction(formData: FormData): Promise<void> {
   if (!(await canAccessEngineOwner())) redirect("/social?connect_error=owner_only");
   await change(`grants/${encodeURIComponent(field(formData, "grant_id"))}/revoke`, {}, "Key revoked.");

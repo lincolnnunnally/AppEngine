@@ -74,7 +74,8 @@ brand's Page (`platform:churchconnect`).
 ## 5. One of everything
 
 - One scheduler sends a given post. The service's `/run` only reads `social_posts`; ChurchConnect's hourly run only
-  reads `cc_social_media_posts`. Before company posting moves (§6 step 4) a channel posts from one side only.
+  reads `cc_social_media_posts`. A company channel shares from one side only: the service's switch is turned on only
+  after ChurchConnect's share is off (§6 step 4).
 - One provider adapter per platform, in the service. When ChurchConnect's customer churches move (§6 step 6),
   ChurchConnect's copy is deleted.
 - One writer: per-platform copy stays `lpl_articles.social_versions` from the Ideas app.
@@ -90,6 +91,16 @@ brand's Page (`platform:churchconnect`).
    ChurchConnect `utils/library_share.py`) moves into the service. ChurchConnect stops company posting in the same
    change that turns on the service's hourly run. `/api/publish` on ChurchConnect forwards to the service so no
    caller breaks.
+   - The share is `library.ts`, a line-for-line port with ChurchConnect's rules unchanged. Checked against the Python
+     hour by hour over four days of real pieces, with failures and retries: identical plans. One change: a channel is
+     found by the brand it is assigned to, not by its Page name, and shares only when its **Library share** switch is
+     on (`social_channels.auto_share`, owner page). The family share and the YouTube Short are extra daily slots
+     (`social_posts.slot`); every other post counts toward one a day.
+   - While ChurchConnect's Super Admin can still post to the company Pages by hand, the share also reads those posts
+     (`cc_social_media_posts`, church `platform:churchconnect`) so a Page's day is not used twice. Removed at step 5.
+   - ChurchConnect's own share is off with `LIBRARY_SHARE=off` on its Vercel project. Turning it back on and the
+     channels' switches off reverses the move.
+   - What the share would post now: `GET /owner/library` (`?at=<time>`, `&all=1` as if every channel shared).
 5. **ChurchConnect's Super Admin** shows only Church Connect's own channels. The plain-text company tokens are
    removed from `cc_social_media_connections`.
 6. **Later:** ChurchConnect's customer churches become `tenant` brands managed by the ChurchConnect app key, so
