@@ -1,0 +1,43 @@
+# Shared email: one service, one do-not-contact list (2026-12-23)
+
+**Owner direction (owner, 2026-12-23):** "Start shared email", choosing this: one shared email service with a single
+do-not-contact list, so a person who tells one app to stop isn't contacted by another, built alongside what each app
+has now, with the apps moved over one at a time, as with the Social Publisher.
+
+## 1. What it is
+
+`shared-edge-functions/shared-email/`, a function on the shared Supabase project beside `social-publisher` and
+`ecosystem-auth-reset`. No app owns it. Calls and keys: its `README.md`.
+
+## 2. The one list
+
+`public.outreach_suppressions`, which ChurchConnect and the CRM already read and write. **Never make a second one.**
+Everything here writes through `outreach_suppress()`, the function the other writers use. An app's own subscriber
+table still says who asked for its emails; the shared list says who must not get them.
+
+## 3. Rules (do not loosen)
+
+- **A stop covers news and offers from every app.** Service email (receipts, sign-in links, answers, a visitor's
+  introduction) still goes: they asked us to stop soliciting, not to stop answering (owner, 2026-12-05).
+- **No cold email.** Marketing needs the date the person said yes (`opted_in_at`).
+- **A later yes counts for that app only.** If someone stops, then signs up again with one app, that app may write to
+  them; the others may not. A later yes never lifts a spam complaint, a bounce, a domain stop or an owner-desk stop.
+- **If the list can't be read, nothing goes out.**
+- Every marketing email carries an unsubscribe link, one-click unsubscribe and a mailing address. Opening the link
+  stops nothing (mail scanners open links); the button does.
+- `external_ref` makes a retry send once. An email that may have gone out is never sent again.
+- Each key has its own from address and a daily limit. The key is stored only as a hash.
+- Bounced addresses stay with Resend, which already refuses them for every app on the account. A bounce is not a
+  person asking us to stop, so this service does not add it to the list.
+
+## 4. Status
+
+| Step | State |
+|---|---|
+| 1. List functions, send service, stop page, hourly spam-complaint check | Built 2026-12-23 |
+| 2. Engrave Market's note list and FurFriend's newsletter use the one list, keeping their own senders | 2026-12-23, see each repo |
+| 3. Move app senders to `/v1/send`, small ones first, one at a time | Not started. No app has a key yet |
+| 4. Operate's prospect list joins the one list | Not started. Its database has not been checked |
+| 5. Keys and sends on the owner dashboard, as `/social` does for posting | Not started |
+
+ChurchConnect's own sending, its pauses and its letters are unchanged. It already uses the same list.
