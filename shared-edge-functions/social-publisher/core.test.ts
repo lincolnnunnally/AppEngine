@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   approvalHash, bearer, caption, channelStage, cleanTags, dayTaken, easternDay, futureTime, grantAllows, HttpError,
-  grantBrandsProblem, newAppKey, pyIsoUtc, safeReturn, scrub, shapePost, signState, verifyState,
+  grantBrandsProblem, keepMediaKind, newAppKey, pyIsoUtc, safeReturn, scrub, shapePost, signState, verifyState,
 } from './core.ts';
 
 const now = new Date('2026-12-22T12:00:00Z');
@@ -142,4 +142,12 @@ test('a key never mixes commercial and nonprofit brands, and tenants stay with t
   assert.match(grantBrandsProblem('snip', ['grace-church'], brands)!, /another app/);
   assert.match(grantBrandsProblem('snip', ['nope'], brands)!, /Unknown brand/);
   assert.match(grantBrandsProblem('snip', [], brands)!, /at least one/);
+});
+
+test('following a redirect never loses whether the media is a photo or a video', () => {
+  assert.equal(keepMediaKind('https://a.org/p.jpg', 'https://cdn.org/x/p.jpg?sig=1'), 'https://cdn.org/x/p.jpg?sig=1');
+  assert.equal(keepMediaKind('https://a.org/p.jpg', 'https://cdn.org/object/abc123'), 'https://a.org/p.jpg');
+  assert.equal(keepMediaKind('https://a.org/v.mp4', 'https://cdn.org/v.png'), 'https://a.org/v.mp4');
+  assert.equal(keepMediaKind('https://a.org/v.mp4', 'http://cdn.org/v.mp4'), 'https://a.org/v.mp4');
+  assert.equal(keepMediaKind('https://a.org/v.mp4', null), 'https://a.org/v.mp4');
 });

@@ -33,6 +33,19 @@ export function firstMedia(urls: unknown, exts: string[]): string | null {
   return null;
 }
 
+/**
+ * The address to hand the platform after following redirects: the final one only when it still names the same
+ * kind of file. The adapters tell a photo from a video by its extension, so an extensionless CDN address would
+ * turn a photo post into a text post.
+ */
+export function keepMediaKind(original: string, final: string | null | undefined): string {
+  if (!final || !final.startsWith('https://')) return original;
+  for (const exts of [IMAGE_EXT, VIDEO_EXT]) {
+    if (firstMedia([original], exts)) return firstMedia([final], exts) ? final : original;
+  }
+  return original;
+}
+
 export function cleanTags(tags: unknown): string[] {
   const out: string[] = [];
   for (const tag of Array.isArray(tags) ? tags : []) {

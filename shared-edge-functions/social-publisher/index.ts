@@ -11,7 +11,7 @@
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 import {
-  bearer, caption, channelStage, dayTaken, grantAllows, grantBrandsProblem, HttpError, newAppKey, REEL_GIVE_UP_SECONDS,
+  bearer, caption, channelStage, dayTaken, easternDay, grantAllows, grantBrandsProblem, HttpError, keepMediaKind, newAppKey, REEL_GIVE_UP_SECONDS,
   safeReturn, scrub, sha256Hex, shapePost, signState, timingSafeEqual, verifyState,
   type BrandRow, type Grant, type PostInput,
 } from './core.ts';
@@ -145,6 +145,12 @@ async function usableChannel(caller: Caller, id: string): Promise<Channel> {
   return c;
 }
 
+/** The brands whose posts this caller may see: a key sees only its own brands, never another key's. */
+// deno-lint-ignore no-explicit-any
+function scopeBrands(q: any, caller: Caller): any {
+  return caller.kind === 'owner' ? q : q.in('brand_slug', caller.grant.brand_slugs.length ? caller.grant.brand_slugs : ['-']);
+}
+
 function callerSlug(caller: Caller): string {
   return caller.kind === 'owner' ? 'owner' : caller.grant.app_slug;
 }
@@ -176,8 +182,8 @@ async function createPost(caller: Caller, body: PostInput) {
   const app = callerSlug(caller);
   const ref = String(body.external_ref ?? '').trim().slice(0, 200) || null;
   if (ref) {
-    const dup = must(await db.from('social_posts').select(POST_COLUMNS).eq('app_slug', app).eq('external_ref', ref)
-      .not('status', 'in', '(failed,cancelled)').limit(1).maybeSingle(), 'check for a duplicate') as Post | null;
+    const dup = must(await scopeBrands(db.from('social_posts').select(POST_COLUMNS).eq('app_slug', app).eq('external_ref', ref)
+      .not('status', 'in', '(failed,cancelled)'), caller).limit(1).maybeSingle(), 'check for a duplicate') as Post | null;
     if (dup) return { post: publicPost(dup), duplicate: true };
   }
   const channel = await usableChannel(caller, String(body.connection_id ?? body.channel_id ?? ''));
@@ -200,12 +206,19 @@ async function createPost(caller: Caller, body: PostInput) {
     media_urls: post.media_url ? [post.media_url] : null, hashtags: post.hashtags.length ? post.hashtags : null,
     format: post.format, provider: 'direct', status: scheduled ? 'scheduled' : 'publishing', scheduled_at: post.scheduled_at,
     approved_by: approvedBy, approval_hash: post.approval_hash, approved_at: now.toISOString(), attempts: scheduled ? 0 : 1,
+    eastern_day: easternDay(when),
   }).select(POST_COLUMNS).single();
   if (ins.error) {
-    if ((ins.error as { code?: string }).code === '23505' && ref) {
-      const dup = must(await db.from('social_posts').select(POST_COLUMNS).eq('app_slug', app).eq('external_ref', ref)
-        .not('status', 'in', '(failed,cancelled)').limit(1).maybeSingle(), 'read the post') as Post;
-      return { post: publicPost(dup), duplicate: true };
+    const err = ins.error as { code?: string; message?: string; details?: string };
+    const text = `${err.message ?? ''} ${err.details ?? ''}`;
+    if (err.code === '23505' && text.includes('social_posts_one_a_day')) {
+      // Another request took this channel's day a moment ago: the database holds the rule.
+      throw new HttpError(409, `${channel.account_name ?? 'This channel'} already has a post that day (Eastern). One a day per channel.`);
+    }
+    if (err.code === '23505' && ref) {
+      const dup = must(await db.from('social_posts').select(POST_COLUMNS).eq('app_slug', app).eq('brand_slug', channel.brand_slug ?? '')
+        .eq('external_ref', ref).not('status', 'in', '(failed,cancelled)').limit(1).maybeSingle(), 'read the post') as Post | null;
+      if (dup) return { post: publicPost(dup), duplicate: true };
     }
     must(ins, 'save the post');
   }
@@ -219,7 +232,7 @@ async function publicMedia(url: string): Promise<string> {
   // Meta fetches media itself and does not follow redirects reliably: hand it the final address.
   try {
     const r = await fetch(url, { method: 'HEAD', redirect: 'follow' });
-    if (r.status === 200 && r.url.startsWith('https://')) return r.url;
+    if (r.status === 200) return keepMediaKind(url, r.url);
   } catch { /* keep the address we were given */ }
   return url;
 }
@@ -232,6 +245,8 @@ async function deliver(post: Post): Promise<'published' | 'pending' | 'failed'> 
   };
   const channel = await channelById(post.channel_id).catch(() => null);
   if (!channel || channel.status !== 'connected') return fail('This channel is not connected. Connect it again on the dashboard.');
+  // Approved for one brand: never sent after the channel was moved to another (or taken off every brand).
+  if (channel.brand_slug !== post.brand_slug) return fail('This channel was moved to another brand after the post was approved. Nothing was sent.');
   const tok = await db.rpc('social_read_token', { p_channel: channel.id });
   const token = typeof tok.data === 'string' ? tok.data : '';
   if (!token) return fail('This channel has no sign-in. Connect it again on the dashboard.');
@@ -246,15 +261,24 @@ async function deliver(post: Post): Promise<'published' | 'pending' | 'failed'> 
       if (!g) return fail('YouTube is not set up on the dashboard yet.');
       const video = media.find((u: string) => u.split('?', 1)[0].toLowerCase().endsWith('.mp4'));
       if (!video) return fail('YouTube needs a video.');
-      result = await sendYouTube(realNet, g, token, video, shortTitle(post.title ?? post.text), post.text);
+      result = await sendYouTube(realNet, g, token, video, shortTitle(post.title ?? post.text), text);
     } else return fail(`${post.platform} is not a channel this service posts to.`);
     const pending = Boolean(result.pending);
     const now = new Date().toISOString();
-    await db.from('social_posts').update({
+    const receipt = {
       status: pending ? 'publishing' : 'published', published_at: pending ? null : now,
       external_post_id: result.external_post_id, post_url: result.post_url, error_message: null, note: result.note ?? null,
       reel_pending: pending, reel_sent_at: pending ? now : null, updated_at: now,
-    }).eq('id', post.id);
+    };
+    // The platform already has the post: keep trying to write the receipt rather than leave the row looking
+    // unfinished (the hourly run would then mark a published post failed).
+    for (let attempt = 1; ; attempt++) {
+      const { error } = await db.from('social_posts').update(receipt).eq('id', post.id);
+      if (!error) break;
+      console.error(`[social-publisher] receipt write ${attempt} failed for ${post.id}: ${error.message}`);
+      if (attempt >= 4) break;
+      await new Promise((r) => setTimeout(r, 500 * attempt));
+    }
     return pending ? 'pending' : 'published';
   } catch (e) {
     const name = post.platform[0].toUpperCase() + post.platform.slice(1);
@@ -450,7 +474,12 @@ async function ownerRoute(req: Request, caller: Caller, parts: string[]): Promis
     const brand = body.brand_slug ? String(body.brand_slug) : null;
     if (brand && !(await brandList()).some((x) => x.slug === brand)) throw new HttpError(400, 'Unknown brand.');
     must(await db.from('social_channels').update({ brand_slug: brand, updated_at: new Date().toISOString() }).eq('id', b), 'assign the channel');
-    return json({ success: true });
+    // Posts approved for the old brand do not go out under the new one.
+    let stale = db.from('social_posts').update({ status: 'cancelled', error_message: 'The channel was moved to another brand.', updated_at: new Date().toISOString() })
+      .eq('channel_id', b).eq('status', 'scheduled');
+    stale = brand ? stale.neq('brand_slug', brand) : stale;
+    const cancelled = must(await stale.select('id'), 'cancel posts for the old brand') as Post[];
+    return json({ success: true, cancelled: cancelled.length });
   }
   if (a === 'channels' && b && c === 'disconnect') {
     if (!(await channelById(b))) throw new HttpError(404, 'Channel not found.');
@@ -488,12 +517,13 @@ async function appRoute(req: Request, caller: Caller & { kind: 'app' }, parts: s
   if (req.method === 'POST' && a === 'preview') return json(await preview(caller, await readBody(req) as PostInput));
   if (req.method === 'POST' && a === 'posts' && !b) return json(await createPost(caller, await readBody(req) as PostInput));
   if (req.method === 'GET' && a === 'posts' && !b) {
-    const rows = must(await db.from('social_posts').select(POST_COLUMNS).eq('app_slug', caller.grant.app_slug).order('created_at', { ascending: false }).limit(100), 'read posts') as Post[];
+    const rows = must(await scopeBrands(db.from('social_posts').select(POST_COLUMNS).eq('app_slug', caller.grant.app_slug), caller)
+      .order('created_at', { ascending: false }).limit(100), 'read posts') as Post[];
     return json({ posts: rows.map(publicPost) });
   }
   if (req.method === 'GET' && a === 'posts' && b) {
     const row = /^[0-9a-f-]{36}$/i.test(b)
-      ? must(await db.from('social_posts').select(POST_COLUMNS).eq('id', b).eq('app_slug', caller.grant.app_slug).maybeSingle(), 'read the post') as Post | null
+      ? must(await scopeBrands(db.from('social_posts').select(POST_COLUMNS).eq('id', b).eq('app_slug', caller.grant.app_slug), caller).maybeSingle(), 'read the post') as Post | null
       : null;
     if (!row) throw new HttpError(404, 'Post not found.');
     return json({ post: publicPost(row) });

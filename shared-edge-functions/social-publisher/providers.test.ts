@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  metaDialogUrl, metaDiscover, ProviderError, ReelRefused, sendFacebook, sendInstagram, sendYouTube, shortTitle,
+  metaDialogUrl, metaDiscover, ProviderError, readCapped, ReelRefused, sendFacebook, sendInstagram, sendYouTube, shortTitle,
   type Net,
 } from './providers.ts';
 
@@ -139,4 +139,13 @@ test('YouTube: an expired sign-in says so; an upload kept private says why', asy
   assert.match(r.note!, /private/);
   assert.equal(shortTitle('\n  <Hello> world\nsecond'), 'Hello world');
   assert.equal(shortTitle('x'.repeat(120)).length, 100);
+});
+
+test('a video over the limit is refused without reading it whole', async () => {
+  let pulled = 0;
+  const stream = () => new ReadableStream({ pull(c) { pulled++; c.enqueue(new Uint8Array(1024)); } });
+  assert.equal(await readCapped(new Response(stream()), 4096), 'too_large');
+  assert.ok(pulled <= 6, `read ${pulled} chunks`);
+  assert.equal(await readCapped(new Response('x', { headers: { 'content-length': '999999' } }), 10), 'too_large');
+  assert.deepEqual(await readCapped(new Response(new Uint8Array([1, 2, 3])), 10), new Uint8Array([1, 2, 3]));
 });

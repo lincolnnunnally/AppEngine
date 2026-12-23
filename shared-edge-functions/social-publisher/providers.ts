@@ -241,6 +241,33 @@ export async function youtubeDiscover(net: Net, cfg: GoogleConfig, code: string)
   return [{ platform: 'youtube' as const, external_id: String(ch.id), parent_external_id: null, account_name: String(ch.snippet?.title ?? 'YouTube'), token: refresh }];
 }
 
+/** The body, or 'too_large' as soon as it passes max: a big file is never held in memory whole. */
+export async function readCapped(resp: Response, max: number): Promise<Uint8Array<ArrayBuffer> | 'too_large'> {
+  const declared = Number(resp.headers.get('content-length') ?? '');
+  if (Number.isFinite(declared) && declared > max) {
+    await resp.body?.cancel().catch(() => {});
+    return 'too_large';
+  }
+  if (!resp.body) return new Uint8Array();
+  const reader = resp.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.length;
+    if (total > max) {
+      await reader.cancel().catch(() => {});
+      return 'too_large';
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(total);
+  let at = 0;
+  for (const c of chunks) { out.set(c, at); at += c.length; }
+  return out;
+}
+
 export function shortTitle(text: string): string {
   const line = (String(text ?? '').split('\n').map((l) => l.trim()).find(Boolean) ?? 'New post').replace(/[<>]/g, '');
   return line.length <= 100 ? line : line.slice(0, 99).trimEnd() + '…';
@@ -264,9 +291,9 @@ export async function sendYouTube(net: Net, cfg: GoogleConfig, refresh: string, 
       : 'Google did not refresh the YouTube sign-in.');
   }
   const file = await net.fetch(video, { redirect: 'follow' });
-  const bytes = file.status === 200 ? new Uint8Array(await file.arrayBuffer()) : new Uint8Array();
+  const bytes = file.status === 200 ? await readCapped(file, MAX_VIDEO_BYTES) : new Uint8Array();
+  if (bytes === 'too_large') throw new ProviderError('The video is too large for a Short.');
   if (!bytes.length) throw new ProviderError('Could not fetch the video for YouTube.');
-  if (bytes.length > MAX_VIDEO_BYTES) throw new ProviderError('The video is too large for a Short.');
   const start = await net.fetch(`${YOUTUBE_UPLOAD}?uploadType=resumable&part=snippet,status`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(bytes.length) },
