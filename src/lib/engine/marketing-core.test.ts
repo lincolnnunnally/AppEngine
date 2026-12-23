@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MARKETING_SITES, monthStartUtc, summarizeResults, summarizeSites, summarizeSocial, sumUsage, type PieceRow } from "./marketing-core.ts";
+import { MARKETING_SITES, monthStartUtc, publisherPosts, summarizeResults, summarizeSites, summarizeSocial, sumUsage, type PieceRow } from "./marketing-core.ts";
 
 const NOW = new Date("2026-11-24T18:00:00Z");
 const ago = (h: number) => new Date(NOW.getTime() - h * 3_600_000).toISOString();
@@ -86,4 +86,17 @@ test("summarizeResults totals each site and ranks guides by customers, then clic
   ], "site totals come from the de-duplicated site rows; empty sites are left out");
   assert.deepEqual(top.map((g) => g.slug), ["a", "b", "c"], "sales, then clicks, then views; unseen guides are left out");
   assert.equal(top[0].url, "https://furfriend.pet/guides/a");
+});
+
+test("company posts sent by the Social Publisher land on the same Page row as ChurchConnect's", () => {
+  const moved = publisherPosts(
+    [{ channel_id: "new-cc", status: "published", source: "library", text: "Today\nlink", post_url: "https://fb/1", created_at: "2026-12-23T13:07:40Z" }],
+    [{ id: "new-cc", account_name: "Church Connect", platform: "facebook" }]
+  );
+  const old = [{ connection_id: "old-cc", status: "published", source: "library", content: "Yesterday", created_at: "2026-12-22T13:07:40Z" }];
+  const pages = summarizeSocial([...old, ...moved.posts], { "old-cc": "Church Connect (facebook)", ...moved.names });
+  assert.equal(pages.length, 1);
+  assert.equal(pages[0].published, 2);
+  assert.equal(pages[0].automatic, 2);
+  assert.equal(pages[0].latest?.text, "Today");
 });
