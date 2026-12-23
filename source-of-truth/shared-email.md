@@ -36,7 +36,7 @@ table still says who asked for its emails; the shared list says who must not get
 |---|---|
 | 1. List functions, send service, stop page, hourly spam-complaint check | Built 2026-12-23 |
 | 2. Engrave Market's note list and FurFriend's newsletter use the one list, keeping their own senders | 2026-12-23, see each repo |
-| 3. Move app senders to `/v1/send`, small ones first, one at a time | Started. All of FurFriend's email except tag alerts moved 2026-12-23 (owner: "Move FurFriend first", "Move partner emails", "Move order emails", "Move resets and links"); its tag alerts (a finder reaching a pet's owner) still use its own sender. Its own sender is also the backup: it sends only when the service answers 401, 429 or 503, which it returns before anything goes out. Copy that rule for the next app, so nobody gets two copies |
+| 3. Move app senders to `/v1/send`, small ones first, one at a time | Started. All of FurFriend's email moved 2026-12-23 (owner: "Move FurFriend first", "Move partner emails", "Move order emails", "Move resets and links", "Move tag alerts"). Its own sender is the backup: it sends only when the service answers 401, 429 or 503, which it returns before anything goes out. Copy that rule for the next app, so nobody gets two copies. The exception is an email where a missed one is worse than a second copy, like FurFriend's tag alerts: there the app's own sender steps in on any failure, after 8 seconds |
 | 4. Operate's prospect list joins the one list | Not started. Its database has not been checked |
 | 5. Keys and sends on the owner dashboard, as `/social` does for posting | Not started |
 
