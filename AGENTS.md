@@ -87,6 +87,18 @@ This block is synced from `lincolnnunnally/AppEngine` `source-of-truth/shared-ow
 Edit it there, then run `npm run agent-rules:sync -- <repo dir>`; edits made here are overwritten.
 <!-- LPL-OWNER-ASKS:END -->
 
+## Save what a job learned (owner, 2026-12-23; on trial here and in ChurchConnect)
+
+1. Every pull request description carries `**Learned:** ... **Saved:** ...`, or `**Learned:** none, because ...`. The
+   "Learned and saved" check fails without it. This repo is public: write "Saved: the private brain" for anything
+   private, with no link or note name.
+2. If the job changed one of Lincoln's decisions, update that app's decision page as soon as it is merged. Fetch the
+   app's clone, then run from here
+   `node scripts/decision-index.mjs --keep-others --out <LPL checkout>/knowledge/decisions <app checkout>` and merge the
+   result into LPL. If someone else merged a page first, start again from LPL `main` and rerun; never merge the pages by
+   hand. No access to LPL: say so in the pull request. The daily refresh catches it the next morning.
+
+
 ## Built something Lincoln can use himself? Put it on his Tools page (owner, 2026-12-03)
 
 A grader, report page, prospect list, demo, outreach console or admin page he'd open on purpose

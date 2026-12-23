@@ -99,6 +99,13 @@ test('end to end: finds a rulings page, drops withdrawn pages, and refuses a run
   assert.match(readFileSync(path.join(out, 'b.md'), 'utf8'), /\$49 a month/);
   assert.match(readFileSync(path.join(out, 'README.md'), 'utf8'), /^3 dated decisions[^]*\[a\]\(a\.md\) \| 2 \| 2026-11-06[^]*\[b\]\(b\.md\) \| 1 \| 2026-12-04/m);
 
+  // Updating one app keeps the date of the last full read, so a stopped daily refresh still shows.
+  const readme = path.join(out, 'README.md');
+  writeFileSync(readme, 'Last verified: 2026-01-02 (generated from 2 repos) by x\n');
+  run('--keep-others', a);
+  run('--keep-others', a);
+  assert.match(readFileSync(readme, 'utf8'), /^Last verified: 2026-01-02 \(generated from 2 repos; a read again \d{4}-\d{2}-\d{2}\)/m);
+
   repo('b', 'x.md', 'Withdrawn.\n');
   run(a, b);
   assert.equal(existsSync(path.join(out, 'b.md')), false);

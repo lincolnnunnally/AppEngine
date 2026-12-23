@@ -8,14 +8,15 @@
 //
 //   node scripts/decision-index.mjs --out <LPL checkout>/knowledge/decisions <repoDir...>
 //       Write one page per repo plus README.md. Reads origin/<default branch> of each clone (fetch first).
-//       Add --keep-others to pass only the repos that changed (the daily refresh): other pages stay as they are.
+//       Add --keep-others to update one app right after its decision changed: other pages, and the date of the
+//       last full read, stay as they are.
 //   node scripts/decision-index.mjs --find "word word" <repoDir...>
 //       Print the matching decisions, newest first. Writes nothing.
 //
 // The pages quote private repos. AppEngine is public, so --out refuses to write inside it.
 
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -208,10 +209,12 @@ function main(argv) {
 
   mkdirSync(out, { recursive: true });
   // A page left from an earlier run would keep showing decisions that are gone.
-  const scanned = new Set(dirs.map((dir) => `${describeRepo(dir).name}.md`));
+  const repoNames = dirs.map((dir) => describeRepo(dir).name);
+  const scanned = new Set(repoNames.map((name) => `${name}.md`));
+  const oldReadme = existsSync(path.join(out, 'README.md')) ? readFileSync(path.join(out, 'README.md'), 'utf8') : '';
   const old = readdirSync(out).filter((f) => f.endsWith('.md') && f !== 'README.md' && readFileSync(path.join(out, f), 'utf8').includes(GENERATED));
   const unscanned = old.filter((f) => !scanned.has(f));
-  // --keep-others is the daily run: only the repos that changed are passed, and every other page stays as it is.
+  // --keep-others updates only the repos passed; every other page stays as it is.
   const keep = argv.includes('--keep-others');
   if (unscanned.length && !keep) {
     console.error(`Not run: ${unscanned.join(', ')} came from repos missing from this run. Clone them and pass them too, add --keep-others to update only the repos passed, or delete the page if the repo is gone.`);
@@ -226,7 +229,11 @@ function main(argv) {
   rows.push(...repos.map(({ repo, items }) => ({ name: repo.name, count: items.length, newest: items.map((d) => d.date).sort().at(-1) })));
   rows.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
   const total = rows.reduce((n, r) => n + r.count, 0);
-  const read = keep ? `${dirs.length} changed repos read again, the other pages kept` : `generated from ${dirs.length} repos`;
+  const today = new Date().toISOString().slice(0, 10);
+  // A one-app update must not renew the date: the weekly check uses it to notice that the daily refresh stopped.
+  const last = keep && unscanned.length && /^Last verified: (\d{4}-\d{2}-\d{2}) \((generated from \d+ repos)/m.exec(oldReadme);
+  const again = `${dirs.length === 1 ? repoNames[0] : `${dirs.length} repos`} read again ${today}`;
+  const read = last ? `${last[2]}; ${again}` : keep ? `${again}, the other pages kept` : `generated from ${dirs.length} repos`;
   writeFileSync(
     path.join(out, 'README.md'),
     [
@@ -235,7 +242,7 @@ function main(argv) {
       `${total} dated decisions, found in the files where they were written down. Look here before asking him or proposing`,
       'a direction: open the page for the app and search it for the topic. The newest decision on a topic wins.',
       '',
-      `Last verified: ${new Date().toISOString().slice(0, 10)} (${read}) by AppEngine \`scripts/decision-index.mjs\`. Do not edit these pages. A`,
+      `Last verified: ${last ? last[1] : today} (${read}) by AppEngine \`scripts/decision-index.mjs\`. Do not edit these pages. A`,
       'line can also be a note about a decision, so read the linked file before calling something settled. A',
       'decision shows up here only when the line that records it says "owner" or "Lincoln" beside its date, for example',
       '`(owner, 2026-12-22)`. Something missing here may still have been decided; search the app\'s repo too.',

@@ -46,7 +46,11 @@ test('an unreadable doc says the token is the cause, and only then', () => {
 test('an inbox note is reported when it has no status or has been open too long', () => {
   const inbox = { repo: 'o/r', path: 'knowledge/inbox', maxOpenDays: 7 };
   const check = (text) => assessNote(inbox, '2026-12-10-topic.md', text, '2026-12-22');
-  assert.equal(check('**Status:** filed'), null);
+  assert.match(check('**Status:** filed'), /no "Filed in:"/);
+  assert.match(check('Status: filed\nFiled in: the brain'), /no "Filed in:"/);
+  assert.equal(check('Status: filed\nFiled in: [Brain](../../BRAIN.md) (step 4)'), null);
+  assert.equal(check('Status: filed\n**Curated:** [Brain](../../BRAIN.md)'), null);
+  assert.equal(check('Status: filed\n**Curated destination:** [Brain](../../BRAIN.md)'), null);
   assert.equal(check('Status: open'), 'open for 12 days (allowed 7)');
   assert.equal(assessNote(inbox, '2026-12-20-topic.md', 'Status: open', '2026-12-22'), null);
   assert.match(check('We talked about the status of things'), /has no "Status/);
