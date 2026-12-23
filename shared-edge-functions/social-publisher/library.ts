@@ -423,13 +423,24 @@ export function planYoutubeShorts(pieces: Piece[], channels: Chan[], shared: Sha
   return plan;
 }
 
+/**
+ * A post as the planners read it. A send that started and never reported back (outcome_unknown) may have gone
+ * out: it counts as sent on the day it was tried, so the share neither retries that piece nor uses that day again.
+ */
+export function asShared<T extends Shared & { outcome_unknown?: boolean | null }>(row: T): Shared {
+  if (!row.outcome_unknown) return row;
+  return { ...row, status: 'published', published_at: row.published_at ?? row.scheduled_at ?? row.created_at ?? null };
+}
+
 /** Every share due now, in ChurchConnect's order: each Page, each Instagram, the family share, the Shorts. */
 export function planAll(pieces: Piece[], channels: Chan[], recent: Shared[], turns: Shared[], now: Date): Planned[] {
+  // A Short is one of the channel's posts for the day: posts made by hand or by an app count too.
+  const youtubeHistory = [...turns, ...recent.filter((r) => !r.library_ref)];
   return [
     ...planShares(pieces, channels, recent, now),
     ...planShares(pieces, channels, recent, now, 'instagram'),
     ...planFamilyShare(pieces, channels, turns, now),
-    ...planYoutubeShorts(pieces, channels, turns, now),
+    ...planYoutubeShorts(pieces, channels, youtubeHistory, now),
   ];
 }
 

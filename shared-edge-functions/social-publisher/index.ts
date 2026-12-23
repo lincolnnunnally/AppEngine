@@ -19,7 +19,7 @@ import {
   googleDialogUrl, metaDialogUrl, metaDiscover, ProviderError, realNet, reelStatus, ReelRefused, sendFacebook,
   sendInstagram, sendYouTube, shortTitle, youtubeDiscover, type DiscoveredAccount, type GoogleConfig, type MetaConfig,
 } from './providers.ts';
-import { LIBRARY_APPS, planAll, slotId, when as readTime, type Chan, type Piece, type Planned, type Shared } from './library.ts';
+import { asShared, LIBRARY_APPS, planAll, slotId, when as readTime, type Chan, type Piece, type Planned, type Shared } from './library.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -322,8 +322,9 @@ async function run(limit = 20) {
   }
 
   // A send that started and never finished is marked, not retried: retrying could post twice.
+  // outcome_unknown keeps the library share from sending it again (library.ts asShared).
   const stuck = must(await db.from('social_posts').update({
-    status: 'failed', error_message: 'The send did not finish. Check the channel before posting it again.', updated_at: new Date().toISOString(),
+    status: 'failed', outcome_unknown: true, error_message: 'The send did not finish. Check the channel before posting it again.', updated_at: new Date().toISOString(),
   }).eq('status', 'publishing').eq('reel_pending', false).lt('updated_at', new Date(now - STUCK_MINUTES * 60_000).toISOString())
     .select('id'), 'mark unfinished sends') as Post[];
   out.stuck = stuck.length;
@@ -347,7 +348,7 @@ async function run(limit = 20) {
 
 // ------------------------------------------------------------------ the library share (library.ts)
 
-const SHARED_COLUMNS = 'channel_id,library_ref,status,slot,source,hidden,format,media_urls,created_at,scheduled_at,published_at';
+const SHARED_COLUMNS = 'channel_id,library_ref,status,slot,source,hidden,format,media_urls,created_at,scheduled_at,published_at,outcome_unknown';
 // ChurchConnect's company posts (church_id platform:churchconnect) count too while its Super Admin can still post to
 // the company Pages by hand: a Page's day used there is not used again here. Read only. Remove at cutover step 5.
 const CC_OWNER = 'platform:churchconnect';
@@ -378,7 +379,8 @@ async function libraryInputs(now: Date) {
     if (mine) { ccChannel.set(String(r.id), mine); ccChannel.set(String(r.doc.id ?? r.id), mine); }
   }
   const rows: Shared[] = [
-    ...((must(own, 'read posts') ?? []) as (Shared & { channel_id: string })[]).map((r) => ({ ...r, connection_id: r.channel_id })),
+    ...((must(own, 'read posts') ?? []) as unknown as (Omit<Shared, 'connection_id'> & { channel_id: string; outcome_unknown: boolean })[])
+      .map((r) => asShared({ ...r, connection_id: r.channel_id })),
     ...((must(ccPosts, 'read ChurchConnect posts') ?? []) as { doc: Record<string, any> }[])
       .map(({ doc }) => ({ ...doc, connection_id: ccChannel.get(String(doc.connection_id)) ?? null } as Shared))
       .filter((r) => r.connection_id),

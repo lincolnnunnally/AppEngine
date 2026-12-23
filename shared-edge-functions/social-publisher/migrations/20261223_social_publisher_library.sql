@@ -12,3 +12,6 @@ create unique index social_posts_one_a_day on public.social_posts (channel_id, e
   where status in ('scheduled', 'publishing', 'published') and eastern_day is not null and slot is null;
 create index if not exists social_posts_library_ref on public.social_posts (channel_id, library_ref)
   where library_ref is not null;
+
+-- A send that started and never reported back may have gone out: the library share must not send that piece again.
+alter table public.social_posts add column if not exists outcome_unknown boolean not null default false;

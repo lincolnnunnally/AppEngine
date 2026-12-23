@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  planAll, planFamilyShare, planShares, planYoutubeShorts, slotId, trackedUrl, youtubePool, type Chan, type Shared,
+  asShared, planAll, planFamilyShare, planShares, planYoutubeShorts, slotId, trackedUrl, youtubePool, type Chan, type Shared,
 } from './library.ts';
 
 const chan = (id: string, platform: string, brand: string, extra: Partial<Chan> = {}): Chan => ({
@@ -99,4 +99,21 @@ test('Facebook links are tagged; a share row id is stable per slot', async () =>
     'https://a.b/c?utm_source=facebook&utm_medium=organic_social&utm_campaign=it%27s&utm_content=own_card');
   assert.equal(await slotId('library-share:x:2026-12-22:0'), await slotId('library-share:x:2026-12-22:0'));
   assert.notEqual(await slotId('library-share:x:2026-12-22:0'), await slotId('library-share:x:2026-12-22:1'));
+});
+
+test('a send that never reported back is not retried and holds its day', () => {
+  const unknown = asShared({ connection_id: 'cc-fb', library_ref: 'churchconnect:a', status: 'failed', source: 'library',
+    outcome_unknown: true, created_at: '2026-12-22T13:07:00Z', scheduled_at: '2026-12-22T13:07:00Z' } as Shared);
+  assert.deepEqual(planShares([piece('churchconnect', 'a'), piece('churchconnect', 'b')], [CC], [unknown], MORNING), []);
+  const tomorrow = new Date('2026-12-23T14:00:00Z');
+  const plan = planShares([piece('churchconnect', 'a'), piece('churchconnect', 'b')], [CC], [unknown], tomorrow);
+  assert.deepEqual(plan.map((p) => p.library_ref), ['churchconnect:b']);
+});
+
+test('a Short does not go out on a day the YouTube channel already has a post made by hand', () => {
+  const yt = chan('cc-yt', 'youtube', 'churchconnect');
+  const reel = piece('churchconnect', 'r', { social_line: 'L', reel_url: 'https://x/r.mp4' });
+  const hand: Shared = { connection_id: 'cc-yt', status: 'scheduled', scheduled_at: '2026-12-22T22:00:00Z', created_at: '2026-12-22T12:00:00Z' };
+  assert.deepEqual(planAll([reel], [yt], [hand], [], MORNING), []);
+  assert.equal(planAll([reel], [yt], [], [], MORNING).length, 1);
 });
