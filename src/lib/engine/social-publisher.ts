@@ -25,6 +25,8 @@ export type SocialChannel = {
   connected_by: string | null;
   last_error: string | null;
   parent_account_id: string | null;
+  /** Shares new library pieces from the Ideas app by itself (the company library share). */
+  auto_share?: boolean;
   stage: "blocked" | "authorized" | "mapped" | "posting tested";
 };
 export type SocialGrant = {

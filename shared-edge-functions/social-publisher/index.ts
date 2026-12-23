@@ -11,14 +11,15 @@
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 import {
-  bearer, caption, channelStage, dayTaken, easternDay, grantAllows, grantBrandsProblem, HttpError, keepMediaKind, newAppKey, REEL_GIVE_UP_SECONDS,
-  safeReturn, scrub, sha256Hex, shapePost, signState, timingSafeEqual, verifyState,
+  approvalHash, bearer, caption, channelStage, dayTaken, easternDay, grantAllows, grantBrandsProblem, HttpError, keepMediaKind, newAppKey, REEL_GIVE_UP_SECONDS,
+  pyIsoUtc, safeReturn, scrub, sha256Hex, shapePost, signState, timingSafeEqual, verifyState,
   type BrandRow, type Grant, type PostInput,
 } from './core.ts';
 import {
   googleDialogUrl, metaDialogUrl, metaDiscover, ProviderError, realNet, reelStatus, ReelRefused, sendFacebook,
   sendInstagram, sendYouTube, shortTitle, youtubeDiscover, type DiscoveredAccount, type GoogleConfig, type MetaConfig,
 } from './providers.ts';
+import { asShared, LIBRARY_APPS, planAll, slotId, when as readTime, type Chan, type Piece, type Planned, type Shared } from './library.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -79,6 +80,7 @@ type Channel = {
   id: string; platform: string; external_id: string; parent_external_id: string | null; account_name: string | null;
   brand_slug: string | null; status: string; token_secret_id: string | null; token_kind: string | null;
   connected_at: string | null; updated_at: string; last_error: string | null; connected_by: string | null;
+  auto_share?: boolean;
 };
 type Post = Record<string, any>;
 
@@ -320,18 +322,106 @@ async function run(limit = 20) {
   }
 
   // A send that started and never finished is marked, not retried: retrying could post twice.
+  // outcome_unknown keeps the library share from sending it again (library.ts asShared).
   const stuck = must(await db.from('social_posts').update({
-    status: 'failed', error_message: 'The send did not finish. Check the channel before posting it again.', updated_at: new Date().toISOString(),
+    status: 'failed', outcome_unknown: true, error_message: 'The send did not finish. Check the channel before posting it again.', updated_at: new Date().toISOString(),
   }).eq('status', 'publishing').eq('reel_pending', false).lt('updated_at', new Date(now - STUCK_MINUTES * 60_000).toISOString())
     .select('id'), 'mark unfinished sends') as Post[];
   out.stuck = stuck.length;
+
+  // New library pieces for the channels that share automatically: queued due now, so this run sends them.
+  let library: unknown = null;
+  try {
+    library = await libraryShare(new Date(now));
+  } catch (e) {
+    console.error(`[social-publisher] library share: ${(e as Error).message}`);
+    library = { error: 'The library share did not run this hour.' };
+  }
 
   const due = must(await db.rpc('social_claim_due', { p_limit: limit }), 'claim due posts') as Post[];
   for (const p of due) {
     const r = await deliver(p);
     out[r === 'published' ? 'published' : r === 'pending' ? 'pending' : 'failed']++;
   }
-  return { success: true, ...out };
+  return { success: true, ...out, library };
+}
+
+// ------------------------------------------------------------------ the library share (library.ts)
+
+const SHARED_COLUMNS = 'channel_id,library_ref,status,slot,source,hidden,format,media_urls,created_at,scheduled_at,published_at,outcome_unknown';
+// ChurchConnect's company posts (church_id platform:churchconnect) count too while its Super Admin can still post to
+// the company Pages by hand: a Page's day used there is not used again here. Read only. Remove at cutover step 5.
+const CC_OWNER = 'platform:churchconnect';
+const DAY = 86400_000;
+
+type LibChannel = Chan & { external_id: string };
+
+async function libraryInputs(now: Date) {
+  const iso = (ms: number) => new Date(ms).toISOString();
+  const t = now.getTime();
+  const [chans, pieces, own, ccPosts, ccConns] = await Promise.all([
+    db.from('social_channels').select('id,platform,external_id,brand_slug,account_name,status,token_secret_id,auto_share'),
+    db.from('lpl_articles').select('id,app,slug,kind,title,excerpt,seo_description,social_post,social_line,social_versions,reel_url,published_at,publish_at')
+      .eq('status', 'published').in('app', LIBRARY_APPS)
+      .or(`and(published_at.gte.${iso(t - 2 * DAY)},published_at.lte.${iso(t)}),and(published_at.is.null,publish_at.gte.${iso(t - 2 * DAY)},publish_at.lte.${iso(t)})`)
+      .limit(200),
+    db.from('social_posts').select(SHARED_COLUMNS)
+      .or(`created_at.gte.${iso(t - 21 * DAY)},scheduled_at.gte.${iso(t - 3 * DAY)},published_at.gte.${iso(t - 3 * DAY)}`),
+    db.from('cc_social_media_posts').select('doc').eq('doc->>church_id', CC_OWNER)
+      .or(`doc->>created_at.gte.${iso(t - 21 * DAY)},doc->>scheduled_at.gte.${iso(t - 3 * DAY)},doc->>published_at.gte.${iso(t - 3 * DAY)}`),
+    db.from('cc_social_media_connections').select('id,doc').eq('doc->>church_id', CC_OWNER),
+  ]);
+  const channels = must(chans, 'read channels') as LibChannel[];
+  const byAccount = new Map(channels.map((c) => [`${c.platform}|${c.external_id}`, c.id]));
+  const ccChannel = new Map<string, string>();
+  for (const r of (must(ccConns, 'read ChurchConnect channels') ?? []) as { id: string; doc: Record<string, string> }[]) {
+    const mine = byAccount.get(`${r.doc.platform}|${r.doc.account_id}`);
+    if (mine) { ccChannel.set(String(r.id), mine); ccChannel.set(String(r.doc.id ?? r.id), mine); }
+  }
+  const rows: Shared[] = [
+    ...((must(own, 'read posts') ?? []) as unknown as (Omit<Shared, 'connection_id'> & { channel_id: string; outcome_unknown: boolean })[])
+      .map((r) => asShared({ ...r, connection_id: r.channel_id })),
+    ...((must(ccPosts, 'read ChurchConnect posts') ?? []) as { doc: Record<string, any> }[])
+      .map(({ doc }) => ({ ...doc, connection_id: ccChannel.get(String(doc.connection_id)) ?? null } as Shared))
+      .filter((r) => r.connection_id),
+  ];
+  const latest = (r: Shared) => Math.max(...[r.created_at, r.scheduled_at, r.published_at].map((v) => readTime(v)?.getTime() ?? 0));
+  const recent = rows.filter((r) => latest(r) >= t - 3 * DAY);
+  const turns = rows.filter((r) => r.library_ref && (readTime(r.created_at)?.getTime() ?? 0) >= t - 21 * DAY);
+  const live = ((must(pieces, 'read the library') ?? []) as Piece[])
+    .map((p) => ({ ...p, published_at: p.published_at ?? p.publish_at }))
+    .sort((a, b) => (readTime(b.published_at)?.getTime() ?? 0) - (readTime(a.published_at)?.getTime() ?? 0));
+  return { channels, pieces: live, recent, turns };
+}
+
+/** Queue the library pieces due now on the channels that share automatically. dryRun returns the plan only. */
+async function libraryShare(now: Date, opts: { dryRun?: boolean; allChannels?: boolean } = {}) {
+  const input = await libraryInputs(now);
+  const channels = opts.allChannels ? input.channels.map((c) => ({ ...c, auto_share: true })) : input.channels;
+  if (!channels.some((c) => c.auto_share)) return { planned: 0, note: 'No channel shares library pieces automatically.' };
+  const plan: Planned[] = planAll(input.pieces, channels, input.recent, input.turns, now);
+  if (opts.dryRun) return { at: now.toISOString(), planned: plan.length, plan };
+  const queued: string[] = [];
+  for (const it of plan) {
+    const ch = channels.find((c) => c.id === it.connection_id)!;
+    const media = it.media_urls ?? null;
+    const row = {
+      id: await slotId(it.slot_key), brand_slug: ch.brand_slug, channel_id: ch.id, platform: it.platform, app_slug: 'library',
+      source: 'library', library_ref: it.library_ref, slot: it.slot ?? null, title: it.title ?? null, text: it.text,
+      media_urls: media, hashtags: null, format: it.format ?? null, provider: 'direct', status: 'scheduled',
+      scheduled_at: now.toISOString(), approved_by: 'library share (owner, 2026-11-24)', approved_at: now.toISOString(),
+      approval_hash: await approvalHash({ connection_id: ch.id, text: it.text, title: it.title ?? null, media_url: media?.[0] ?? null, hashtags: [], format: it.format ?? null, scheduled_at: pyIsoUtc(now) }),
+      attempts: 0, eastern_day: easternDay(now),
+    };
+    const { error } = await db.from('social_posts').insert(row);
+    if (error) {
+      // 23505: an overlapping run already queued this slot, or the channel's day was taken a moment ago.
+      if ((error as { code?: string }).code !== '23505') console.error(`[social-publisher] library insert: ${error.message}`);
+      continue;
+    }
+    queued.push(`${ch.account_name ?? ch.id} (${it.platform})`);
+  }
+  return { planned: queued.length, channels: queued };
 }
 
 // ------------------------------------------------------------------ connect (owner)
@@ -413,7 +503,7 @@ async function overview() {
   const cfg = await config();
   const [brands, channels, grants, posts, published] = await Promise.all([
     db.from('social_brands').select('*').order('name'),
-    db.from('social_channels').select('id,platform,external_id,parent_external_id,account_name,brand_slug,status,token_secret_id,connected_at,connected_by,updated_at,last_error').order('account_name'),
+    db.from('social_channels').select('id,platform,external_id,parent_external_id,account_name,brand_slug,status,token_secret_id,connected_at,connected_by,updated_at,last_error,auto_share').order('account_name'),
     db.from('social_app_grants').select('id,app_slug,label,brand_slugs,can_publish,can_manage_channels,created_by,created_at,revoked_at,last_used_at').order('created_at', { ascending: false }),
     db.from('social_posts').select(POST_COLUMNS).order('created_at', { ascending: false }).limit(100),
     db.from('social_posts').select('channel_id').eq('status', 'published'),
@@ -421,8 +511,9 @@ async function overview() {
   const tested = new Set((must(published, 'read posts') as { channel_id: string }[]).map((p) => p.channel_id));
   return {
     brands: must(brands, 'read brands'),
-    channels: (must(channels, 'read channels') as Channel[]).map((c) => ({
+    channels: (must(channels, 'read channels') as unknown as Channel[]).map((c) => ({
       ...publicChannel(c), parent_account_id: c.parent_external_id, connected_by: c.connected_by, last_error: c.last_error,
+      auto_share: Boolean(c.auto_share),
       stage: channelStage(c, tested.has(c.id)),
     })),
     grants: must(grants, 'read keys'),
@@ -438,6 +529,13 @@ async function ownerRoute(req: Request, caller: Caller, parts: string[]): Promis
   const [a, b, c] = parts;
   const body = req.method === 'POST' ? await readBody(req) : {};
   if (req.method === 'GET' && a === 'overview') return json(await overview());
+  if (req.method === 'GET' && a === 'library') {
+    // What the library share would queue: now, or at a given time, optionally as if every channel shared.
+    const q = new URL(req.url).searchParams;
+    const at = q.get('at') ? new Date(String(q.get('at'))) : new Date();
+    if (Number.isNaN(at.getTime())) throw new HttpError(400, 'at must be a date and time.');
+    return json(await libraryShare(at, { dryRun: true, allChannels: q.get('all') === '1' }));
+  }
   if (req.method !== 'POST') throw new HttpError(405, 'Use POST.');
   if (a === 'connect') return json(await startConnect(caller, body));
   if (a === 'preview') return json(await preview(caller, body as PostInput));
@@ -480,6 +578,14 @@ async function ownerRoute(req: Request, caller: Caller, parts: string[]): Promis
     stale = brand ? stale.neq('brand_slug', brand) : stale;
     const cancelled = must(await stale.select('id'), 'cancel posts for the old brand') as Post[];
     return json({ success: true, cancelled: cancelled.length });
+  }
+  if (a === 'channels' && b && c === 'auto_share') {
+    const ch = await channelById(b);
+    if (!ch) throw new HttpError(404, 'Channel not found.');
+    const on = body.on === true;
+    if (on && (!ch.brand_slug || ch.status !== 'connected')) throw new HttpError(400, 'Assign the channel to a brand and connect it first.');
+    must(await db.from('social_channels').update({ auto_share: on, updated_at: new Date().toISOString() }).eq('id', b), 'change sharing');
+    return json({ success: true, auto_share: on });
   }
   if (a === 'channels' && b && c === 'disconnect') {
     if (!(await channelById(b))) throw new HttpError(404, 'Channel not found.');

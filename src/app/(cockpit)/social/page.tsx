@@ -3,7 +3,7 @@ import { canAccessEngineOwner } from "@/lib/auth/access";
 import { loadSocialOverview } from "@/lib/engine/social-publisher";
 import { brandChecklist, brandsByKind, CONNECT_ERRORS, PLATFORM_LABEL, STAGE_LABEL, unassigned } from "@/lib/engine/social-publisher-core";
 import { IssueKeyForm, ProviderSettingsForm } from "@/components/engine/social-forms";
-import { assignAction, cancelPostAction, connectAction, disconnectAction, revokeKeyAction } from "./actions";
+import { assignAction, autoShareAction, cancelPostAction, connectAction, disconnectAction, revokeKeyAction } from "./actions";
 
 // Social Publisher (owner, 2026-12-22): one posting service for every app, not run by ChurchConnect.
 // Here the owner connects Pages and channels, says which brand each belongs to, gives apps keys, and sees
@@ -134,6 +134,7 @@ export default async function SocialPage({ searchParams }: { searchParams: Searc
                           <th>Channel</th>
                           <th>Status</th>
                           <th>Brand</th>
+                          <th>Library share</th>
                           <th></th>
                         </tr>
                       </thead>
@@ -162,6 +163,19 @@ export default async function SocialPage({ searchParams }: { searchParams: Searc
                                   Save
                                 </button>
                               </form>
+                            </td>
+                            <td>
+                              {c.is_connected && c.brand ? (
+                                <form action={autoShareAction}>
+                                  <input type="hidden" name="channel_id" value={c.id} />
+                                  <input type="hidden" name="on" value={c.auto_share ? "0" : "1"} />
+                                  <button className="dx-btn" type="submit" title="New guides and articles from the Ideas app, one a day">
+                                    {c.auto_share ? "On: turn off" : "Off: turn on"}
+                                  </button>
+                                </form>
+                              ) : (
+                                <span className="dx-note">Off</span>
+                              )}
                             </td>
                             <td>
                               {c.is_connected ? (
