@@ -166,7 +166,9 @@ to post for"). Built and live.**
     family sites'.
   - An app posts nowhere until its own Page is connected (owner task
     `churchconnect-connect-a-facebook-page-for-each-business-so-its-guides-post-to-it`).
-  - Sanctuary AVL falls back to the Church Connect Page.
+  - No app falls back to another app's Page. Sanctuary AVL did post on the Church Connect Page until the owner
+    stopped it (owner, 2026-12-23: "This AVL post doesn't make sense without some other context ... let's just stop
+    posting Sanctuary AVL on Church Connect"). A post must make sense to someone who sees only that Page.
   - `GET /api/admin/social/channels-by-app` (super admin) shows which app has which channel.
 - **Adding an app.** Do these in order:
   1. Give its site a `/guides` page that reads its published `lpl_articles` rows (FurFriend, Groundwork and
