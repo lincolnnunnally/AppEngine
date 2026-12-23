@@ -93,6 +93,12 @@ test('end to end: finds a rulings page, drops withdrawn pages, and refuses a run
   run(a, b);
   assert.match(readFileSync(path.join(out, 'a.md'), 'utf8'), /coasters are \$5 each/);
   assert.throws(() => run(a), /b\.md came from repos missing/);
+
+  repo('a', 'owner-rulings.md', '## 2026-11-05 — Remembered wood coasters are $5 each\n\n## 2026-11-06 — Free shipping\n\nYes.\n');
+  run('--keep-others', a);
+  assert.match(readFileSync(path.join(out, 'b.md'), 'utf8'), /\$49 a month/);
+  assert.match(readFileSync(path.join(out, 'README.md'), 'utf8'), /^3 dated decisions[^]*\[a\]\(a\.md\) \| 2 \| 2026-11-06[^]*\[b\]\(b\.md\) \| 1 \| 2026-12-04/m);
+
   repo('b', 'x.md', 'Withdrawn.\n');
   run(a, b);
   assert.equal(existsSync(path.join(out, 'b.md')), false);
