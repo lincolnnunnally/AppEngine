@@ -5637,7 +5637,7 @@
       ],
       "kind": "credential",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": "https://github.com/settings/personal-access-tokens",
       "source": "AppEngine PR (fleet read token)",
       "requestedBy": "Claude Code",

@@ -11,7 +11,8 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const HOW = `Add one line to the pull request description (editing it runs this check again):
+export const HOW = `Add one line to the pull request description (editing it runs this check again; the newest
+"learned" run counts, an older red one stays in the list):
 
   **Learned:** <the decision, result or lesson>. **Saved:** <file, issue or link>
   **Learned:** none, because <why there was nothing to keep>
