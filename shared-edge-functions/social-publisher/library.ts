@@ -27,10 +27,16 @@ export const FAMILY_SLOT = 'family';
 export const YOUTUBE_SLOT = 'youtube';
 export const FAMILY_BRAND = 'uug';
 
-/** lpl_articles.app -> the public URL of a piece and the brand whose channels carry it. */
-export const APPS: Record<string, { url: string; brand: string }> = {
+/**
+ * lpl_articles.app -> the public URL of a piece, the brand whose channels carry it and, when set, the only
+ * lpl_articles.section its channels share. Church Connect's channels share only the stories of a church need and
+ * the feature built for it (owner, 2026-12-23: "let's focus our posts on needs and solutions that Church Connect
+ * helps solve"), which the Ideas app writes in section church-office (lane churchconnect-stories). Its devotionals,
+ * verses and pastoral articles stay on churchconnect.cloud.
+ */
+export const APPS: Record<string, { url: string; brand: string; sections?: string[] }> = {
   'uug': { url: 'https://www.unitedundergod.org/articles/{slug}', brand: 'uug' },
-  'churchconnect': { url: 'https://www.churchconnect.cloud/guides/{slug}', brand: 'churchconnect' },
+  'churchconnect': { url: 'https://www.churchconnect.cloud/guides/{slug}', brand: 'churchconnect', sections: ['church-office'] },
   'sanctuary-avl': { url: 'https://sanctuaryavl.unitedundergod.org/guides/{slug}', brand: 'sanctuary-avl' },
   'kids-need-dads': { url: 'https://kidsneeddad.com/articles/{slug}', brand: 'knd' },
   'rally': { url: 'https://rally.unitedundergod.org/articles/{slug}', brand: 'rally' },
@@ -128,6 +134,12 @@ function pieceUrl(p: Piece, map: Record<string, string>): string | null {
 }
 
 const APP_URLS: Record<string, string> = Object.fromEntries(Object.entries(APPS).map(([a, v]) => [a, v.url]));
+
+/** Whether an app's own channels share this piece: any piece, or only its sections when the app names some. */
+export function forOwnChannels(p: Piece): boolean {
+  const only = APPS[str(p.app)]?.sections;
+  return !only || only.includes(str(p.section));
+}
 
 export function cardUrl(p: Piece, platform = 'facebook'): string | null {
   const id = str(p.id).trim();
@@ -261,6 +273,7 @@ export function planShares(pieces: Piece[], channels: Chan[], shared: Shared[], 
   const fresh = pieces.filter((p) => {
     const live = when(p.published_at);
     if (!live || live > now || now.getTime() - live.getTime() > SHARE_WINDOW_MS || !pieceUrl(p, APP_URLS)) return false;
+    if (!forOwnChannels(p)) return false;
     return !(platform === 'instagram' && !cardUrl(p));
   });
   fresh.sort((a, b) => {
@@ -410,6 +423,7 @@ export function planYoutubeShorts(pieces: Piece[], channels: Chan[], shared: Sha
     const fresh = pieces.filter((p) => {
       const live = when(p.published_at);
       if (!(str(p.app) in pool) || !str(p.slug).trim() || !cardUrl(p) || !reelUrl(p)) return false;
+      if (conn.brand_slug !== FAMILY_BRAND && !forOwnChannels(p)) return false;
       return Boolean(live && live <= now && now.getTime() - live.getTime() <= SHARE_WINDOW_MS && !done.has(libraryRef(p)));
     });
     if (!fresh.length) continue;

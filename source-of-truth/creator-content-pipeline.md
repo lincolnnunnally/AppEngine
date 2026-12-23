@@ -169,6 +169,12 @@ to post for"). Built and live.**
   - No app falls back to another app's Page. Sanctuary AVL did post on the Church Connect Page until the owner
     stopped it (owner, 2026-12-23: "This AVL post doesn't make sense without some other context ... let's just stop
     posting Sanctuary AVL on Church Connect"). A post must make sense to someone who sees only that Page.
+  - The Church Connect Page and Instagram share only Church Connect's stories of a church need and the feature
+    built to meet it (owner, 2026-12-23: "let's focus our posts on needs and solutions that Church Connect helps
+    solve ... we built these features to solve problems they're solving problems so that people can have a better
+    experience"). The Ideas app writes one a day (lane `churchconnect-stories`, section `church-office`, only
+    ChurchConnect's verified features); the Social Publisher's `APPS` names that section for `churchconnect`. Its
+    devotionals, verses and pastoral articles stay on churchconnect.cloud and are not posted.
   - `GET /api/admin/social/channels-by-app` (super admin) shows which app has which channel.
 - **Adding an app.** Do these in order:
   1. Give its site a `/guides` page that reads its published `lpl_articles` rows (FurFriend, Groundwork and

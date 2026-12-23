@@ -361,7 +361,7 @@ async function libraryInputs(now: Date) {
   const t = now.getTime();
   const [chans, pieces, own, ccPosts, ccConns] = await Promise.all([
     db.from('social_channels').select('id,platform,external_id,brand_slug,account_name,status,token_secret_id,auto_share'),
-    db.from('lpl_articles').select('id,app,slug,kind,title,excerpt,seo_description,social_post,social_line,social_versions,reel_url,published_at,publish_at')
+    db.from('lpl_articles').select('id,app,section,slug,kind,title,excerpt,seo_description,social_post,social_line,social_versions,reel_url,published_at,publish_at')
       .eq('status', 'published').in('app', LIBRARY_APPS)
       .or(`and(published_at.gte.${iso(t - 2 * DAY)},published_at.lte.${iso(t)}),and(published_at.is.null,publish_at.gte.${iso(t - 2 * DAY)},publish_at.lte.${iso(t)})`)
       .limit(200),

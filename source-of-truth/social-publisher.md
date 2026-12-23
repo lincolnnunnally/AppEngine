@@ -101,6 +101,9 @@ brand's Page (`platform:churchconnect`).
    - ChurchConnect's own share is off with `LIBRARY_SHARE=off` on its Vercel project. Turning it back on and the
      channels' switches off reverses the move.
    - What the share would post now: `GET /owner/library` (`?at=<time>`, `&all=1` as if every channel shared).
+   - Two changes since the port (owner, 2026-12-23): no app falls back to another brand's Page (Sanctuary AVL no
+     longer posts on Church Connect's), and an app may name the only sections its channels share (`APPS[..].sections`;
+     Church Connect shares only its need-and-feature stories, section `church-office`).
 5. **ChurchConnect's Super Admin** shows only Church Connect's own channels. The plain-text company tokens are
    removed from `cc_social_media_connections`.
 6. **Later:** ChurchConnect's customer churches become `tenant` brands managed by the ChurchConnect app key, so
