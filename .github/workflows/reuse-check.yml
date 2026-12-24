@@ -1,0 +1,39 @@
+name: Reuse check
+
+# Is this pull request rebuilding something that is already shared, or editing a copy instead of its home?
+# What it checks and how to answer it: scripts/check-reuse.mjs. Other repos call this same file, so the check lives once:
+#
+#   on: { pull_request: { types: [opened, edited, synchronize, reopened, ready_for_review] } }
+#   permissions: { contents: read }
+#   jobs: { reuse: { uses: lincolnnunnally/AppEngine/.github/workflows/reuse-check.yml@main } }
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reuse-check-${{ github.repository }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  reuse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The merge commit and its first parent: exactly what this pull request changes.
+      - uses: actions/checkout@v5
+        with:
+          path: pr
+          fetch-depth: 2
+          persist-credentials: false
+      # The check and the shared files, from AppEngine main (in AppEngine itself, from the pull request).
+      - uses: actions/checkout@v5
+        with:
+          repository: lincolnnunnally/AppEngine
+          ref: ${{ github.repository == 'lincolnnunnally/AppEngine' && github.sha || 'main' }}
+          path: appengine
+          persist-credentials: false
+      - run: node appengine/scripts/check-reuse.mjs pr

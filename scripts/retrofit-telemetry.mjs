@@ -8,6 +8,9 @@
 //   node scripts/retrofit-telemetry.mjs --apply         # write the files
 //   node scripts/retrofit-telemetry.mjs --apply --only furfriend,toner
 //
+// To bring an app that already has the tracker up to date, use scripts/shared-code.mjs sync <repo dir> instead.
+// An app added here also needs a line under "copies" in source-of-truth/shared-capabilities.json.
+//
 // Idempotent: an app that already has the client is reported as "ok" and skipped,
 // so this is safe to re-run after adding a new app to the ecosystem.
 

@@ -5,6 +5,7 @@
 // The thing most worth guarding here is DRIFT: the same client now lives in ~20
 // repos, so a fix applied to a copy instead of the canonical source would look
 // like it worked while most apps kept the bug.
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -61,33 +62,9 @@ runStep("the module emits the canonical client, not a fork of it", () => {
   ]);
 });
 
-runStep("retrofitted apps still match the canonical source byte for byte", () => {
-  const canonical = readFile("shared-client/lpl-telemetry/telemetry.ts");
-  const workspace = path.resolve(repoRoot, "../..");
-
-  // Only the TypeScript copies are compared directly. The two plain-JavaScript
-  // CRA apps carry a transpiled copy, which cannot be byte-equal by definition.
-  const tsCopies = [
-    "furfriend/src/lib/telemetry.ts",
-    "childfirst-solutions/src/lib/telemetry.ts",
-    "toner-management-app/src/lib/telemetry.ts",
-    "presence-moments/lib/telemetry.ts"
-  ];
-
-  let checked = 0;
-  for (const rel of tsCopies) {
-    const full = path.join(workspace, rel);
-    if (!fs.existsSync(full)) continue; // repo not checked out on this machine
-    if (fs.readFileSync(full, "utf8") !== canonical) {
-      throw new Error(`${rel} has drifted from shared-client/lpl-telemetry/telemetry.ts — ` +
-        `fix the canonical source and re-run scripts/retrofit-telemetry.mjs`);
-    }
-    checked += 1;
-  }
-
-  if (checked === 0) {
-    console.log("  (no sibling repos checked out; drift comparison skipped)");
-  }
+runStep("this repo's own copy of the tracker is the current one", () => {
+  // Every other app's copy is compared on GitHub each week: scripts/shared-code.mjs fleet.
+  execFileSync(process.execPath, ["scripts/shared-code.mjs", "check", repoRoot], { stdio: "inherit" });
 });
 
 runStep("the ingest function gates on registry + origin, and drops PII", () => {

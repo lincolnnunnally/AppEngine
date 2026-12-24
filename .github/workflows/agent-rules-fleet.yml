@@ -15,6 +15,8 @@ name: Agent Rules Fleet Check
 # The same run checks that the status docs in source-of-truth/living-docs.json
 # were verified against the live thing recently (scripts/check-doc-freshness.mjs),
 # because on 2026-12-19 the focus log and the completion board still showed July.
+# It also checks that every app's copy of a shared file is the current one
+# (scripts/shared-code.mjs), because 18 of 22 copies of the visitor tracker were old.
 on:
   schedule:
     - cron: "23 14 * * 1"
@@ -57,6 +59,15 @@ jobs:
           node scripts/check-doc-freshness.mjs --report freshness.md
           echo "status=$?" >> "$GITHUB_OUTPUT"
 
+      - name: Check the copies of shared code are current
+        id: shared
+        env:
+          GH_TOKEN: ${{ secrets.FLEET_READ_TOKEN || secrets.GROWTH_LOOP_GH_TOKEN || github.token }}
+        run: |
+          set +e
+          node scripts/shared-code.mjs fleet --report shared.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+
       - name: Update the tracking issue
         if: vars.APPENGINE_COST_GOVERNANCE_PAUSED != 'true'
         env:
@@ -64,11 +75,14 @@ jobs:
           REPO: ${{ github.repository }}
           STATUS: ${{ steps.fleet.outputs.status }}
           FRESHNESS: ${{ steps.freshness.outputs.status }}
+          SHARED: ${{ steps.shared.outputs.status }}
         run: |
-          title="Agent rules or status docs are out of date"
+          title="Agent rules, status docs or shared code are out of date"
           printf '\n' >> report.md
           cat freshness.md >> report.md
-          if [ "$FRESHNESS" != "0" ]; then STATUS=1; fi
+          printf '\n' >> report.md
+          cat shared.md >> report.md
+          if [ "$FRESHNESS" != "0" ] || [ "$SHARED" != "0" ]; then STATUS=1; fi
           open=$(gh api "repos/$REPO/issues?state=open&labels=agent-rules-drift&per_page=1" --jq '.[0].number // empty')
           if [ "$STATUS" != "0" ]; then
             body="$(cat report.md)

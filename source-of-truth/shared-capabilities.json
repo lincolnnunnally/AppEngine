@@ -1,0 +1,208 @@
+{
+  "about": "One home for each shared capability. Agents and scripts/shared-code.mjs read this; the table in module-catalog.md is generated from it. mode: service = apps call it, one deploy reaches all of them; copied = one source file, copied into each app by the tool; rules = each app runs its own code against the same cases; per_app = not shared yet, the strongest existing code is named so it is reused and not written again.",
+  "verified": "2026-12-24",
+  "capabilities": [
+    {
+      "slug": "analytics", "area": "Analytics and customer acquisition", "mode": "service",
+      "home": "AppEngine shared-edge-functions/ecosystem-telemetry (service), shared-client/lpl-telemetry (tracker)",
+      "interface": "shared-edge-functions/ecosystem-telemetry/README.md, ad-attribution.md",
+      "tests": "shared-edge-functions/ecosystem-telemetry/*.test.ts",
+      "boundary": "No name, email, IP or user agent. Private links are masked on arrival.",
+      "update": "A counting or privacy rule: change the service, deploy once. A tracker change: npm run shared-code -- sync <repo dir>",
+      "status": "live"
+    },
+    {
+      "slug": "email", "area": "Email and do-not-contact", "mode": "service",
+      "home": "AppEngine shared-edge-functions/shared-email",
+      "interface": "shared-email.md", "tests": "shared-edge-functions/shared-email/core.test.ts",
+      "boundary": "One key per app; the do-not-contact list is shared, message content is not.",
+      "update": "Change the service, deploy once.",
+      "status": "live", "note": "Some apps still send through their own provider call; move one when you work on its email."
+    },
+    {
+      "slug": "social", "area": "Social publishing", "mode": "service",
+      "home": "AppEngine shared-edge-functions/social-publisher",
+      "interface": "social-publisher.md, creator-content-pipeline.md",
+      "tests": "shared-edge-functions/social-publisher/*.test.ts",
+      "boundary": "Company channels only, with the owner's approval rules. Churches' own pages stay in ChurchConnect.",
+      "update": "Change the service, deploy once.",
+      "status": "live"
+    },
+    {
+      "slug": "event-places", "area": "Events, registration and waiting lists", "mode": "rules",
+      "home": "commons contracts/event-places.v1.json",
+      "interface": "commons docs/EVENTS.md", "tests": "Each consumer runs every case in CI",
+      "boundary": "Rules only. Sign-ups stay in each app's own tables.",
+      "update": "Change the rule and its cases in Commons, then npm run shared-code -- sync <repo dir>",
+      "status": "live"
+    },
+    {
+      "slug": "group-buy", "area": "Group purchasing", "mode": "service",
+      "home": "AppEngine src/lib/group-buy and src/app/api/group-buy",
+      "interface": "src/lib/group-buy", "tests": "src/lib/group-buy/*.test.ts",
+      "boundary": "Offers are shared; orders belong to the app that took them.",
+      "update": "Change the service, deploy once.", "status": "live"
+    },
+    {
+      "slug": "password-reset", "area": "Password reset", "mode": "service",
+      "home": "AppEngine shared-edge-functions/ecosystem-auth-reset",
+      "interface": "identity-auth-standard.md", "tests": "None in this repo",
+      "boundary": "Shared sign-in accounts only.",
+      "update": "Change the service, deploy once.", "status": "live"
+    },
+    {
+      "slug": "growth-loop", "area": "Growth checks and follow-up issues", "mode": "service",
+      "home": "AppEngine shared-edge-functions/growth-loop",
+      "interface": "The notes at the top of shared-edge-functions/growth-loop/index.ts", "tests": "scripts/growth-loop-dispatch.test.mjs",
+      "boundary": "Counts, never people.", "update": "Change the service, deploy once.", "status": "live"
+    },
+    {
+      "slug": "websites", "area": "Websites and branding", "mode": "service",
+      "home": "ai-website-design (builds and publishes the site), easypeazy (sells it)",
+      "interface": "POST /api/provision on ai-website.design", "tests": "easypeazy scripts/prove-it-works.py",
+      "boundary": "Each customer's site is its own row and address.",
+      "update": "Change ai-website-design, deploy once.", "status": "live"
+    },
+    {
+      "slug": "content", "area": "Written content and per-platform captions", "mode": "service",
+      "home": "ideas-app (writes), lpl_articles (stores)",
+      "interface": "creator-content-pipeline.md", "tests": "In ideas-app",
+      "boundary": "Published pieces only.", "update": "Change ideas-app, deploy once.", "status": "live"
+    },
+    {
+      "slug": "auth", "area": "Sign-in, profiles and permissions", "mode": "per_app",
+      "home": "None yet. Rules: identity-auth-standard.md",
+      "boundary": "A person's access in one app never grants access in another.",
+      "status": "per_app", "note": "The shared sign-in question is open (auth-unification-decision__DRAFT.md). Reuse the app's own sign-in; do not add a new one."
+    },
+    {
+      "slug": "crm", "area": "CRM and follow-up", "mode": "per_app",
+      "home": "AppEngine src/lib/engine/lpl-crm.ts (our own sales), ChurchConnect (a church's people)",
+      "boundary": "A customer's people never enter our CRM.", "status": "per_app"
+    },
+    {
+      "slug": "sms", "area": "Text messages", "mode": "per_app",
+      "home": "Strongest code: ChurchConnect backend/routes/church_sms.py and sms_service.py",
+      "boundary": "Consent and opt-out belong to the sender the person agreed to.", "status": "per_app"
+    },
+    {
+      "slug": "payments", "area": "Payments, subscriptions and invoicing", "mode": "per_app",
+      "home": "Strongest code: ChurchConnect (subscriptions, giving), operate (invoices)",
+      "boundary": "Separate Stripe accounts on purpose. Never share a key, price or webhook between them.",
+      "status": "per_app", "note": "Share the pattern, never the account."
+    },
+    {
+      "slug": "domains", "area": "Domains", "mode": "per_app",
+      "home": "Strongest code: AppEngine src/lib/engine/domains.ts and domain-purchase.ts, easypeazy",
+      "status": "per_app"
+    },
+    {
+      "slug": "geo", "area": "Directories, maps and distance", "mode": "per_app",
+      "home": "Strongest code: ChurchConnect church directory", "status": "per_app",
+      "note": "Address lookup is written separately in about 12 apps: the next candidate for one service."
+    },
+    {
+      "slug": "commerce", "area": "Catalogs, orders and inventory", "mode": "per_app",
+      "home": "Strongest code: LaserEngraving (orders, proofs), TotalTonerManagement (supplies)", "status": "per_app"
+    },
+    {
+      "slug": "design-files", "area": "Design tools, files and QR codes", "mode": "per_app",
+      "home": "Strongest code: LaserEngraving design studio, commons event QR poster", "status": "per_app",
+      "note": "QR codes are made separately in about 13 apps, all with small libraries: copy the Commons pattern."
+    },
+    {
+      "slug": "tasks", "area": "Workflows, tasks and approvals", "mode": "service",
+      "home": "AppEngine source-of-truth/owner-tasks.json and /api/engine/owner-tasks",
+      "interface": "owner-task-queue.md", "tests": "scripts/owner-task.mjs check",
+      "boundary": "The owner's list only. Customers' tasks stay in their app.",
+      "update": "Change AppEngine, deploy once.", "status": "live"
+    },
+    {
+      "slug": "ai", "area": "AI calls", "mode": "per_app",
+      "home": "Rules: ai-runtime-standard.md. One wrapper per app, no central gateway (settled)",
+      "boundary": "The provider is chosen by how personal the text is.", "status": "per_app"
+    }
+  ],
+  "copies": [
+    {
+      "capability": "analytics", "repo": "AppEngine", "source": "shared-client/lpl-telemetry/telemetry.ts",
+      "to": {
+        "AppEngine": "src/lib/telemetry.ts", "ChurchConnect": "src/lib/telemetry.ts", "LaserEngraving": "src/lib/telemetry.ts",
+        "RebuildingDads": "src/lib/telemetry.ts", "TotalTonerManagement": "src/lib/telemetry.ts",
+        "ai-website-design": "src/lib/telemetry.ts", "app-rally": "src/lib/telemetry.ts", "best-life": "src/lib/telemetry.ts",
+        "childfirst-solutions": "src/lib/telemetry.ts", "commons": "src/lib/telemetry.ts", "dreamstand": "src/lib/telemetry.ts",
+        "furfriend": "src/lib/telemetry.ts", "ideas-app": "src/lib/telemetry.ts", "immerse": "src/lib/telemetry.ts",
+        "live-on-mission": "src/lib/telemetry.ts", "operate": "src/lib/telemetry.ts", "plenty": "src/lib/telemetry.ts",
+        "presence-moments": "lib/telemetry.ts", "sandlot": "src/lib/telemetry.ts", "snip-landing": "src/lib/telemetry.ts",
+        "speak-to-me": "lib/telemetry.ts", "united-under-god": "src/lib/telemetry.ts"
+      }
+    },
+    {
+      "capability": "analytics", "repo": "AppEngine", "source": "shared-client/lpl-telemetry/TelemetryProvider.tsx",
+      "to": {
+        "AppEngine": "src/lib/TelemetryProvider.tsx", "ai-website-design": "src/lib/TelemetryProvider.tsx",
+        "best-life": "src/lib/TelemetryProvider.tsx", "childfirst-solutions": "src/lib/TelemetryProvider.tsx",
+        "dreamstand": "src/lib/TelemetryProvider.tsx", "furfriend": "src/lib/TelemetryProvider.tsx",
+        "ideas-app": "src/lib/TelemetryProvider.tsx", "immerse": "src/lib/TelemetryProvider.tsx",
+        "live-on-mission": "src/lib/TelemetryProvider.tsx", "plenty": "src/lib/TelemetryProvider.tsx",
+        "presence-moments": "lib/TelemetryProvider.tsx", "sandlot": "src/lib/TelemetryProvider.tsx",
+        "speak-to-me": "lib/TelemetryProvider.tsx"
+      }
+    },
+    {
+      "capability": "analytics", "repo": "AppEngine", "source": "shared-client/lpl-telemetry/telemetry-spa.ts",
+      "to": {
+        "ChurchConnect": "src/lib/telemetry-spa.ts", "LaserEngraving": "src/lib/telemetry-spa.ts",
+        "RebuildingDads": "src/lib/telemetry-spa.ts", "TotalTonerManagement": "src/lib/telemetry-spa.ts"
+      }
+    },
+    {
+      "capability": "analytics", "repo": "AppEngine", "source": "shared-client/lpl-telemetry/js/telemetry.js",
+      "to": {
+        "Kindred-Connection": "frontend/src/lib/telemetry.js", "aligned-souls": "frontend/src/lib/telemetry.js",
+        "easypeazy": "frontend/src/lib/telemetry.js"
+      }
+    },
+    {
+      "capability": "analytics", "repo": "AppEngine", "source": "shared-client/lpl-telemetry/js/telemetry-spa.js",
+      "to": { "Kindred-Connection": "frontend/src/lib/telemetry-spa.js", "aligned-souls": "frontend/src/lib/telemetry-spa.js" }
+    },
+    {
+      "capability": "analytics", "repo": "AppEngine", "source": "shared-client/lpl-telemetry/landing.js",
+      "to": {
+        "ChurchConnect": "public/lpl-landing.js", "Kindred-Connection": "frontend/public/lpl-landing.js",
+        "aligned-souls": "frontend/public/lpl-landing.js"
+      }
+    },
+    {
+      "capability": "event-places", "repo": "commons", "source": "contracts/event-places.v1.json",
+      "to": { "ChurchConnect": "backend/shared_rules/event-places.v1.json" }
+    }
+  ],
+  "guards": [
+    {
+      "capability": "email",
+      "adds": "api\\.resend\\.com|new Resend\\(|from ['\"]resend['\"]|^\\s*import resend\\b|resend\\.Emails|api\\.sendgrid\\.com|smtplib\\.SMTP|nodemailer",
+      "instead": "Send through the shared email service (shared-email.md). It checks the one do-not-contact list."
+    },
+    {
+      "capability": "email",
+      "adds": "create table[^;(]*(suppress|unsubscrib|opt_?out|do_not_contact)", "flags": "i",
+      "instead": "There is one do-not-contact list: mail_stopped and mail_stop (shared-email.md)."
+    },
+    {
+      "capability": "social",
+      "adds": "graph\\.(facebook|instagram)\\.com|api\\.linkedin\\.com|api\\.(twitter|x)\\.com|open\\.tiktokapis\\.com|googleapis\\.com/upload/youtube",
+      "instead": "Post through the Social Publisher (social-publisher.md)."
+    },
+    {
+      "capability": "analytics",
+      "adds": "googletagmanager\\.com|google-analytics\\.com|connect\\.facebook\\.net|\\bfbq\\(|\\bgtag\\(|posthog|mixpanel|plausible\\.io",
+      "instead": "Use the shared tracker and ad-attribution.md; do not add a pixel or a second analytics tool."
+    }
+  ],
+  "guardHomes": {
+    "AppEngine": ["shared-edge-functions/", "shared-client/", "source-of-truth/", "scripts/check-reuse"],
+    "ChurchConnect": ["backend/routes/meta_connect.py", "backend/routes/youtube_connect.py"]
+  }
+}
