@@ -79,18 +79,27 @@
       if (bare) { utm.ref = bare; put(ss, 'lpl_utm', JSON.stringify(utm)); }
     }
 
-    // The arrival, kept across visits (telemetry.ts rememberArrival).
+    function consent() {
+      if (nav.globalPrivacyControl === true) return 'declined';
+      var v = get(ls, 'lpl_ad_consent');
+      return v === 'granted' || v === 'declined' ? v : 'unset';
+    }
+
+    // The arrival, kept across visits (telemetry.ts rememberArrival). After a "no" to ad measurement a click
+    // reference is neither kept nor written again, and the same reference seen twice keeps the time it arrived.
+    var declined = consent() === 'declined';
     var touch = { at: new Date().toISOString() }, tagged = false, clicks = {};
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (k) {
       var v = q.get(k); if (v) { touch[k] = v.slice(0, 120); tagged = true; }
     });
-    CLICK_KEYS.forEach(function (k) { var v = q.get(k); if (v) clicks[k] = { value: v.slice(0, 512), at: touch.at }; });
+    CLICK_KEYS.forEach(function (k) { var v = q.get(k); if (v && !declined) clicks[k] = { value: v.slice(0, 512), at: touch.at }; });
     var attr = readJson(ls, 'lpl_attr');
+    if (declined && attr.click_ids) { delete attr.click_ids; put(ls, 'lpl_attr', JSON.stringify(attr)); }
     if (tagged || Object.keys(clicks).length) {
       touch.landing_path = path;
       if (ref) touch.referrer = ref;
       var merged = attr.click_ids || {};
-      Object.keys(clicks).forEach(function (k) { merged[k] = clicks[k]; });
+      Object.keys(clicks).forEach(function (k) { if (!merged[k] || merged[k].value !== clicks[k].value) merged[k] = clicks[k]; });
       attr = {
         first: attr.first && fresh(attr.first.at, 90 * DAY) ? attr.first : touch,
         last: touch,
@@ -116,11 +125,6 @@
     var liveClick = attr.click_ids && attr.click_ids.oppref && fresh(attr.click_ids.oppref.at, 30 * DAY);
     if (!liveClick) return;
 
-    function consent() {
-      if (nav.globalPrivacyControl === true) return 'declined';
-      var v = get(ls, 'lpl_ad_consent');
-      return v === 'granted' || v === 'declined' ? v : 'unset';
-    }
     function setConsent(yes) {
       put(ls, 'lpl_ad_consent', yes ? 'granted' : 'declined');
       if (!yes) {

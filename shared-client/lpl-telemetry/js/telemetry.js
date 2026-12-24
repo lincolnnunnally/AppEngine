@@ -128,13 +128,22 @@ function fresh(at, maxAge) {
     const t = at ? Date.parse(at) : NaN;
     return Number.isFinite(t) && Date.now() - t <= maxAge;
 }
+/** The address already recorded on this page load, with the visitor's answer at the time. */
+let recorded = '';
 /**
  * Remember how this visitor arrived, across visits. The session's UTM tags (lpl_utm) are forgotten after
  * 30 idle minutes, which loses the campaign for anyone who reads today and signs up next week. This keeps
  * the first and the latest tagged arrival for 90 days and an ad click reference for 30, on this device.
+ *
+ * Every event calls this, so an address is recorded once: using the page is not a new arrival, and must not
+ * restart those 30 days. After a "no" to ad measurement a click reference is neither kept nor written again.
  */
 function rememberArrival() {
-    const params = new URLSearchParams(window.location.search);
+    const declined = adConsent() === 'declined';
+    if (declined)
+        forgetClicks();
+    const search = window.location.search;
+    const params = new URLSearchParams(search);
     const touch = { at: new Date().toISOString() };
     let tagged = false;
     for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) {
@@ -147,22 +156,34 @@ function rememberArrival() {
     const clicks = {};
     for (const key of CLICK_ID_KEYS) {
         const value = params.get(key);
-        if (value)
+        if (value && !declined)
             clicks[key] = { value: value.slice(0, 512), at: touch.at };
     }
     const clicked = Object.keys(clicks).length > 0;
     if (!tagged && !clicked)
         return;
+    // A "yes" given on the landing page itself still counts, so the answer is part of what was recorded.
+    const arrival = `${declined} ${search}`;
+    if (arrival === recorded)
+        return;
+    recorded = arrival;
     touch.landing_path = safePath(window.location.pathname);
     const ref = referrerOrigin();
     if (ref)
         touch.referrer = ref;
     const stored = readAttribution();
+    // The same reference again (a reload, a restored tab) is the same click: it keeps the time it arrived.
+    for (const [key, click] of Object.entries(clicks)) {
+        const before = stored.click_ids?.[key];
+        if (before?.value === click.value)
+            clicks[key] = before;
+    }
     const next = {
         first: stored.first && fresh(stored.first.at, ATTRIBUTION_MAX_AGE_MS) ? stored.first : touch,
         last: touch,
-        click_ids: { ...(stored.click_ids ?? {}), ...clicks },
     };
+    if (!declined)
+        next.click_ids = { ...(stored.click_ids ?? {}), ...clicks };
     safeSet('localStorage', ATTRIBUTION_KEY, JSON.stringify(next));
 }
 /** A browser's Global Privacy Control or Do Not Track signal is a "no" nobody has to click. */
@@ -179,18 +200,21 @@ export function adConsent() {
     const value = safeGet('localStorage', AD_CONSENT_KEY);
     return value === 'granted' || value === 'declined' ? value : 'unset';
 }
+/** Remove any ad click reference kept on this device. The campaign tags stay. */
+function forgetClicks() {
+    const stored = readAttribution();
+    if (!stored.click_ids)
+        return;
+    delete stored.click_ids;
+    safeSet('localStorage', ATTRIBUTION_KEY, JSON.stringify(stored));
+}
 /** Record the visitor's answer. A "no" also forgets any ad click reference already kept. */
 export function setAdConsent(granted) {
     if (!isBrowser())
         return;
     safeSet('localStorage', AD_CONSENT_KEY, granted ? 'granted' : 'declined');
-    if (!granted) {
-        const stored = readAttribution();
-        if (stored.click_ids) {
-            delete stored.click_ids;
-            safeSet('localStorage', ATTRIBUTION_KEY, JSON.stringify(stored));
-        }
-    }
+    if (!granted)
+        forgetClicks();
 }
 /**
  * How this visitor arrived, for the app's own server to keep with a new account or a payment. Send it in
@@ -360,6 +384,7 @@ export function initTelemetry(options) {
     };
     if (config.respectDoNotTrack && doNotTrackEnabled()) {
         disabled = true;
+        forgetClicks();
         if (config.debug)
             console.info('[lpl-telemetry] disabled by Do Not Track');
         return;

@@ -124,3 +124,99 @@ test("tagged links, visit boundaries and blocked storage", async () => {
   assert.equal(signup.anon_id, (view as typeof signup).anon_id, "same visitor with storage blocked");
   assert.equal(signup.utm.utm_campaign, "lost-dog", "the sign-up keeps the guide's campaign with storage blocked");
 });
+
+// A "no" to ad measurement (the browser's signal, or the visitor's answer) means the click reference is not kept
+// on the device either, and using a page is not a new arrival (Codex review, 2026-12-24).
+test("an ad click is not kept after a no, and one arrival keeps one time", async () => {
+  let search = "";
+  const ls = mem();
+  const ss = mem();
+  const nav: Record<string, unknown> = {};
+  const load = async (n: number) => {
+    Object.assign(globalThis, {
+      window: { location: { get search() { return search; }, pathname: "/" }, navigator: nav, addEventListener() {}, localStorage: ls, sessionStorage: ss },
+      document: { referrer: "", addEventListener() {}, visibilityState: "visible" }
+    });
+    Object.defineProperty(globalThis, "navigator", { configurable: true, value: { sendBeacon: () => true } });
+    // A query string gives a fresh copy of the module, as a page load does.
+    const T = await import(`../../../shared-client/lpl-telemetry/telemetry.ts?load=${n}`);
+    T.initTelemetry({ app: "test" });
+    return T;
+  };
+  const kept = () => JSON.parse(ls.getItem("lpl_attr") ?? "{}");
+  const realNow = Date.now;
+  const RealDate = Date;
+  let ahead = 0;
+  globalThis.Date = class extends RealDate {
+    constructor(...a: unknown[]) { super(...((a.length ? a : [realNow() + ahead]) as [number])); }
+    static now() { return realNow() + ahead; }
+  } as DateConstructor;
+  const day = 24 * 60 * 60 * 1000;
+  try {
+    // Allowed or not asked yet: kept, with the time it arrived, however long the page is used.
+    search = "?utm_source=chatgpt&oppref=click-one";
+    let T = await load(1);
+    T.trackPageView();
+    const arrived = kept();
+    assert.equal(arrived.click_ids.oppref.value, "click-one");
+    ahead = 20 * day;
+    T.track("activated");
+    assert.deepEqual(kept(), arrived, "an event on the same page is not a new arrival");
+    ahead = 31 * day;
+    assert.equal(T.getAttribution().click_ids, undefined, "the reference still ends after 30 days");
+    T = await load(2);
+    T.trackPageView();
+    assert.equal(kept().click_ids.oppref.at, arrived.click_ids.oppref.at, "reloading the page does not renew the same click");
+
+    // A new click is a new arrival.
+    search = "?utm_source=chatgpt&oppref=click-two";
+    T.trackPageView();
+    assert.equal(T.getAttribution().click_ids.oppref.value, "click-two");
+
+    // The visitor says no: forgotten, and nothing on the same address brings it back. The campaign stays.
+    T.setAdConsent(false);
+    T.track("activated");
+    T.getAttribution();
+    assert.ok(!ls.getItem("lpl_attr")!.includes("click-two"));
+    T = await load(3);
+    T.trackPageView();
+    assert.ok(!ls.getItem("lpl_attr")!.includes("click-two"), "nor after a reload");
+    assert.equal(kept().last.utm_source, "chatgpt");
+    T.setAdConsent(true);
+    T.track("activated");
+    assert.equal(kept().click_ids.oppref.value, "click-two", "a later yes on the same page counts");
+
+    // The browser's own signal: a reference kept before is removed, and a new one is never written.
+    nav.globalPrivacyControl = true;
+    search = "";
+    T = await load(4);
+    T.trackPageView();
+    assert.ok(!ls.getItem("lpl_attr")!.includes("click-two"));
+    search = "?oppref=click-three";
+    T.trackPageView();
+    assert.ok(!ls.getItem("lpl_attr")!.includes("click-three"));
+  } finally {
+    globalThis.Date = RealDate;
+  }
+});
+
+test("the landing-page tracker keeps the same two promises", async () => {
+  const { readFileSync } = await import("node:fs");
+  const code = readFileSync(new URL("../../../shared-client/lpl-telemetry/landing.js", import.meta.url), "utf8");
+  const ls = mem();
+  const visit = (search: string, gpc = false) => new Function("window", "document", "navigator", "location", "crypto", code)(
+    { localStorage: ls, sessionStorage: mem(), crypto },
+    { currentScript: { getAttribute: (k: string) => (k === "data-app" ? "test" : null) }, referrer: "" },
+    { globalPrivacyControl: gpc, sendBeacon: () => true }, { search, pathname: "/" }, crypto);
+  visit("?oppref=click-one");
+  const first = JSON.parse(ls.getItem("lpl_attr")!).click_ids.oppref;
+  assert.equal(first.value, "click-one");
+  await new Promise((r) => setTimeout(r, 5));
+  visit("?oppref=click-one");
+  assert.equal(JSON.parse(ls.getItem("lpl_attr")!).click_ids.oppref.at, first.at);
+  visit("", true);
+  assert.ok(!ls.getItem("lpl_attr")!.includes("click-one"));
+  visit("?utm_source=chatgpt&oppref=click-two", true);
+  assert.ok(!ls.getItem("lpl_attr")!.includes("click-two"));
+  assert.equal(JSON.parse(ls.getItem("lpl_attr")!).last.utm_source, "chatgpt");
+});
