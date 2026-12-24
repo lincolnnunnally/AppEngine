@@ -1,5 +1,5 @@
 {
-  "about": "One home for each shared capability. Agents and scripts/shared-code.mjs read this; the table in module-catalog.md is generated from it. mode: service = apps call it, one deploy reaches all of them; copied = one source file, copied into each app by the tool; rules = each app runs its own code against the same cases; per_app = not shared yet, the strongest existing code is named so it is reused and not written again.",
+  "about": "One home for each shared capability. Agents and scripts/shared-code.mjs read this; the table in module-catalog.md is generated from it. mode: service = apps call it, one deploy reaches all of them; copied = one source file, copied into each app by the tool; rules = each app runs its own code against the same cases; client = how the file that calls the service is recognised (scripts/check-shared-move.mjs); per_app = not shared yet, the strongest existing code is named so it is reused and not written again.",
   "verified": "2026-12-24",
   "capabilities": [
     {
@@ -15,6 +15,7 @@
       "slug": "email", "area": "Email and do-not-contact", "mode": "service",
       "home": "AppEngine shared-edge-functions/shared-email",
       "interface": "shared-email.md", "tests": "shared-edge-functions/shared-email/core.test.ts",
+      "client": "functions/v1/shared-email",
       "boundary": "One key per app; the do-not-contact list is shared, message content is not.",
       "update": "Change the service, deploy once.",
       "status": "live", "note": "Some apps still send through their own provider call; move one when you work on its email."
@@ -100,6 +101,7 @@
       "slug": "places", "area": "Address lookup", "mode": "service",
       "home": "AppEngine src/lib/geo/place-lookup.ts and /api/places, app client shared-client/place-lookup",
       "interface": "location-proximity-module.md", "tests": "src/lib/geo/place-lookup.test.ts",
+      "client": "appengine\\.unitedundergod\\.org/api/places",
       "boundary": "A home address is never stored, and nothing records who asked.",
       "update": "Change AppEngine, deploy once.", "status": "live"
     },

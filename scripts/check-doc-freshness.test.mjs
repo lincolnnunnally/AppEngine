@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { assess, findLastVerified, report, assessNote, inboxReport } from './check-doc-freshness.mjs';
+import { assess, findLastVerified, report, assessNote, inboxReport, strandedRulings, pullsReport } from './check-doc-freshness.mjs';
 
 const entry = { repo: 'o/r', path: 'X.md', maxAgeDays: 30, why: 'test' };
 
@@ -59,4 +59,18 @@ test('an inbox note is reported when it has no status or has been open too long'
   assert.doesNotMatch(inboxReport(late), /a\.md/, 'note names are private and this report is posted publicly');
   assert.match(inboxReport(late, { details: true }), /knowledge\/inbox\/a\.md`: open for 12 days/);
   assert.match(inboxReport([{ inbox, name: 'a.md', problem: null }]), /nothing waiting too long/);
+});
+
+test('a ruling in an open pull request is reported until main has one with that date', () => {
+  const added = '## Donor door (owner, 2026-09-13)\n\nUnited Under God is the charity. Plenty is the pantry workbench.';
+  assert.deepEqual(strandedRulings([{ path: 'docs/X.md', added, main: null }]), ['2026-09-13']);
+  assert.deepEqual(strandedRulings([{ path: 'docs/X.md', added, main: '# X\n\nNothing decided yet.' }]), ['2026-09-13']);
+  assert.deepEqual(strandedRulings([{ path: 'docs/X.md', added, main: '## One charity, one front door (owner, 2026-09-13)\n\nOther words.' }]), []);
+  assert.deepEqual(strandedRulings([{ path: 'src/x.ts', added: `// ${added}`, main: null }]), [], 'code ships with its comment');
+  assert.deepEqual(strandedRulings([{ path: 'docs/X.md', added: 'Checked on 2026-09-13.', main: null }]), []);
+  const pulls = [{ name: 'plenty#9', dates: ['2026-09-13'], problem: null }, { name: 'plenty#8', dates: [], problem: null }];
+  assert.match(pullsReport(pulls), /1 to look at/);
+  assert.doesNotMatch(pullsReport(pulls), /plenty#9|2026-09-13/, 'the weekly report is public');
+  assert.match(pullsReport(pulls, { details: true }), /plenty#9: ruling dated 2026-09-13/);
+  assert.match(pullsReport([pulls[1]]), /none found/);
 });

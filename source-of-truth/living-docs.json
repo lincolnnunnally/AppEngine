@@ -33,5 +33,14 @@
       "maxOpenDays": 7,
       "why": "Captured notes waiting to be filed in the document or issue that owns the topic"
     }
-  ]
+  ],
+  "openPulls": {
+    "owner": "lincolnnunnally",
+    "maxOpenDays": 2,
+    "why": "Lincoln's dated rulings stuck in an unmerged pull request, where the decision lookup cannot see them",
+    "settled": {
+      "AllReposBackup#5": "Saved: Groundwork's decisions are in the groundwork repo's docs",
+      "life-produces-life-source-of-truth#65": "Not a ruling: a proposal that says who raised it"
+    }
+  }
 }
