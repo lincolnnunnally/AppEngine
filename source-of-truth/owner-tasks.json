@@ -5851,6 +5851,26 @@
       "verifiedHow": "Read the live product row on 2026-12-23: CE-Acacia_Cutting_Board-6x9 is active at 15 + 20 with 11 in stock and the old photo; the Hobby Lobby listing for the ring-handle board showed out of stock online",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-23"
+    },
+    {
+      "id": "ideas-add-credits-to-the-openai-account-so-ideas-can-write-your-recordings-down",
+      "title": "Add credits to the OpenAI account so Ideas can write your recordings down",
+      "why": "OpenAI answered 'You have no credits remaining' on 2026-12-24. Recordings still save and play, but they get no words or drafts until there are credits. They wait safely and are written down within hours of a top-up. Automatic top-up would stop this happening a third time (it also ran out on 2026-11-06).",
+      "steps": [
+        "Open the OpenAI billing page with the button on this card.",
+        "Add credits. Turn on automatic top-up if you want this not to happen again.",
+        "Mark this done. Nothing else is needed: Ideas retries every hour by itself."
+      ],
+      "kind": "money",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://platform.openai.com/settings/organization/billing/",
+      "source": "ideas-app PR #75",
+      "requestedBy": "Claude (Ideas session)",
+      "verifiedOn": "2026-12-24",
+      "verifiedHow": "2026-12-24: a test recording saved on the live Ideas app came back with OpenAI error 429, 'You have no credits remaining'.",
+      "app": "ideas",
+      "addedOn": "2026-12-24"
     }
   ]
 }
