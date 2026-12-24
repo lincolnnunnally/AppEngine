@@ -22,7 +22,8 @@ The decision to share is made, so skip the module catalog. Look the app up in th
    do not record it as plainly "not sent". (Mail worse to miss than to get twice: the 8-second rule in section 4.)
 4. Keep what people see: same words, sender name, from address and reply address. A key signs as one brand from one
    verified address (`emails.unitedundergod.org`, unless the app has its own). One service email may name another reply
-   address (`reply_to`).
+   address (`reply_to`). To see what people get today, send one through the live app to our own inbox before you change
+   anything: settings on Vercel can override the code.
 5. Update what follows from it: the app's "is email set up" checks, `.env.example` and README. Nothing else.
 6. The key: `mail_issue_key` (README), saved on the app's Vercel project as the sensitive variable `SHARED_EMAIL_KEY`,
    for production. Never in code, a pull request or chat.
@@ -34,7 +35,8 @@ From the AppEngine folder:
     node scripts/check-shared-move.mjs <app checkout> <email|places>
 
 `fail` stops the job: do not open the pull request. A direct call that stays on purpose needs
-`--own "<file>=<why>"`; copy that line into the pull request. Then the app's own typecheck, tests and build.
+`--own "<file>=<why>"`; copy that line into the pull request. Then the app's own typecheck, tests and build,
+after `npm ci`: old packages in a checkout look like errors in files you did not touch.
 
 After the deploy, send one real message to our own inbox and see `status = 'sent'` for the app in `mail_sends`. The check
 reads code; only this shows the key works.
@@ -46,3 +48,4 @@ The pull request (what it builds on, what stayed), the app's line in the service
 | Date | App | Service | Fresh session, this page only | What the page got wrong |
 |---|---|---|---|---|
 | 2026-12-24 | Solution Desk | email | Yes: under 2 minutes, check went from fail to pass, typecheck and build passed | Nine things, corrected above: the 400 case, `reply_to`, the from address, the 8-second rule, setup checks, where to run the check, what stays, the brain lookup, and unsure mail recorded as not sent |
+| 2026-12-24 | Neighborly | email | No: the session that wrote the page | Two things, added above: send one through the live app first, and `npm ci` before the build |
