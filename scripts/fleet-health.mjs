@@ -82,6 +82,20 @@ const API_PROBES = {
   dreamstand: { dataless: true },
   sandlot: { dataless: true },
   ideas: { dataless: true },
+  // Added 2026-12-24: each already had a health address that nothing was reading.
+  'toner-connect': { apiPath: '/api/health' },
+  pulse: { apiPath: '/api/health' },
+  neighborly: { apiPath: '/api/health' },
+  presence: { apiPath: '/api/health' },
+  'barefoot-coalition': { apiPath: '/api/health' },
+  furfriend: { apiPath: '/api/health' },
+  operate: { apiPath: '/api/health' },
+  plenty: { apiPath: '/api/health' },
+  'wp-easy-peazy': { apiPath: '/api/health' },
+  commons: { apiPath: '/api/health' },
+  groundwork: { apiPath: '/api/health' },
+  'jeep-meetup': { apiPath: '/api/health' },
+  'solution-desk': { apiPath: '/api/health' },
 };
 
 // Credentials that are SET but no longer WORK.
