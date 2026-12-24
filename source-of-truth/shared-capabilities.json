@@ -97,9 +97,16 @@
       "status": "per_app"
     },
     {
+      "slug": "places", "area": "Address lookup", "mode": "service",
+      "home": "AppEngine src/lib/geo/place-lookup.ts and /api/places, app client shared-client/place-lookup",
+      "interface": "location-proximity-module.md", "tests": "src/lib/geo/place-lookup.test.ts",
+      "boundary": "A home address is never stored, and nothing records who asked.",
+      "update": "Change AppEngine, deploy once.", "status": "live"
+    },
+    {
       "slug": "geo", "area": "Directories, maps and distance", "mode": "per_app",
-      "home": "Strongest code: ChurchConnect church directory", "status": "per_app",
-      "note": "Address lookup is written separately in about 12 apps: the next candidate for one service."
+      "home": "Strongest code: ChurchConnect church directory; near-me with privacy tiers: location-proximity-module.md", "status": "per_app",
+      "note": "The shared near-me tables are applied and empty: the first app to need them starts there."
     },
     {
       "slug": "commerce", "area": "Catalogs, orders and inventory", "mode": "per_app",
@@ -175,6 +182,15 @@
       }
     },
     {
+      "capability": "places", "repo": "AppEngine", "source": "shared-client/place-lookup/place-lookup.ts",
+      "to": {
+        "app-neighborly": "src/lib/place-lookup.ts", "app-porchlight": "src/lib/place-lookup.ts", "best-life": "src/lib/place-lookup.ts",
+        "furfriend": "src/lib/place-lookup.ts", "immerse": "src/lib/place-lookup.ts",
+        "life-produces-life": "apps/spark-of-hope/src/lib/place-lookup.ts", "plenty": "src/lib/place-lookup.ts",
+        "presence-moments": "lib/place-lookup.ts", "sandlot": "src/lib/place-lookup.ts"
+      }
+    },
+    {
       "capability": "event-places", "repo": "commons", "source": "contracts/event-places.v1.json",
       "to": { "ChurchConnect": "backend/shared_rules/event-places.v1.json" }
     }
@@ -199,10 +215,15 @@
       "capability": "analytics",
       "adds": "googletagmanager\\.com|google-analytics\\.com|connect\\.facebook\\.net|\\bfbq\\(|\\bgtag\\(|posthog|mixpanel|plausible\\.io",
       "instead": "Use the shared tracker and ad-attribution.md; do not add a pixel or a second analytics tool."
+    },
+    {
+      "capability": "places",
+      "adds": "nominatim\\.openstreetmap\\.org|api\\.zippopotam\\.us|geocoding\\.geo\\.census\\.gov|maps/api/geocode|api\\.opencagedata|geocoding-api\\.open-meteo",
+      "instead": "Ask the shared address lookup (location-proximity-module.md). It paces the free map services for every app."
     }
   ],
   "guardHomes": {
-    "AppEngine": ["shared-edge-functions/", "shared-client/", "source-of-truth/", "scripts/check-reuse"],
+    "AppEngine": ["src/lib/geo/", "shared-edge-functions/", "shared-client/", "source-of-truth/", "scripts/check-reuse"],
     "ChurchConnect": ["backend/routes/meta_connect.py", "backend/routes/youtube_connect.py"]
   }
 }

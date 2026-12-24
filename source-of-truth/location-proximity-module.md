@@ -1,6 +1,6 @@
 # Location & Proximity Module
 
-Owner: Lincoln · Status: BUILT (staged — schema not yet applied) · 2026-07-03
+Owner: Lincoln · Status: schema applied, empty, no app uses "near me" yet · 2026-07-03. Address lookup live · 2026-12-24
 
 The only fully-missing block found when the module catalog was mapped against
 upcoming app needs. One shared geo layer so every app can answer "what is near
@@ -33,12 +33,52 @@ functionality."
 | TS client (fetch-based, no SDK dep) | `src/lib/geo/location-proximity.ts` |
 | Catalog entry | `src/lib/engine/module-catalog.ts` → `location-proximity` |
 | Structural smoke | `scripts/smoke-location-proximity.js` |
+| Address lookup (below) | `src/app/api/places/[action]/route.ts`, rules `src/lib/geo/place-lookup.ts`, tables `db/place-lookup-schema.sql`, app client `shared-client/place-lookup/` |
 
 One table (`geo_places`) keyed by `(app_slug, subject_type, subject_id)` with
 raw address fields, a geocode cache, an exact point, a **pre-fuzzed point**,
 and a visibility tier. RPCs: `geo_upsert_place`, `geo_search`, `geo_near_me`,
 `geo_distance_between` (band only), `geo_clear_place`. A `geo_zip_centroids`
 lookup lets zip-only signups participate at city precision.
+
+## Address lookup (owner, 2026-12-24: "start on the shared address lookup")
+
+Turns a ZIP, town, address or place name into a point, and a point into its town. It is the step before "near me":
+`geo_upsert_place` needs a point and never made one. About ten apps each asked the free map services on their own.
+
+`https://appengine.unitedundergod.org/api/places`, with the header `X-App: <app>` (the app must be in `place_apps`):
+
+| Call | Body | Answer |
+|---|---|---|
+| `POST /find` | `q` (or `street`, `city`, `state`, `zip`), optional `limit` (to 10), `towns` (towns only), `anywhere` (outside the US too), `public` | `{ place, places }`, best first. No match is `place: null` with 200 |
+| `POST /at` | `lat`, `lng` | the town there, never the street |
+
+An app copies `shared-client/place-lookup/place-lookup.ts` (`npm run shared-code -- sync <repo dir>`) and calls
+`findPlace`, `findPlaces` or `townAt`. A place has `lat`, `lng`, `label`, `name`, `street`, `city`, `county`, `state`
+(two letters), `state_name`, `zip` and `kind` (`address`, `street`, `zip`, `town`, `place`).
+
+**Rules (do not loosen):**
+
+- **A home is never remembered.** Any question with a number in it besides a ZIP is treated as someone's address and is
+  not stored, unless the app sends `public: true` because it is a business, church or pantry. Nothing records who asked.
+- **A point is blurred to about 100 metres before it leaves us**, and is not stored.
+- **OpenStreetMap allows one request a second for everything we run.** Every app shares one line (`place_turn`). Do not
+  call it from an app, and do not use this for suggestions while someone types: their rules forbid that.
+- **"No such place" and "could not ask" are different.** The client returns null for the first and throws for the
+  second. Never save a failure as "this address does not exist".
+- **A wrong side of town is worse than no answer.** Asked for 130 E 1st St, Vidalia, Census answers 130 W 1st St. A
+  Census match on another side of town or with another number is refused and the next map is asked.
+- Show "© OpenStreetMap contributors" where a map or a list from here is shown.
+
+**Where answers come from:** ZIP: the ZIP list (Zippopotam), then OpenStreetMap. Street address: US Census, then
+OpenStreetMap, then Photon. Town or place: OpenStreetMap, then Photon. Towns and ZIPs are remembered for 180 days and a
+miss for 7. Each app has a daily limit of live lookups (`place_apps.daily_limit`, 2,000); `place_days` has the counts.
+
+**Why it is not a Supabase function** like the shared email: OpenStreetMap and Photon turn away Supabase functions'
+shared addresses (tried 2026-12-24) and answer Vercel.
+
+**Not part of this:** finding parks, cafes or churches near a point (FurFriend, Sandlot, Best Life, Presence). Those
+search for things and stay in their apps.
 
 ## Privacy doctrine (non-negotiable)
 
@@ -73,6 +113,8 @@ that. Also: the module cannot know which `subject_type`s are people, so the
 migration review — not by the schema.
 
 ## Activation checklist
+
+Step 1 is done; the tables are empty (checked 2026-12-24).
 
 1. Apply `CREATE EXTENSION postgis` + this schema to the shared LPL Supabase as
    a **timestamped migration in the live supabase_migrations chain** (repo
