@@ -14,6 +14,11 @@
 // must say "Status: open" or "Status: filed", and an open one older than maxOpenDays is counted. The weekly
 // check posts this report in a public issue and the notes are private, so names appear only with --details.
 //
+// And it looks for Lincoln's rulings stuck in open pull requests: the decision lookup reads main, so on 2026-12-24
+// three rulings had been unfindable for six to fourteen weeks. A dated ruling added to a document in a pull request
+// open longer than openPulls.maxOpenDays counts, unless that document on main has a ruling with that date by now.
+// Saved somewhere else, or not a ruling: list the pull request in openPulls.settled, with why.
+//
 // Docs in this repo are read from the working tree; docs in other repos from GitHub (`gh api`, main
 // branch), so a token that can read them is needed. Exit 1 when anything needs attention.
 
@@ -21,6 +26,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { decisionsIn } from './decision-index.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -123,6 +129,71 @@ function readInbox(inbox, today) {
     .map((name) => ({ inbox, name, problem: assessNote(inbox, name, readDoc({ repo: inbox.repo, path: `${inbox.path}/${name}` }), today) }));
 }
 
+/**
+ * Dates of rulings a pull request would add that main does not have. files: [{ path, added: text, main: text or null }].
+ * Only documents: a dated code comment ships with its code.
+ */
+export function strandedRulings(files) {
+  const dates = new Set();
+  for (const { path: file, added, main } of files) {
+    if (!/\.mdx?$/.test(file)) continue;
+    const saved = new Set(decisionsIn(main ?? '').map((d) => d.date));
+    for (const { date } of decisionsIn(added)) if (!saved.has(date)) dates.add(date);
+  }
+  return [...dates].sort();
+}
+
+/** pulls: [{ name: "repo#1", dates, problem }]. Which ones stays private, like the inbox notes. */
+export function pullsReport(pulls, { details = false } = {}) {
+  const late = pulls.filter((p) => p.problem || p.dates.length);
+  const lines = [`## Rulings stuck in open pull requests: ${late.length ? `${late.length} to look at` : 'none found'}`];
+  if (late.length) {
+    lines.push(
+      '',
+      'The decision lookup reads main, so nobody can find these. Merge the ruling on its own, or save it in the file',
+      'that owns the topic. Leave the unfinished work in its draft.',
+      '',
+      ...(!details
+        ? ['Which ones: run `npm run docs:freshness -- --details` where `gh` can read the private repos. Do not paste that here.']
+        : late.map((p) => `- ${p.name}: ${p.problem ?? `ruling dated ${p.dates.join(', ')}`}`)),
+    );
+  }
+  return lines.join('\n');
+}
+
+const ghJson = (...args) =>
+  JSON.parse(execFileSync('gh', ['api', ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 28 }));
+
+function readPulls({ owner, maxOpenDays, settled = {} }, today) {
+  const before = new Date(Date.parse(today) - maxOpenDays * DAY).toISOString().slice(0, 10);
+  const found = [];
+  try {
+    for (let page = 1; page <= 10; page += 1) {
+      const q = `is:pr is:open archived:false user:${owner} created:<${before}`;
+      const { items } = ghJson('-X', 'GET', 'search/issues', '-f', `q=${q}`, '-f', 'per_page=100', '-f', `page=${page}`);
+      found.push(...items);
+      if (items.length < 100) break;
+    }
+  } catch {
+    return [{ name: 'open pull requests', dates: [], problem: 'could not be read' }];
+  }
+  return found.flatMap((item) => {
+    const repo = item.repository_url.split('/repos/')[1];
+    const name = `${repo.split('/')[1]}#${item.number}`;
+    if (settled[name]) return [];
+    try {
+      const files = ghJson(`repos/${repo}/pulls/${item.number}/files?per_page=100`)
+        .filter((f) => /\.mdx?$/.test(f.filename) && f.patch)
+        .map((f) => ({ path: f.filename, added: f.patch.split('\n').filter((l) => l.startsWith('+')).map((l) => l.slice(1)).join('\n') }))
+        .filter((f) => decisionsIn(f.added).length)
+        .map((f) => ({ ...f, main: readDoc({ repo, path: f.path }) }));
+      return [{ name, dates: strandedRulings(files), problem: null }];
+    } catch {
+      return [{ name, dates: [], problem: 'could not be read' }];
+    }
+  });
+}
+
 function readDoc(entry) {
   if (entry.repo === THIS_REPO) {
     try {
@@ -150,13 +221,15 @@ function main(argv) {
     return i >= 0 ? argv[i + 1] : undefined;
   };
   const today = opt('--today') ?? new Date().toISOString().slice(0, 10);
-  const { docs, inboxes = [] } = JSON.parse(readFileSync(path.join(ROOT, 'source-of-truth', 'living-docs.json'), 'utf8'));
+  const { docs, inboxes = [], openPulls } = JSON.parse(readFileSync(path.join(ROOT, 'source-of-truth', 'living-docs.json'), 'utf8'));
   const results = docs.map((entry) => ({ entry, state: assess(entry, readDoc(entry), today) }));
   const notes = inboxes.flatMap((inbox) => readInbox(inbox, today));
-  const text = `${report(results, today)}\n\n${inboxReport(notes, { details: argv.includes('--details') })}`;
+  const pulls = openPulls ? readPulls(openPulls, today) : [];
+  const details = argv.includes('--details');
+  const text = [report(results, today), inboxReport(notes, { details }), pullsReport(pulls, { details })].join('\n\n');
   console.log(text);
   if (opt('--report')) writeFileSync(opt('--report'), `${text}\n`);
-  return results.every((r) => r.state.ok) && notes.every((n) => !n.problem) ? 0 : 1;
+  return results.every((r) => r.state.ok) && notes.every((n) => !n.problem) && pulls.every((p) => !p.problem && !p.dates.length) ? 0 : 1;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

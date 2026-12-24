@@ -11,6 +11,10 @@
 //   rules       source-of-truth/shared-agent-rules.md       (top of the file)
 //   owner-asks  source-of-truth/shared-owner-ask-rules.md   (after the rules)
 //
+// Both are the short form, because every session reads them before any work, once per repo it has open: on 2026-12-24
+// a session with 66 repos read 68,000 words. Keep them short (test: sync-agent-rules.test.mjs). The full wording is
+// shared-agent-rules-full.md and owner-task-queue.md.
+//
 // Why the second block (2026-12-19): the "Asks of Lincoln" section was pasted by
 // hand into all 67 repos. The 2026-11-06 accuracy gate (--verified-how) and the
 // 2026-12-14 blocker ruling reached one copy, so 66 repos told agents to run a
