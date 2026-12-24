@@ -19,7 +19,7 @@ The decision to share is made, so skip the module catalog. Look the app up in th
    one "To" line, cold email, and an alarm that the shared database is down stay.
 3. Add the client. Keep the app's own sender as the backup, used only when the service says nothing went out: 401, 429,
    503 or `failed`, and 400 for service email. No answer or a 500 means it may have gone out: never send it twice, and
-   do not record it as plainly "not sent". (Mail worse to miss than to get twice: the 8-second rule in section 4.)
+   do not record it as plainly "not sent", or tell the person so: ask them to check their inbox first. (Mail worse to miss than to get twice: the 8-second rule in section 4.)
 4. Keep what people see: same words, sender name, from address and reply address. A key signs as one brand from one
    verified address (`emails.unitedundergod.org`, unless the app has its own). One service email may name another reply
    address (`reply_to`). To see what people get today, send one through the live app to our own inbox before you change
@@ -51,3 +51,4 @@ The pull request (what it builds on, what stayed), the app's line in the service
 | 2026-12-24 | Solution Desk | email | Yes: under 2 minutes, check went from fail to pass, typecheck and build passed | Nine things, corrected above: the 400 case, `reply_to`, the from address, the 8-second rule, setup checks, where to run the check, what stays, the brain lookup, and unsure mail recorded as not sent |
 | 2026-12-24 | Neighborly | email | No: the session that wrote the page | Two things, added above: send one through the live app first, and `npm ci` before the build |
 | 2026-12-24 | Rally | email | No: the session that wrote the page | The check missed imports ending in `.ts` (fixed), and old failing tests hid the app's own (added above) |
+| 2026-12-24 | Dreamstand | email | No: the session that wrote the page | What the screen says when nobody can confirm the email (added above). The pattern app's client treats 400 as unsure; the page is right |
