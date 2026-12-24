@@ -5871,6 +5871,27 @@
       "verifiedHow": "2026-12-24: a test recording saved on the live Ideas app came back with OpenAI error 429, 'You have no credits remaining'.",
       "app": "ideas",
       "addedOn": "2026-12-24"
+    },
+    {
+      "id": "churchconnect-screenshot-the-shared-database-s-memory-chart-around-its-three-cra",
+      "title": "Screenshot the shared database's memory chart around its three crashes",
+      "why": "The shared Life Produces Life database restarted without warning three times in four days (Dec 20 6:03 PM, Dec 21 11:29 AM and Dec 23 12:29 PM Eastern). Its logs show no cause. Only Supabase's Memory usage chart can show whether it ran out of memory, and that decides whether to slim the database (already underway) or pay for a bigger one. The chart is behind your Supabase sign-in.",
+      "steps": [
+        "Open the link (Supabase, Life Produces Life project, Observability, Database).",
+        "Set the time range to cover Dec 23, 12:00 to 1:00 PM Eastern, and screenshot the Memory usage and CPU charts.",
+        "If the range reaches back that far, do the same for Dec 21 11:00 AM to 12:00 PM and Dec 20 5:30 to 6:30 PM Eastern.",
+        "Send the screenshots to Claude in this chat or attach them to AppEngine issue 784."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://supabase.com/dashboard/project/uqhqulrqcygsmmzdzemx/observability/database",
+      "source": "AppEngine #784",
+      "requestedBy": "Claude (shared capabilities session)",
+      "verifiedOn": "2026-12-24",
+      "verifiedHow": "2026-12-24 17:50 UTC: pg_postmaster_start_time() is 2026-12-23 17:31:57 UTC; Postgres logs show 'database system was interrupted' with no shutdown or out-of-memory line before restarts at Dec 21 16:31 and Dec 23 17:31 UTC; Supabase docs list Memory usage as a Pro report chart under Observability, Database; the Management API needs a personal token this session does not have",
+      "app": "churchconnect",
+      "addedOn": "2026-12-24"
     }
   ]
 }
