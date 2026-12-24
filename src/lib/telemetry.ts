@@ -179,8 +179,8 @@ function fresh(at: string | undefined, maxAge: number): boolean {
   return Number.isFinite(t) && Date.now() - t <= maxAge;
 }
 
-/** The address already recorded on this page load, with the visitor's answer at the time. */
-let recorded = '';
+/** The tagged arrivals already recorded on this page load, each with the visitor's answer at the time. */
+const recorded = new Set<string>();
 
 /**
  * Remember how this visitor arrived, across visits. The session's UTM tags (lpl_utm) are forgotten after
@@ -193,8 +193,7 @@ let recorded = '';
 function rememberArrival(): void {
   const declined = adConsent() === 'declined';
   if (declined) forgetClicks();
-  const search = window.location.search;
-  const params = new URLSearchParams(search);
+  const params = new URLSearchParams(window.location.search);
   const touch: Touch = { at: new Date().toISOString() };
   let tagged = false;
   for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'] as const) {
@@ -212,9 +211,9 @@ function rememberArrival(): void {
   const clicked = Object.keys(clicks).length > 0;
   if (!tagged && !clicked) return;
   // A "yes" given on the landing page itself still counts, so the answer is part of what was recorded.
-  const arrival = `${declined} ${search}`;
-  if (arrival === recorded) return;
-  recorded = arrival;
+  const arrival = JSON.stringify([declined, { ...touch, at: undefined }, Object.values(clicks).map((click) => click.value)]);
+  if (recorded.has(arrival)) return;
+  recorded.add(arrival);
 
   touch.landing_path = safePath(window.location.pathname);
   const ref = referrerOrigin();
@@ -224,7 +223,7 @@ function rememberArrival(): void {
   // The same reference again (a reload, a restored tab) is the same click: it keeps the time it arrived.
   for (const [key, click] of Object.entries(clicks)) {
     const before = stored.click_ids?.[key];
-    if (before?.value === click.value) clicks[key] = before;
+    if (before?.value === click.value && Number.isFinite(Date.parse(before.at))) clicks[key] = before;
   }
   const next: Attribution = {
     first: stored.first && fresh(stored.first.at, ATTRIBUTION_MAX_AGE_MS) ? stored.first : touch,
@@ -253,6 +252,7 @@ function forgetClicks(): void {
   const stored = readAttribution();
   if (!stored.click_ids) return;
   delete stored.click_ids;
+  recorded.clear(); // a later "yes" on this page may keep its reference again
   safeSet('localStorage', ATTRIBUTION_KEY, JSON.stringify(stored));
 }
 

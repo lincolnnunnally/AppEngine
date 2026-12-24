@@ -128,8 +128,8 @@ function fresh(at, maxAge) {
     const t = at ? Date.parse(at) : NaN;
     return Number.isFinite(t) && Date.now() - t <= maxAge;
 }
-/** The address already recorded on this page load, with the visitor's answer at the time. */
-let recorded = '';
+/** The tagged arrivals already recorded on this page load, each with the visitor's answer at the time. */
+const recorded = new Set();
 /**
  * Remember how this visitor arrived, across visits. The session's UTM tags (lpl_utm) are forgotten after
  * 30 idle minutes, which loses the campaign for anyone who reads today and signs up next week. This keeps
@@ -142,8 +142,7 @@ function rememberArrival() {
     const declined = adConsent() === 'declined';
     if (declined)
         forgetClicks();
-    const search = window.location.search;
-    const params = new URLSearchParams(search);
+    const params = new URLSearchParams(window.location.search);
     const touch = { at: new Date().toISOString() };
     let tagged = false;
     for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) {
@@ -163,10 +162,10 @@ function rememberArrival() {
     if (!tagged && !clicked)
         return;
     // A "yes" given on the landing page itself still counts, so the answer is part of what was recorded.
-    const arrival = `${declined} ${search}`;
-    if (arrival === recorded)
+    const arrival = JSON.stringify([declined, { ...touch, at: undefined }, Object.values(clicks).map((click) => click.value)]);
+    if (recorded.has(arrival))
         return;
-    recorded = arrival;
+    recorded.add(arrival);
     touch.landing_path = safePath(window.location.pathname);
     const ref = referrerOrigin();
     if (ref)
@@ -175,7 +174,7 @@ function rememberArrival() {
     // The same reference again (a reload, a restored tab) is the same click: it keeps the time it arrived.
     for (const [key, click] of Object.entries(clicks)) {
         const before = stored.click_ids?.[key];
-        if (before?.value === click.value)
+        if (before?.value === click.value && Number.isFinite(Date.parse(before.at)))
             clicks[key] = before;
     }
     const next = {
@@ -206,6 +205,7 @@ function forgetClicks() {
     if (!stored.click_ids)
         return;
     delete stored.click_ids;
+    recorded.clear(); // a later "yes" on this page may keep its reference again
     safeSet('localStorage', ATTRIBUTION_KEY, JSON.stringify(stored));
 }
 /** Record the visitor's answer. A "no" also forgets any ad click reference already kept. */

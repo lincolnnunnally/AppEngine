@@ -23,7 +23,14 @@
     if (!app) return;
     var nav = navigator;
     var dnt = nav.doNotTrack || window.doNotTrack || nav.msDoNotTrack;
-    if (dnt === '1' || dnt === 'yes') return;
+    if (dnt === '1' || dnt === 'yes') {
+      // Off, and a click reference kept before the visitor turned this on goes too.
+      try {
+        var kept = JSON.parse(window.localStorage.getItem('lpl_attr') || 'null');
+        if (kept && kept.click_ids) { delete kept.click_ids; window.localStorage.setItem('lpl_attr', JSON.stringify(kept)); }
+      } catch (e) {}
+      return;
+    }
 
     var ENDPOINT = (script && script.getAttribute('data-endpoint')) ||
       'https://uqhqulrqcygsmmzdzemx.supabase.co/functions/v1/ecosystem-telemetry';
@@ -98,8 +105,11 @@
     if (tagged || Object.keys(clicks).length) {
       touch.landing_path = path;
       if (ref) touch.referrer = ref;
-      var merged = attr.click_ids || {};
-      Object.keys(clicks).forEach(function (k) { if (!merged[k] || merged[k].value !== clicks[k].value) merged[k] = clicks[k]; });
+      var old = attr.click_ids, merged = old && typeof old === 'object' && !Array.isArray(old) ? old : {};
+      Object.keys(clicks).forEach(function (k) {
+        var same = merged[k] && merged[k].value === clicks[k].value && isFinite(Date.parse(merged[k].at));
+        if (!same) merged[k] = clicks[k];
+      });
       attr = {
         first: attr.first && fresh(attr.first.at, 90 * DAY) ? attr.first : touch,
         last: touch,

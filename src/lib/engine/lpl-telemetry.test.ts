@@ -186,6 +186,29 @@ test("an ad click is not kept after a no, and one arrival keeps one time", async
     T.track("activated");
     assert.equal(kept().click_ids.oppref.value, "click-two", "a later yes on the same page counts");
 
+    T.setAdConsent(false);
+    T.setAdConsent(true);
+    T.track("activated");
+    assert.equal(kept().click_ids.oppref.value, "click-two", "no, then yes, with nothing in between");
+
+    // Going back to an earlier tagged address, or another parameter changing, is not a new arrival.
+    const twoAt = kept().click_ids.oppref.at;
+    ahead += day;
+    search = "?utm_source=chatgpt&oppref=click-two&tab=2";
+    T.trackPageView();
+    assert.equal(kept().last.at, twoAt);
+    search = "?utm_source=chatgpt&oppref=click-four";
+    T.trackPageView();
+    search = "?utm_source=chatgpt&oppref=click-two";
+    T.trackPageView();
+    assert.equal(kept().click_ids.oppref.value, "click-four");
+
+    // A damaged entry is replaced, not kept.
+    ls.setItem("lpl_attr", JSON.stringify({ click_ids: { oppref: { value: "click-two" } } }));
+    T = await load(5);
+    T.trackPageView();
+    assert.ok(Date.parse(kept().click_ids.oppref.at));
+
     // The browser's own signal: a reference kept before is removed, and a new one is never written.
     nav.globalPrivacyControl = true;
     search = "";
@@ -204,10 +227,10 @@ test("the landing-page tracker keeps the same two promises", async () => {
   const { readFileSync } = await import("node:fs");
   const code = readFileSync(new URL("../../../shared-client/lpl-telemetry/landing.js", import.meta.url), "utf8");
   const ls = mem();
-  const visit = (search: string, gpc = false) => new Function("window", "document", "navigator", "location", "crypto", code)(
+  const visit = (search: string, gpc = false, dnt = "0") => new Function("window", "document", "navigator", "location", "crypto", code)(
     { localStorage: ls, sessionStorage: mem(), crypto },
     { currentScript: { getAttribute: (k: string) => (k === "data-app" ? "test" : null) }, referrer: "" },
-    { globalPrivacyControl: gpc, sendBeacon: () => true }, { search, pathname: "/" }, crypto);
+    { globalPrivacyControl: gpc, doNotTrack: dnt, sendBeacon: () => true }, { search, pathname: "/" }, crypto);
   visit("?oppref=click-one");
   const first = JSON.parse(ls.getItem("lpl_attr")!).click_ids.oppref;
   assert.equal(first.value, "click-one");
@@ -219,4 +242,9 @@ test("the landing-page tracker keeps the same two promises", async () => {
   visit("?utm_source=chatgpt&oppref=click-two", true);
   assert.ok(!ls.getItem("lpl_attr")!.includes("click-two"));
   assert.equal(JSON.parse(ls.getItem("lpl_attr")!).last.utm_source, "chatgpt");
+  ls.setItem("lpl_attr", JSON.stringify({ click_ids: "damaged" }));
+  visit("?oppref=click-three");
+  assert.equal(JSON.parse(ls.getItem("lpl_attr")!).click_ids.oppref.value, "click-three");
+  visit("", false, "1");
+  assert.ok(!ls.getItem("lpl_attr")!.includes("click-three"), "Do Not Track removes it too");
 });
