@@ -36,7 +36,8 @@ From the AppEngine folder:
 
 `fail` stops the job: do not open the pull request. A direct call that stays on purpose needs
 `--own "<file>=<why>"`; copy that line into the pull request. Then the app's own typecheck, tests and build,
-after `npm ci`: old packages in a checkout look like errors in files you did not touch.
+after `npm ci`: old packages in a checkout look like errors in files you did not touch. If tests fail, run them on
+untouched `main` too, and run each part of an `a && b` test command on its own: a failing first part hides the second.
 
 After the deploy, send one real message to our own inbox and see `status = 'sent'` for the app in `mail_sends`. The check
 reads code; only this shows the key works.
@@ -49,3 +50,4 @@ The pull request (what it builds on, what stayed), the app's line in the service
 |---|---|---|---|---|
 | 2026-12-24 | Solution Desk | email | Yes: under 2 minutes, check went from fail to pass, typecheck and build passed | Nine things, corrected above: the 400 case, `reply_to`, the from address, the 8-second rule, setup checks, where to run the check, what stays, the brain lookup, and unsure mail recorded as not sent |
 | 2026-12-24 | Neighborly | email | No: the session that wrote the page | Two things, added above: send one through the live app first, and `npm ci` before the build |
+| 2026-12-24 | Rally | email | No: the session that wrote the page | The check missed imports ending in `.ts` (fixed), and old failing tests hid the app's own (added above) |
