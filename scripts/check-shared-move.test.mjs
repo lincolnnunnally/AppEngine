@@ -15,6 +15,7 @@ test('an app that only calls the provider itself fails', () => {
 
 test('its own sender may stay as the backup beside the client, in TypeScript and Python', () => {
   assert.deepEqual(check([client, { file: 'src/lib/mail.ts', text: `import { sendShared } from "@/lib/shared-mail";\n${direct}` }]), []);
+  assert.deepEqual(check([client, { file: 'src/lib/mail.ts', text: `import { sendShared } from "./shared-mail.ts";\n${direct}` }]), []);
   const py = { file: 'backend/shared_mail.py', text: client.text };
   assert.deepEqual(check([py, { file: 'backend/mail.py', text: `from .shared_mail import send\n${direct}` }]), []);
 });

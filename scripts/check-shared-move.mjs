@@ -25,7 +25,7 @@ export function moveProblems({ capability, files, own = {}, reg = registry }) {
   const problems = [];
   if (!clients.length) problems.push(`Nothing in this app calls the shared service (${service.home}).`);
   const names = clients.map((f) => path.basename(f.file).replace(/\.\w+$/, '')).filter((n) => n !== 'index');
-  const uses = (f) => clients.includes(f) || names.some((n) => new RegExp(`(?:/|\\b)${n}["']|\\bimport ${n}\\b|\\b${n} import\\b`).test(f.text));
+  const uses = (f) => clients.includes(f) || names.some((n) => new RegExp(`(?:/|\\b)${n}(?:\\.[cm]?[jt]sx?)?["']|\\bimport ${n}\\b|\\b${n} import\\b`).test(f.text));
   for (const guard of reg.guards.filter((g) => g.capability === capability)) {
     const direct = new RegExp(guard.adds, guard.flags ?? '');
     for (const f of source) {
