@@ -16,7 +16,8 @@ module_catalog
 2. **Reuse it.** If something covers the need, call it or copy it with the tool. Never write a second one.
 3. **Improve it at its home.** A better version goes where the capability lives, not into one app.
 4. **Give it to every app that uses it.** A service: deploy once. A copied file: `npm run shared-code -- sync <repo dir>`,
-   one small pull request per app.
+   one small pull request per app. Finish the review at the home first, and read comments that arrive after a merge: on
+   2026-12-24 one flaw in the tracker went to every app before its review was read.
 5. **Test the apps it touches and write down the result,** as planned, tested, or verified live.
 
 Checked by machine: `reuse-check.yml` on pull requests (a changed copy, a new direct call to something shared, or a lot of
