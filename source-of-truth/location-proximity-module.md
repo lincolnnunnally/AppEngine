@@ -51,7 +51,7 @@ Turns a ZIP, town, address or place name into a point, and a point into its town
 | Call | Body | Answer |
 |---|---|---|
 | `POST /find` | `q` (or `street`, `city`, `state`, `zip`), optional `limit` (to 10), `towns` (towns only), `anywhere` (outside the US too), `public` | `{ place, places }`, best first. No match is `place: null` with 200 |
-| `POST /at` | `lat`, `lng` | the town there, never the street |
+| `POST /at` | `lat`, `lng` | the town there (its mail town when outside town limits), never the street |
 
 An app copies `shared-client/place-lookup/place-lookup.ts` (`npm run shared-code -- sync <repo dir>`) and calls
 `findPlace`, `findPlaces` or `townAt`. A place has `lat`, `lng`, `label`, `name`, `street`, `city`, `county`, `state`
