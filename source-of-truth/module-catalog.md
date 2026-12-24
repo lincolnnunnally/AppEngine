@@ -8,6 +8,48 @@ Artifact kind:
 module_catalog
 ```
 
+## Before you build a feature: five steps (owner, 2026-12-23)
+
+"Build once. Improve once. Benefit everywhere." He is asking for solutions, not more apps.
+
+1. **Search.** The table below, then the repos (`gh api -X GET search/code -f q='<words> user:lincolnnunnally'`).
+2. **Reuse it.** If something covers the need, call it or copy it with the tool. Never write a second one.
+3. **Improve it at its home.** A better version goes where the capability lives, not into one app.
+4. **Give it to every app that uses it.** A service: deploy once. A copied file: `npm run shared-code -- sync <repo dir>`,
+   one small pull request per app.
+5. **Test the apps it touches and write down the result,** as planned, tested, or verified live.
+
+Checked by machine: `reuse-check.yml` on pull requests (a changed copy, a new direct call to something shared, or a lot of
+new code with no `**Reuse:**` line fails), and the weekly fleet check, which lists every old copy.
+
+What stays separate on purpose: each app's customer data, permissions and sign-ins, and each Stripe account.
+
+<!-- SHARED-CAPABILITIES:START (generated: npm run shared-code -- build) -->
+Checked 2026-12-24. Source: `shared-capabilities.json` (interfaces, tests and consumers are there).
+
+| Capability | How it is shared | Home, or the strongest code to reuse | How to update it, and its limits |
+|---|---|---|---|
+| Analytics and customer acquisition | Shared service; copied files in 25 repos | AppEngine shared-edge-functions/ecosystem-telemetry (service), shared-client/lpl-telemetry (tracker) | A counting or privacy rule: change the service, deploy once. A tracker change: npm run shared-code -- sync <repo dir> No name, email, IP or user agent. Private links are masked on arrival. |
+| Email and do-not-contact | Shared service | AppEngine shared-edge-functions/shared-email | Change the service, deploy once. One key per app; the do-not-contact list is shared, message content is not. Some apps still send through their own provider call; move one when you work on its email. |
+| Social publishing | Shared service | AppEngine shared-edge-functions/social-publisher | Change the service, deploy once. Company channels only, with the owner's approval rules. Churches' own pages stay in ChurchConnect. |
+| Events, registration and waiting lists | Shared rules; copied files in 1 repos | commons contracts/event-places.v1.json | Change the rule and its cases in Commons, then npm run shared-code -- sync <repo dir> Rules only. Sign-ups stay in each app's own tables. |
+| Group purchasing | Shared service | AppEngine src/lib/group-buy and src/app/api/group-buy | Change the service, deploy once. Offers are shared; orders belong to the app that took them. |
+| Password reset | Shared service | AppEngine shared-edge-functions/ecosystem-auth-reset | Change the service, deploy once. Shared sign-in accounts only. |
+| Growth checks and follow-up issues | Shared service | AppEngine shared-edge-functions/growth-loop | Change the service, deploy once. Counts, never people. |
+| Websites and branding | Shared service | ai-website-design (builds and publishes the site), easypeazy (sells it) | Change ai-website-design, deploy once. Each customer's site is its own row and address. |
+| Written content and per-platform captions | Shared service | ideas-app (writes), lpl_articles (stores) | Change ideas-app, deploy once. Published pieces only. |
+| Sign-in, profiles and permissions | Not shared yet | None yet. Rules: identity-auth-standard.md | A person's access in one app never grants access in another. The shared sign-in question is open (auth-unification-decision__DRAFT.md). Reuse the app's own sign-in; do not add a new one. |
+| CRM and follow-up | Not shared yet | AppEngine src/lib/engine/lpl-crm.ts (our own sales), ChurchConnect (a church's people) | A customer's people never enter our CRM. |
+| Text messages | Not shared yet | Strongest code: ChurchConnect backend/routes/church_sms.py and sms_service.py | Consent and opt-out belong to the sender the person agreed to. |
+| Payments, subscriptions and invoicing | Not shared yet | Strongest code: ChurchConnect (subscriptions, giving), operate (invoices) | Separate Stripe accounts on purpose. Never share a key, price or webhook between them. Share the pattern, never the account. |
+| Domains | Not shared yet | Strongest code: AppEngine src/lib/engine/domains.ts and domain-purchase.ts, easypeazy |  |
+| Directories, maps and distance | Not shared yet | Strongest code: ChurchConnect church directory | Address lookup is written separately in about 12 apps: the next candidate for one service. |
+| Catalogs, orders and inventory | Not shared yet | Strongest code: LaserEngraving (orders, proofs), TotalTonerManagement (supplies) |  |
+| Design tools, files and QR codes | Not shared yet | Strongest code: LaserEngraving design studio, commons event QR poster | QR codes are made separately in about 13 apps, all with small libraries: copy the Commons pattern. |
+| Workflows, tasks and approvals | Shared service | AppEngine source-of-truth/owner-tasks.json and /api/engine/owner-tasks | Change AppEngine, deploy once. The owner's list only. Customers' tasks stay in their app. |
+| AI calls | Not shared yet | Rules: ai-runtime-standard.md. One wrapper per app, no central gateway (settled) | The provider is chosen by how personal the text is. |
+<!-- SHARED-CAPABILITIES:END -->
+
 ## Why it exists
 
 The drift this ends: seven agents rebuilt the same connection engine seven times; the toner platform became eleven repos of one product. A block with **one home** that every app reuses is the cure. Before building any capability, check the catalog — reuse the block, don't recreate it (THE ONE RULE).
@@ -103,9 +145,9 @@ Who gets a place, who waits and who moves up (a party counts as every person; a 
 waiting list, oldest first; one sign-up at a time per event) are shared **place rules**, version 1:
 `placesUsed`, `initialStatus`, `promoteFromWaitlist` in Commons `events.ts`, pinned by
 `contracts/event-places.v1.json`. An app runs them in its own code and its own tables, copies the file
-with Commons `scripts/sync-event-places.mjs`, and runs every case in CI. Runs them now: Commons, and
+with `npm run shared-code -- sync <repo dir>`, and runs every case in CI. Runs them now: Commons, and
 ChurchConnect public RSVP (`backend/utils/event_places.py`, since ChurchConnect #886). Add a new app
-under `consumers` there.
+under `consumers` there and in `shared-capabilities.json`.
 
 ## AI calls (2026-12-11)
 
