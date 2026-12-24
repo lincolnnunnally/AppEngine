@@ -17,7 +17,7 @@ and add to it when they finish. Update a section in place; do not start a second
 - `ai-runtime-standard.md`: how every app calls AI (one wrapper per app, direct keys, provider by
   sensitivity, limits, usage logs).
 - `creator-content-pipeline.md`: Snip.show, ContentSkills, Blotato, Runway, the paid-generation spend
-  gate and the one shared publisher (ChurchConnect `/api/publish`, #876).
+  gate and the one shared publisher (the Social Publisher, `social-publisher.md`).
 - `cost-governance-model-routing.md`: spend rules for agent work.
 - `BUILD-LEDGER.md` and LPL `_SOURCE_OF_TRUTH/04_ORCHESTRATION.md`: how agents claim work and avoid
   collisions.
@@ -41,7 +41,7 @@ rules reserve for the owner, it is on his to-do list (section 8).
 | Finding the good moments in long video | snip-landing `src/lib/ai.ts`; snip-show-mobile `server/snip_detection.py` | Live |
 | Captions, vertical format, hooks, titles, hashtags | snip-landing `captions.ts`, `export-clip.ts`, `writeSharePack`, `platforms.ts`, `reel-guard.ts` | Live |
 | Server-side vertical render | ChurchConnect `routes/_sermon_video.py` `render_vertical_clip()` | Live code |
-| Social publishing and scheduling | ChurchConnect publisher plus `/api/publish` for every app (#876) | Live; Meta review declined 2026-12-11; YouTube waits on the Google app |
+| Social publishing and scheduling | The Social Publisher, for every app (`social-publisher.md`) | Live; Meta review declined 2026-12-11; YouTube waits on the Google app |
 | Image generation | None (Iconium logo generator is a placeholder) | Missing |
 | Video generation | None (Runway designed in `creator-content-pipeline.md` §3, not approved) | Missing |
 | **Voice generation** | **None in any repo** (searched every repo for TTS and speech-synthesis calls) | Missing: section 3.4 |
@@ -163,7 +163,7 @@ Evaluated in full in `creator-content-pipeline.md` §2. Re-checked 2026-12-17 at
 | Thumbnails | Yes | No | Not yet (planned, `creator-content-pipeline.md` §7) |
 | Quality gate (captions off the face, loudness, dead air, frozen frames) | Yes (`pipeline/qa.py`) | No | No |
 | Paid AI footage | Through kie.ai (quote first; caps are prompts, not code) | No | No; Runway designed with code-enforced caps |
-| Cross-posting and scheduling to 9 platforms | Only through Blotato's hosted MCP | **Yes** ($29/month Solo, API included) | Facebook, Instagram and YouTube direct (`/api/publish`) |
+| Cross-posting and scheduling to 9 platforms | Only through Blotato's hosted MCP | **Yes** ($29/month Solo, API included) | Facebook, Instagram and YouTube direct (the Social Publisher) |
 | Post analytics | No | **Yes** (8 platforms) | No |
 
 **Licensing.** The ContentSkills code is MIT, so commercial use, self-hosting and white-label use are
@@ -303,7 +303,7 @@ exists**; we do not put a new gateway in front of every app:
 | Transcription | ideas-app `whisper.ts` / `longAudio.ts` pattern | Copy the pattern into the app's wrapper; same provider key |
 | Clip finding, captions, share pack | Snip (snip-landing, snip-show-mobile `/detect-snips`) | Snip's API |
 | Video polish render | ContentSkills render worker (after the render-host decision) | Job queue |
-| Social publishing | ChurchConnect `/api/publish` today; moving to the Social Publisher (`social-publisher.md`, owner 2026-12-22) | HTTPS, a key per app |
+| Social publishing | The Social Publisher (`social-publisher.md`, owner 2026-12-22) | HTTPS, a key per app |
 | Voice | Section 4.2 | Batch job |
 | Paid image/video/voice spend | `*_spend_ledger` per app, rules in `creator-content-pipeline.md` §4 | In-process, server-enforced |
 
@@ -409,14 +409,14 @@ about 40 seconds, 1080x1920. It replaces the still-card reel he stopped on 2026-
 
 | App | Content repurposing and publishing | Voice | Local models | Next step |
 |---|---|---|---|---|
-| Snip.show | Live: clip finding, faithfulness guard, captions, share pack | Narration for promos (later) | No | Snip "Post" button calling `/api/publish` (`creator-content-pipeline.md` §7.3) |
+| Snip.show | Live: clip finding, faithfulness guard, captions, share pack | Narration for promos (later) | No | Snip "Post" button calling the Social Publisher (`creator-content-pipeline.md` §7.3) |
 | ChurchConnect | Publisher home; Content Hub; sermon clips | Audio announcements (candidate) | No | Meta review resubmission (owner task exists) |
-| United Under God / Spark of Hope | Posts through `/api/publish` once listed | Daily encouragement audio (first voice candidate) | No | Pick the first voice job |
+| United Under God / Spark of Hope | Posts through the Social Publisher once listed | Daily encouragement audio (first voice candidate) | No | Pick the first voice job |
 | Live On Mission | Testimonies could become reels through Snip | Later | No | None now |
 | Best Life | Coach text only | Later | No | None now |
 | EasyPeazy / AI Website Design | Site promo videos are a candidate for Snip + voice | Narrated promos | No | After the voice job proves out |
 | Helping You Succeed (uug-succeed) | Not checked for content features | Later | No | None now |
-| ideas-app | Already transcribes and prepares; its publish route records copy-ready packages; narrated reels for every shared piece (§4.4) | `ryan` narrates the reels | No | Could post through `/api/publish` |
+| ideas-app | Already transcribes and prepares; its publish route records copy-ready packages; narrated reels for every shared piece (§4.4) | `ryan` narrates the reels | No | Could post through the Social Publisher |
 
 ## 7. Measured costs from this pass
 
@@ -449,7 +449,7 @@ Added by this pass: see the owner task below, on the to-do list with its id.
    Build the batch job in the repository that owns the text, with `scripts/local-ai/qwen3_tts_poc.py`
    as the starting point. Store the audio plus a row recording model, voice and text. Listen to the
    output before it goes on a page (the two-second test applies to audio too).
-2. **Snip "Post" button** through `/api/publish` (`creator-content-pipeline.md` §7.3).
+2. **Snip "Post" button** through the Social Publisher (`creator-content-pipeline.md` §7.3).
 3. **Free Snip steps**: thumbnails and MP4 export (`creator-content-pipeline.md` §7.2).
 4. **OpenCode on a real board item.** Use a small, well-specified task, with the API model, on an
    `opencode/...` branch. Claude Code reviews it. Record the result here.

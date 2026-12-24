@@ -5,9 +5,8 @@ controlled by churchconnect. lets do this the right way. set us up for long term
 the same day: "i thought we were correcting the structure so churchconnect didnt manage the other pages. maybe we
 need to finalize the social posting component" (AppEngine #683).
 
-This replaces "the one publisher is ChurchConnect's" (`creator-content-pipeline.md` §5, `module-catalog.md`) as the
-target. Until the cutover in §6 is finished, ChurchConnect's publisher still sends the live posts. Both documents
-say so.
+This replaced "the one publisher is ChurchConnect's". Company channels post through the service since 2026-12-23.
+ChurchConnect keeps hand posting for Church Connect's own channels, and its churches' channels (§6 step 6).
 
 ## 1. What it is
 
@@ -56,8 +55,8 @@ brand's Page (`platform:churchconnect`).
 ## 4. Who may call what
 
 - **An app** sends `Authorization: Bearer <its key>`. The key opens only its own grant: the channels of the brands
-  it was given. Same calls and fields as ChurchConnect `/api/publish` today, so moving an app over is a new address
-  and a new key:
+  it was given. The calls and fields are the ones ChurchConnect's `/api/publish` had before it was
+  removed on 2026-12-24:
   `GET /v1/channels`, `POST /v1/preview`, `POST /v1/posts`, `GET /v1/posts`, `GET /v1/posts/{id}`.
 - **The owner's dashboard** calls `/owner/...` from its server with the owner secret, which never reaches a
   browser: overview, start a Facebook or YouTube connection, assign a channel to a brand, disconnect, issue or revoke
@@ -89,15 +88,16 @@ brand's Page (`platform:churchconnect`).
 4. **Company channels move.** The Church Connect and United Under God Pages and `@churchconnect.cloud` are copied in
    (tokens into Vault) and assigned to their brands. The library share (which piece goes to which brand's Page,
    ChurchConnect `utils/library_share.py`) moves into the service. ChurchConnect stops company posting in the same
-   change that turns on the service's hourly run. `/api/publish` on ChurchConnect forwards to the service so no
-   caller breaks.
+   change that turns on the service's hourly run. `/api/publish` on ChurchConnect was removed
+   instead of forwarded: no app ever had a key for it.
    - The share is `library.ts`, a line-for-line port with ChurchConnect's rules unchanged. Checked against the Python
      hour by hour over four days of real pieces, with failures and retries: identical plans. One change: a channel is
      found by the brand it is assigned to, not by its Page name, and shares only when its **Library share** switch is
      on (`social_channels.auto_share`, owner page). The family share and the YouTube Short are extra daily slots
      (`social_posts.slot`); every other post counts toward one a day.
    - While ChurchConnect's Super Admin can still post to the company Pages by hand, the share also reads those posts
-     (`cc_social_media_posts`, church `platform:churchconnect`) so a Page's day is not used twice. Removed at step 5.
+     (`cc_social_media_posts`, church `platform:churchconnect`) so a Page's day is not used twice. Kept after step 5: Church Connect's own
+     channels can still be posted to by hand there.
    - ChurchConnect's own share is off with `LIBRARY_SHARE=off` on its Vercel project. Turning it back on and the
      channels' switches off reverses the move.
    - What the share would post now: `GET /owner/library` (`?at=<time>`, `&all=1` as if every channel shared).
@@ -126,5 +126,5 @@ brand's Page (`platform:churchconnect`).
 | 2 Owner page | Built 2026-12-23: connect, brand checklist, channels and brand assignment, app keys (shown once), posts and cancel, provider settings. Listed on the Tools page. |
 | 3 Connect from the dashboard | Built; waits on the owner (task `churchconnect-connect-a-facebook-page-for-each-business-so-its-guides-post-to-it`): the Meta app must allow the callback address and its ID and secret go on the owner page. Checked 2026-12-23: neither the Meta nor the Google client is in Vault, no app key is issued. Do not connect a new Page in ChurchConnect: its share is off. |
 | 4 Company channels move | Done 2026-12-23. First real post on the Church Connect Page through the service at 13:07 UTC (owner approved the move, "Yes move it over"); ChurchConnect `LIBRARY_SHARE=off`. Church Connect channels share only section `church-office` stories (#811, owner 2026-12-23), no Sanctuary AVL fallback. Function v5 deployed from main and checked byte-equal; dry run plans only allowed pieces. `auto_share` on for Church Connect Facebook, @churchconnect.cloud Instagram and United Under God Facebook. ChurchConnect's old Page tokens are kept until step 5. |
-| 5 ChurchConnect Super Admin | Not started |
+| 5 ChurchConnect Super Admin | Live 2026-12-24 (ChurchConnect #908): Super Admin lists, connects and posts to Church Connect's own channels only; `/api/publish` answers 404. ChurchConnect's copy of the United Under God token was removed after checking that the service holds the same one. Church Connect's own token stays there for hand posting. |
 | 6 Customer churches | Later |
