@@ -159,3 +159,19 @@ What this means for agents:
   duplicate asks were merged. Each remaining decision carries a recommended answer, so he can clear them in one
   sitting at `dashboard.unitedundergod.org/tasks?kind=decision` ("you decide" means go with the recommendation).
 - Before adding an ask, check the list for one that already covers it, and update that one instead.
+
+## 2026-12-23 — Build once, improve once, benefit everywhere
+
+Lincoln, 2026-12-23: "Our applications should increasingly become specialized interfaces to common capabilities rather
+than independently maintained software systems." "We are not trying to make more apps. We are trying to make solutions."
+
+What this means for agents:
+
+- Before any feature: search the catalog and the repos, reuse or improve what exists at its home, give the improvement
+  to every app that uses it, test those apps, and write down the result (owner, 2026-12-23). The five steps and the list
+  of homes are at the top of `module-catalog.md`.
+- It is enforced by checks "not merely through another policy document" (owner, 2026-12-23): `reuse-check.yml` on pull
+  requests and the weekly fleet check for old copies.
+- No wholesale rewrite and no destructive migration. Each app keeps its own customer data, permissions, Stripe account
+  and owner approvals (owner, 2026-12-23).
+- ChurchConnect stays first, and the $10,000 a month stays one goal across everything (owner, 2026-12-23, repeating).

@@ -164,15 +164,17 @@ publishes or measures video or social posts.
 
 - Snip.show is the editorial brain: it finds complete thoughts in long recordings and keeps each reel
   faithful to what was said (snip-landing `src/lib/ai.ts`, `src/lib/reel-guard.ts`, `src/lib/platforms.ts`).
-- **Moving (owner, 2026-12-22): social posting becomes its own shared service, the Social Publisher, that no app controls** (`social-publisher.md`). **The company library share moved on 2026-12-23**: the service sends it (`shared-edge-functions/social-publisher/library.ts`) to each channel whose Library share switch is on (dashboard `/social`), and ChurchConnect's own share is off (`LIBRARY_SHARE=off`). Posts made by hand in Super Admin and calls to ChurchConnect's `/api/publish` still go through ChurchConnect's publisher below until they are forwarded.
-- **The one publisher today is ChurchConnect's**: `meta_connect.py`, `youtube_connect.py`, `run_due_scheduled_posts()`
-  and `cc_social_media_connections` / `cc_social_media_posts`. It is already multi-tenant. Other apps call it.
-  New platforms are added there as providers (Blotato first, pending the owner), not as a second service.
+- **Posting is one shared service, the Social Publisher, that no app controls** (owner, 2026-12-22; `social-publisher.md`).
+  The library share moved on 2026-12-23. On 2026-12-24 ChurchConnect's `/api/publish` was removed (no app had a key for
+  it) and its Super Admin was limited to Church Connect's own channels. An app calls the service with its own key; the
+  owner connects channels at the dashboard's `/social`. New platforms are added in the service.
+- ChurchConnect keeps its own copy of the Facebook, Instagram and YouTube code only for churches' own channels, which
+  are part of its product (`social-publisher.md` §6 step 6).
 - **Every app already has its own channels** (`APPS` in the Social Publisher's `library.ts`, from ChurchConnect #880/#881). To post for
   an app, add a `/guides` page, an Ideas lane and one `APPS` line; do not build posting into the app
   (`creator-content-pipeline.md` §5).
 - **Per-platform copy is `lpl_articles.social_versions`**. The Ideas app writes it for eight platforms (ideas-app
-  `src/lib/socialVersions.ts`), and ChurchConnect's share posts it. Reuse it; do not write a second caption writer.
+  `src/lib/socialVersions.ts`), and the Social Publisher posts it. Reuse it; do not write a second caption writer.
 - `content-publishing-scheduler` and `creator-analytics-coaching` are template generators. They make no
   platform calls, so do not mistake them for the publisher.
 - ContentSkills (Blotato, MIT) is a candidate render worker for polished reels. It does not pick moments.

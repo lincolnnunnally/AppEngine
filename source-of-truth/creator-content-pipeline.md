@@ -108,21 +108,15 @@ This extends `ai-runtime-standard.md` (rule 5 limits, rule 6 logs) to image, vid
 
 ## 5. Publishing as one shared service
 
-**Moving (owner, 2026-12-22): social posting becomes its own shared service, the Social Publisher, that no app controls** (`social-publisher.md`). **The company library share moved on 2026-12-23**: the service sends it (`shared-edge-functions/social-publisher/library.ts`) to each channel whose Library share switch is on (dashboard `/social`), and ChurchConnect's own share is off (`LIBRARY_SHARE=off`). Posts made by hand in Super Admin and calls to ChurchConnect's `/api/publish` still go through ChurchConnect's publisher below until they are forwarded.
-
-**Home today: ChurchConnect's publisher.** It is already multi-tenant: by church, or by
-`platform:<owner>` for company channels. It already has OAuth, tokens, a post table and an hourly
-runner. Other apps call it; they do not get their own copy. The shape:
-
-- **One API for every app. Built and live (ChurchConnect #876, 2026-12-17).** It is `/api/publish` on
-  www.churchconnect.cloud and is documented in ChurchConnect `docs/SHARED_PUBLISHING.md`.
-  - Each app has its own token (`PUBLISH_API_TOKEN_<APP>`) and can post only to the company channels
-    listed for it (`PUBLISH_API_CHANNELS_<APP>`). It is off until both are set.
-  - `POST /preview` returns the post as it will go out, with an approval hash.
-  - `POST /posts` posts only when `approved_by` is named and that hash matches.
-  - `GET /posts` reads back status from the same `social_media_posts` table.
-  - The existing `publish_to_connection`, `publish_youtube_post` and `run_due_scheduled_posts` do
-    the work.
+- **Posting is one shared service, the Social Publisher, that no app controls** (owner, 2026-12-22; `social-publisher.md`).
+  The library share moved on 2026-12-23. On 2026-12-24 ChurchConnect's `/api/publish` was removed (no app had a key for
+  it) and its Super Admin was limited to Church Connect's own channels. An app calls the service with its own key; the
+  owner connects channels at the dashboard's `/social`. New platforms are added in the service.
+- ChurchConnect keeps its own copy of the Facebook, Instagram and YouTube code only for churches' own channels, which
+  are part of its product (`social-publisher.md` §6 step 6).
+- **One API for every app:** `GET /v1/channels`, `POST /v1/preview` (the post as it will go out, with an approval hash),
+  `POST /v1/posts` (only when `approved_by` is named and that hash matches), `GET /v1/posts`. Each key opens only the
+  brands it was given.
 - **Providers behind it.**
   - `direct`: today's Meta and YouTube code.
   - `blotato`: TikTok, LinkedIn, X, Threads, Pinterest, Bluesky, and Facebook/Instagram while Meta's
@@ -175,7 +169,7 @@ to post for"). Built and live.**
     experience"). The Ideas app writes one a day (lane `churchconnect-stories`, section `church-office`, only
     ChurchConnect's verified features); the Social Publisher's `APPS` names that section for `churchconnect`. Its
     devotionals, verses and pastoral articles stay on churchconnect.cloud and are not posted.
-  - `GET /api/admin/social/channels-by-app` (super admin) shows which app has which channel.
+  - The dashboard's `/social` shows which brand has which channel.
 - **Adding an app.** Do these in order:
   1. Give its site a `/guides` page that reads its published `lpl_articles` rows (FurFriend, Groundwork and
      Snip.show are the patterns).
