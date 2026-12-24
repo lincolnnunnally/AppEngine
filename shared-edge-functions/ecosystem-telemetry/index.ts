@@ -10,6 +10,7 @@
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { isCrawler } from './crawler.ts';
+import { maskPath, maskReferrer } from './mask.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -204,8 +205,9 @@ Deno.serve(async (req: Request) => {
       anon_id: str(e.anon_id, 64),
       session_id: str(e.session_id, 64),
       user_id: str(e.user_id, 128),
-      path: str(e.path, 512),
-      referrer: str(e.referrer, 512),
+      // Secrets in an address are masked here for every app (mask.ts).
+      path: str(maskPath(appSlug, str(e.path, 2048)), 512),
+      referrer: str(maskReferrer(str(e.referrer, 2048)), 512),
       utm: clampJson(e.utm),
       props: clampJson(e.props),
       country,

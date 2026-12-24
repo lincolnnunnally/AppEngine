@@ -32,6 +32,12 @@ production for weeks while their preview URLs kept working (fixed 2026-08-17).
 Payloads are capped (20 events/request, 4KB props). Raw IP and the full user-agent
 string are never persisted — only a country code and a coarse device class.
 
+## Private links are masked on arrival (`mask.ts`)
+
+An address that opens a private page (`/invite/<token>`, ChildFirst `/agree/<token>`, a Plenty household pass) is
+stored as `/invite/:token`, and only the referring site is kept. This covers every app whatever copy of the tracker it
+runs. **A new route whose link is the key to a private page:** add its path word to `APP_WORDS`, then redeploy.
+
 ## Canonical funnel events
 
 `page_view` → `signup_started` → `signup_completed` → `activated` → `payment_completed`
