@@ -44,7 +44,8 @@ Checked 2026-12-24. Source: `shared-capabilities.json` (interfaces, tests and co
 | Text messages | Not shared yet | Strongest code: ChurchConnect backend/routes/church_sms.py and sms_service.py | Consent and opt-out belong to the sender the person agreed to. |
 | Payments, subscriptions and invoicing | Not shared yet | Strongest code: ChurchConnect (subscriptions, giving), operate (invoices) | Separate Stripe accounts on purpose. Never share a key, price or webhook between them. Share the pattern, never the account. |
 | Domains | Not shared yet | Strongest code: AppEngine src/lib/engine/domains.ts and domain-purchase.ts, easypeazy |  |
-| Directories, maps and distance | Not shared yet | Strongest code: ChurchConnect church directory | Address lookup is written separately in about 12 apps: the next candidate for one service. |
+| Address lookup | Shared service; copied files in 9 repos | AppEngine src/lib/geo/place-lookup.ts and /api/places, app client shared-client/place-lookup | Change AppEngine, deploy once. A home address is never stored, and nothing records who asked. |
+| Directories, maps and distance | Not shared yet | Strongest code: ChurchConnect church directory; near-me with privacy tiers: location-proximity-module.md | The shared near-me tables are applied and empty: the first app to need them starts there. |
 | Catalogs, orders and inventory | Not shared yet | Strongest code: LaserEngraving (orders, proofs), TotalTonerManagement (supplies) |  |
 | Design tools, files and QR codes | Not shared yet | Strongest code: LaserEngraving design studio, commons event QR poster | QR codes are made separately in about 13 apps, all with small libraries: copy the Commons pattern. |
 | Workflows, tasks and approvals | Shared service | AppEngine source-of-truth/owner-tasks.json and /api/engine/owner-tasks | Change AppEngine, deploy once. The owner's list only. Customers' tasks stay in their app. |
