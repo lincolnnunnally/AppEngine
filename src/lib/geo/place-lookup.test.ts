@@ -111,3 +111,16 @@ test('a point is blurred before it leaves, and only the town comes back', async 
   assert.deepEqual([p?.label, p?.lat, p?.lng, p?.street], ['Vidalia, GA 30474', 32.218, -82.413, '']);
   await assert.rejects(at(maps({ nominatim: 500, photon: 500 }).deps, { lat: 1, lng: 1 }), down);
 });
+
+test('a point outside town limits gets the town on its mail', async () => {
+  const { deps } = maps({
+    nominatim: { lat: '32.27', lon: '-82.5', address: { county: 'Montgomery County', 'ISO3166-2-lvl4': 'US-GA', postcode: '30457' } },
+    'zippopotam.us/us/30457': { 'post code': '30457', places: [{ 'place name': 'Mount Vernon', latitude: '32.2', longitude: '-82.6', 'state abbreviation': 'GA' }] },
+  });
+  assert.equal((await at(deps, { lat: 32.27, lng: -82.5 }))?.label, 'Mount Vernon, GA 30457');
+});
+
+test('a ZIP with no town is not a ZIP', async () => {
+  const { deps } = maps({ zippopotam: 404, nominatim: [{ lat: '39.9', lon: '-81.8', name: '99999', addresstype: 'postcode', address: { county: 'Muskingum County', 'ISO3166-2-lvl4': 'US-OH' } }] });
+  assert.deepEqual(await find(deps, shapeAsk({ q: '99999' })), []);
+});

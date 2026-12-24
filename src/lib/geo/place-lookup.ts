@@ -109,7 +109,7 @@ export function fromOsm(row: Row): Place | null {
     lat: Number(row.lat), lng: Number(row.lon), name: named, street, city,
     county: str(a.county).replace(/ County$/i, ''), state: iso.startsWith('US-') ? iso.slice(3) : stateCode(a.state),
     state_name: str(a.state), zip: str(a.postcode).slice(0, 5),
-    kind: type === 'postcode' ? 'zip' : a.house_number ? 'address' : SETTLED.has(type) ? 'town' : type === 'road' ? 'street' : 'place',
+    kind: type === 'postcode' ? 'zip' : a.house_number ? 'address' : SETTLED.has(type) ? 'town' : type === 'road' || row.category === 'highway' ? 'street' : 'place',
     source: 'openstreetmap',
   });
 }
@@ -216,7 +216,8 @@ export async function find(deps: Deps, ask: Ask): Promise<Place[]> {
     ? [
       () => zippo(deps, ask.zip),
       async () => (await osm(deps, 'search', { postalcode: ask.zip, country: 'USA', limit: '1' }))
-        ?.map((r) => fromOsm(r)).map((p) => p && { ...p, kind: 'zip' as Kind, zip: ask.zip }).filter((p) => p !== null) ?? null,
+        // No town: not a real ZIP.
+        ?.map(fromOsm).flatMap((p) => (p?.city ? [{ ...p, kind: 'zip' as Kind, zip: ask.zip }] : [])) ?? null,
     ]
     : [
       ...(ask.street && !ask.towns && /^\d/.test(ask.q) ? [() => census(deps, ask.q)] : []),
@@ -248,7 +249,7 @@ async function withZip(deps: Deps, ask: Ask, places: Place[]): Promise<Place[]> 
 /** The town at a point: never a street or house, even when the map knows it. */
 export async function at(deps: Deps, point: { lat: number; lng: number }): Promise<Place | null> {
   const [lat, lon] = [String(point.lat), String(point.lng)];
-  const first = await osm(deps, 'reverse', { lat, lon, zoom: '14' });
+  const first = await osm(deps, 'reverse', { lat, lon });
   let hit = first && found(first.map(fromOsm))[0];
   let second: Row[] | null = [];
   if (!hit?.city && !hit?.county) {
@@ -259,6 +260,8 @@ export async function at(deps: Deps, point: { lat: number; lng: number }): Promi
     if (!first || !second) throw new HttpError(503, 'The map services did not answer. Try again shortly.');
     return null;
   }
-  const { city, county, state, state_name, zip, source } = hit;
+  const { county, state, state_name, zip, source } = hit;
+  // Outside town limits the map has no town, but the mail does.
+  const city = hit.city || (state && zip && (await zippo(deps, zip))?.[0]?.city) || '';
   return place({ ...point, city, county, state, state_name, zip, source, kind: 'town' });
 }
