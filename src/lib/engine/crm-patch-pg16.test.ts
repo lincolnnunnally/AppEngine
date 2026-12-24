@@ -132,7 +132,7 @@ describe("crm_patch_church_doc on PostgreSQL 16", () => {
       });
     } finally {
       server.kill("SIGTERM");
-      rmSync(dir, { recursive: true, force: true });
+      rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
     }
   });
 });
@@ -324,7 +324,7 @@ describe("crm_patch_church_doc lead fields on PostgreSQL 16", () => {
       });
     } finally {
       server.kill("SIGTERM");
-      rmSync(dir, { recursive: true, force: true });
+      rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
     }
   });
 });
@@ -397,7 +397,7 @@ describe("op_leads_kind_check on PostgreSQL 16", () => {
       });
     } finally {
       server.kill("SIGTERM");
-      rmSync(dir, { recursive: true, force: true });
+      rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
     }
   });
 });
