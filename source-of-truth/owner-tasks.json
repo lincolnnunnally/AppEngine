@@ -5892,6 +5892,29 @@
       "verifiedHow": "2026-12-24 17:50 UTC: pg_postmaster_start_time() is 2026-12-23 17:31:57 UTC; Postgres logs show 'database system was interrupted' with no shutdown or out-of-memory line before restarts at Dec 21 16:31 and Dec 23 17:31 UTC; Supabase docs list Memory usage as a Pro report chart under Observability, Database; the Management API needs a personal token this session does not have",
       "app": "churchconnect",
       "addedOn": "2026-12-24"
+    },
+    {
+      "id": "easy-peasy-website-replace-one-key-so-wp-easy-peazy-can-build-its-first-test-sit",
+      "title": "Replace one key so WP Easy Peazy can build its first test site",
+      "why": "The building part works. The saved key is the text the key tool prints on screen, not the key itself, so the build cannot sign in to the hosting. With the right key an agent builds a private test site; sales stay closed.",
+      "steps": [
+        "Use the computer where you made the key called WPEasyPeazy, signed in to GitHub. This cannot be done from your phone.",
+        "Open Terminal (Mac) or PowerShell (Windows). Type: cat WPEasyPeazy   and press Enter. If it says there is no such file, make a new key: type  ssh-keygen -t ed25519 -f WPEasyPeazy  and press Enter at each question to leave the passphrase empty, then type  cat WPEasyPeazy  again.",
+        "Copy everything it shows, from the line that says BEGIN to the line that says END, including both lines. Do not paste it in chat.",
+        "Open the button below. Next to CPANEL_SSH_KEY click the pencil, paste, and click Update secret.",
+        "Now type: cat WPEasyPeazy.pub   and copy the one line it shows. In Spaceship open your hosting's cPanel, then SSH Access, then Manage SSH Keys. If WPEasyPeazy is listed and says authorized, and you did not make a new key, you are finished. Otherwise choose Import Key, name it WPEasyPeazy2, paste that line in the public key box, import it, then click Manage next to it and Authorize.",
+        "Tap Done. An agent then checks the sign-in and builds the test site."
+      ],
+      "kind": "credential",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://github.com/lincolnnunnally/easypeazy/settings/secrets/actions",
+      "source": "easypeazy: Divi MCP build",
+      "requestedBy": "Claude (WP Easy Peazy session 2026-12-25)",
+      "verifiedOn": "2026-12-25",
+      "verifiedHow": "2026-12-25: a run of the build job read the shape of CPANEL_SSH_KEY (never its value): 20 lines of ssh-keygen screen output, no BEGIN line, and the hosting refused the sign-in. The server name and port answer. Agents cannot read or save GitHub secrets. Not checked: the cPanel screens, which need your login.",
+      "app": "easy-peasy-website",
+      "addedOn": "2026-12-25"
     }
   ]
 }
