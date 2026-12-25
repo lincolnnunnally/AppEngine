@@ -23,7 +23,8 @@ The decision to share is made, so skip the module catalog. Look the app up in th
 4. Keep what people see: same words, sender name, from address and reply address. A key signs as one brand from one
    verified address (`emails.unitedundergod.org`, unless the app has its own). One service email may name another reply
    address (`reply_to`). To see what people get today, send one through the live app to our own inbox before you change
-   anything: settings on Vercel can override the code.
+   anything: settings on Vercel can override the code. If the app has no email key in production, it sends nothing
+   today: move the code, add no key, and ask the owner. A key can start timers that email real members.
 5. Update what follows from it: the app's "is email set up" checks, `.env.example` and README. Nothing else.
 6. The key: `mail_issue_key` (README), saved on the app's Vercel project as the sensitive variable `SHARED_EMAIL_KEY`,
    for production. Never in code, a pull request or chat.
@@ -52,3 +53,6 @@ The pull request (what it builds on, what stayed), the app's line in the service
 | 2026-12-24 | Neighborly | email | No: the session that wrote the page | Two things, added above: send one through the live app first, and `npm ci` before the build |
 | 2026-12-24 | Rally | email | No: the session that wrote the page | The check missed imports ending in `.ts` (fixed), and old failing tests hid the app's own (added above) |
 | 2026-12-24 | Dreamstand | email | No: the session that wrote the page | What the screen says when nobody can confirm the email (added above). The pattern app's client treats 400 as unsure; the page is right |
+| 2026-12-25 | Sandlot | email | No: the session that wrote the page | Nothing |
+| 2026-12-25 | Aligned Souls | email | No: the session that wrote the page | Nothing. For Python, copy its `backend/shared_mail.py` |
+| 2026-12-25 | Kindred Connection | email, code only | No: the session that wrote the page | An app whose email is off: adding the key would have turned it on (added above) |

@@ -5935,6 +5935,25 @@
       "verifiedHow": "2026-12-25: three letters sent through Resend from hello.churchconnect.cloud all landed in his Gmail spam; the live app reports smtp_configured false and no mailbox password is available to agents, so only he can send from that mailbox.",
       "app": "churchconnect",
       "addedOn": "2026-12-25"
+    },
+    {
+      "id": "kindred-turn-on-email",
+      "title": "Decide whether Kindred should start emailing its members",
+      "why": "Kindred has no email key on its live site, so it emails nobody today. Turning it on would start three emails: a weekly check-in for members who have gone quiet, a weekly Soul Letter, and a note when someone joins from an invite. Members can turn them off in Settings. Leaving it off changes nothing.",
+      "steps": [
+        "Tell Claude 'Turn on Kindred email' or 'Leave Kindred email off'.",
+        "If yes, Claude first makes sure nobody can get the same email twice, then turns it on and checks it."
+      ],
+      "kind": "decision",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://kindred.unitedundergod.org/",
+      "source": "https://github.com/lincolnnunnally/Kindred-Connection/pull/27",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-25",
+      "verifiedHow": "2026-12-25: listed the live kindred-api Vercel project's settings (no RESEND_API_KEY or SHARED_EMAIL_KEY) and read the timers in backend/server.py and routers/soul_match.py",
+      "app": "kindred",
+      "addedOn": "2026-12-25"
     }
   ]
 }
