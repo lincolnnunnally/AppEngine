@@ -5915,6 +5915,26 @@
       "verifiedHow": "2026-12-25: a run of the build job read the shape of CPANEL_SSH_KEY (never its value): 20 lines of ssh-keygen screen output, no BEGIN line, and the hosting refused the sign-in. The server name and port answer. Agents cannot read or save GitHub secrets. Not checked: the cPanel screens, which need your login.",
       "app": "easy-peasy-website",
       "addedOn": "2026-12-25"
+    },
+    {
+      "id": "churchconnect-send-one-test-email-from-lincoln-churchconnect-cloud-to-your-gmail",
+      "title": "Send one test email from lincoln@churchconnect.cloud to your Gmail",
+      "why": "Both outreach letters landed in Gmail spam when sent by our sending service, so church and association letters are paused. A letter sent from your real ChurchConnect mailbox may reach the inbox; this one email tells us whether it does.",
+      "steps": [
+        "Open the lincoln@churchconnect.cloud mailbox (Spacemail webmail).",
+        "Send a new email to lincoln.nunnally@gmail.com. Subject: People are finding Vietnamese Community Baptist Church through our church directory. Body: the letter text Claude gave you in chat on Dec 25.",
+        "Check your Gmail and tell Claude whether it arrived in the Inbox, Promotions or Spam."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": null,
+      "source": "ChurchConnect #918",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-25",
+      "verifiedHow": "2026-12-25: three letters sent through Resend from hello.churchconnect.cloud all landed in his Gmail spam; the live app reports smtp_configured false and no mailbox password is available to agents, so only he can send from that mailbox.",
+      "app": "churchconnect",
+      "addedOn": "2026-12-25"
     }
   ]
 }
