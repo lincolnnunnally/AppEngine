@@ -5996,6 +5996,26 @@
       "verifiedHow": "2026-12-26 14:21 UTC: the live Ideas app wrote down a waiting 28-minute recording with Cloudflare (ideas_transcripts provider cloudflare:whisper-large-v3-turbo).",
       "app": "ideas",
       "addedOn": "2026-12-26"
+    },
+    {
+      "id": "laser-engrave-market-rubber-band-shooter-cut-one-glue-it-up-and-tell-claude-how-",
+      "title": "Rubber band shooter: cut one, glue it up and tell Claude how it shoots",
+      "why": "The toy rubber band shooter is drawn and passes the 3D check. Cutting one adds what a drawing cannot show: whether the band stays on the lips, and how the trigger feels.",
+      "steps": [
+        "Open the Laser design workshop page and pick Rubber band shooter; cut the two sheets in 3 mm plywood",
+        "Glue the five layers over 1/4 in dowel pegs, with the trigger loose on its dowel between the cheeks (sand its faces a little)",
+        "Tell Claude: did the band hold, did the trigger release it cleanly, and is the grip the right size?"
+      ],
+      "kind": "other",
+      "priority": "optional",
+      "status": "open",
+      "link": null,
+      "source": "LaserEngraving rubber band shooter PR",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-26",
+      "verifiedHow": "Ran rubberband.py today: 6 solids, 0 overlaps, trigger lifts the band 8.5 mm over 5 mm lips; no test cut exists and only the owner has the laser",
+      "app": "laser-engrave-market",
+      "addedOn": "2026-12-26"
     }
   ]
 }
