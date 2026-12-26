@@ -5946,7 +5946,7 @@
       ],
       "kind": "decision",
       "priority": "optional",
-      "status": "open",
+      "status": "done",
       "link": "https://kindred.unitedundergod.org/",
       "source": "https://github.com/lincolnnunnally/Kindred-Connection/pull/27",
       "requestedBy": "Claude Code",
