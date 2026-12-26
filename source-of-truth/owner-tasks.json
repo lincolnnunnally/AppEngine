@@ -5988,12 +5988,12 @@
       ],
       "kind": "credential",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": "https://dash.cloudflare.com/?to=/:account/ai/workers-ai",
       "source": "Ideas app, 2026-12-26",
       "requestedBy": "Claude Code",
       "verifiedOn": "2026-12-26",
-      "verifiedHow": "2026-12-26: the Cloudflare key agents hold was refused by Workers AI, and the Ideas project in Vercel has no CLOUDFLARE_AI_TOKEN. The account ID is already set. Steps are from Cloudflare's own guide. Not checked: the two screens, which need your sign-in.",
+      "verifiedHow": "2026-12-26 14:21 UTC: the live Ideas app wrote down a waiting 28-minute recording with Cloudflare (ideas_transcripts provider cloudflare:whisper-large-v3-turbo).",
       "app": "ideas",
       "addedOn": "2026-12-26"
     }
