@@ -33,6 +33,20 @@ Default to:
 - Avoid adding paid storage, email, AI, analytics, or monitoring providers until the feature requires them.
 - Keep production activation behind owner approval.
 
+## Free first, when it is just as good (owner, 2026-12-26)
+
+Lincoln: "if there is a way to do things for free, just as good as the way we have been paying for them to be done then
+we should consider using the free method."
+
+Before paying for a service, renewing one or asking him to add money, look for a free way and compare the two:
+
+- **Just as good** means tested on our own work, not read off a pricing page: same quality, enough room for our busiest
+  day, commercial use allowed, and it does not pause or shut off an app people use.
+- **What happens at the free limit** is part of the comparison. Name the backup before switching.
+- **Privacy still comes first.** `ai-runtime-standard.md` rule 4 decides what may go to a free AI service, and a new
+  provider for personal content is his decision.
+- **If the free way is not as good, say why** and keep paying. A close call goes to him with both sides.
+
 ## Guardrails
 
 Agents must stop or create follow-up work when:
