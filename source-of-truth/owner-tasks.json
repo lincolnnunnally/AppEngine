@@ -5855,20 +5855,20 @@
     {
       "id": "ideas-add-credits-to-the-openai-account-so-ideas-can-write-your-recordings-down",
       "title": "Add credits to the OpenAI account so Ideas can write your recordings down",
-      "why": "OpenAI answered 'You have no credits remaining' on 2026-12-24. Recordings still save and play, but they get no words or drafts until there are credits. They wait safely and are written down within hours of a top-up. Automatic top-up would stop this happening a third time (it also ran out on 2026-11-06).",
+      "why": "OpenAI is now the backup for Ideas; Cloudflare will write your recordings down for free once its key is added (see the Cloudflare task). Credits here write the waiting recordings down sooner, and cover Ideas if Cloudflare is ever unavailable. The balance also ran out on 2026-11-06.",
       "steps": [
         "Open the OpenAI billing page with the button on this card.",
         "Add credits. Turn on automatic top-up if you want this not to happen again.",
         "Mark this done. Nothing else is needed: Ideas retries every hour by itself."
       ],
       "kind": "money",
-      "priority": "recommended",
+      "priority": "optional",
       "status": "open",
       "link": "https://platform.openai.com/settings/organization/billing/",
       "source": "ideas-app PR #75",
       "requestedBy": "Claude (Ideas session)",
-      "verifiedOn": "2026-12-24",
-      "verifiedHow": "2026-12-24: a test recording saved on the live Ideas app came back with OpenAI error 429, 'You have no credits remaining'.",
+      "verifiedOn": "2026-12-26",
+      "verifiedHow": "2026-12-26: a test call to OpenAI's transcription service was refused with 'You have no credits remaining'.",
       "app": "ideas",
       "addedOn": "2026-12-24"
     },
@@ -5975,6 +5975,26 @@
       "verifiedOn": "2026-12-26",
       "verifiedHow": "2026-12-26: Vercel lists these projects on the fixed Turbo machine today. Claude tried to switch Rally and Vercel answered that only a team owner or project admin can. Vercel's own guide gives this settings page and says owners can pick Elastic. Not checked: the page itself, which needs your sign-in.",
       "app": "ecosystem",
+      "addedOn": "2026-12-26"
+    },
+    {
+      "id": "ideas-cloudflare-transcription-key",
+      "title": "Create a Cloudflare key so Ideas can write your recordings down for free",
+      "why": "You chose Cloudflare first with OpenAI as the backup. The app is ready for it; only the key is missing, and only your Cloudflare sign-in can make one.",
+      "steps": [
+        "Open https://dash.cloudflare.com/?to=/:account/ai/workers-ai and sign in. Choose Use REST API, then Create a Workers AI API Token. Leave what is filled in, choose Create API Token, then Copy API Token. Cloudflare shows it only once.",
+        "Open https://vercel.com/life-produces-life/ideas-app/settings/environment-variables and add a new variable. Name: CLOUDFLARE_AI_TOKEN. Value: paste the key. Environment: Production. Save. Do not paste the key in chat.",
+        "Tell Claude 'Cloudflare key added'. Claude restarts the app so it picks up the key, and checks that your waiting recording gets written down."
+      ],
+      "kind": "credential",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://dash.cloudflare.com/?to=/:account/ai/workers-ai",
+      "source": "Ideas app, 2026-12-26",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-26",
+      "verifiedHow": "2026-12-26: the Cloudflare key agents hold was refused by Workers AI, and the Ideas project in Vercel has no CLOUDFLARE_AI_TOKEN. The account ID is already set. Steps are from Cloudflare's own guide. Not checked: the two screens, which need your sign-in.",
+      "app": "ideas",
       "addedOn": "2026-12-26"
     }
   ]
