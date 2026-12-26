@@ -175,7 +175,9 @@ to post for"). Built and live.**
      Snip.show are the patterns).
   2. Add a lane in the Ideas app.
   3. Add one line to `APPS`.
-  Never add an app whose page does not show its pieces. Spark of Hope is left out because its site 404s.
+  Never add an app whose page does not show its pieces. Spark of Hope is still left out, but its pieces do have
+  pages now, at `spark-of-hope.com/hope-stories/{slug}` (checked 2026-12-26; `/articles/` and `/guides/` still 404).
+  When its Facebook Page is connected, add it with that address and redeploy the Social Publisher.
 - **Reels stay limited.** Ideas `REEL_APPS` is unchanged, because each reel costs money. Add an app to it once
   that app's channel is connected.
 
