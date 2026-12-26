@@ -25,6 +25,9 @@ for each rule; the evidence is at the bottom.
    - *Personal*: counseling, journals, forgiveness and relationship text, custody and co-parenting,
      anything a child wrote, voice recordings. Paid Anthropic or OpenAI API only. No fallback to any
      other provider, no free tier, and the output is never stored where another person can read it.
+     **Exception (owner, 2026-12-26):** the Ideas app writes the owner's voice recordings down with Cloudflare
+     Workers AI first, on its free allowance, and OpenAI as the backup. Cloudflare states it does not keep the
+     audio or train on it. This covers Ideas transcription only; any other use needs its own decision.
    - *Tenant*: a church's or organization's own drafts and data. Paid API of an approved provider.
    - *Public*: scripture helps, marketing copy, public page content. Any approved provider; a free tier
      is allowed only here, and only where the provider's terms allow commercial use.
@@ -73,7 +76,7 @@ Laser Engraving and Remembered have a hand-run product photo script. Voice was t
 |---|---|---|---|
 | Claude plan credit | $100 a month on Max, no rollover; must be linked to one Console organization | Paid API terms | Requests stop; nothing is billed |
 | Groq | Free plan with rate limits | Not retained by default; zero retention can be turned on | Rate-limit errors |
-| Cloudflare Workers AI | 10,000 neurons a day | Not stated on the pricing page | Requests fail on the free plan |
+| Cloudflare Workers AI | 10,000 neurons a day | Not kept and not used for training (data usage page, checked 2026-12-26) | Requests fail on the free plan |
 | Google Gemini | Free on Flash models | **Used to improve Google's products** | Rate-limit errors |
 | OpenRouter free models | 50 requests a day | Not stated | 429 |
 
