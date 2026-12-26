@@ -5968,7 +5968,7 @@
       ],
       "kind": "account",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": "https://vercel.com/life-produces-life/operate/settings/build-and-deployment#build-machine",
       "source": "Vercel budget email, 2026-12-26",
       "requestedBy": "Claude Code",
