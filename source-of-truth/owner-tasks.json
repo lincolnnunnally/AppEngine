@@ -3221,12 +3221,12 @@
     {
       "id": "churchconnect-send-the-statewide-church-bodies-the-buying-program-note",
       "title": "Send the statewide church bodies the buying-program note",
-      "why": "Each statewide body (Georgia Baptist Mission Board, Episcopal dioceses, SBC state conventions and others) can support one buying program for all its churches. The list (73 bodies, 108 people with a published email) and the note are ready; mail goes by hand from your own mailbox because unitedundergod.org mail lands in spam and the bulk sender is paused.",
+      "why": "Each statewide body (Georgia Baptist Mission Board, Episcopal dioceses, SBC state conventions and others) can support one buying program for all its churches. The list (73 bodies, 108 people with a published email) and the note are ready; mail goes by hand from your own mailbox because the bulk sender is paused.",
       "steps": [
         "Read the plan attached here (what exists today, including Lifeway/Canon and Sourcewell, and the draft note).",
         "Open the Sales CRM and choose the source \"Statewide religious bodies\": the 73 bodies and their decision makers are already there.",
         "Send the note by hand, a few a day, Georgia first in the order the plan gives, in the same weeks as the church, association and dealer notes. Mark each one sent on its CRM row.",
-        "Our recommendation: Let the app send the statewide note from lincoln@hello.churchconnect.cloud, a few a day, after you see the first day's list (the 12-10 rule). To go with it, type \"you decide\"."
+        "Our recommendation: Send by hand from lincoln@unitedundergod.org, a few a day. Not from any churchconnect.cloud address for now: test mail from it went to Gmail junk on 2026-12-25 and 12-26."
       ],
       "kind": "other",
       "priority": "recommended",
@@ -3239,8 +3239,8 @@
       },
       "source": "ChurchConnect PR #797 (merged)",
       "requestedBy": "Claude (ChurchConnect statewide bodies session)",
-      "verifiedOn": "2026-12-18",
-      "verifiedHow": "Re-checked in the 2026-12-18 cleanup: The reason for hand-sending (unitedundergod.org mail in spam, bulk sender paused) no longer holds: cc_church_crm_activities today: 115 buying+listing letters and 40 association letters sent automatically since 12-08 from lincoln@hello.churchconnect.cloud (last 12-17); settings row claim-email-settings allows buying_listing and association_letter; ChurchConnect backend/utils/outreach_policy.py on main: 'Owner decision, 2026-12-17' (25 church / 10 association letters a day).",
+      "verifiedOn": "2026-12-26",
+      "verifiedHow": "2026-12-26: bulk letters are paused in the live settings. Owner's own test: mail from unitedundergod.org reached his Gmail inbox, mail from churchconnect.cloud went to junk.",
       "app": "churchconnect",
       "addedOn": "2026-12-03"
     },
@@ -5077,7 +5077,7 @@
       ],
       "kind": "other",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": "https://mail.google.com/",
       "source": "ChurchConnect PR #858, issue #833",
       "requestedBy": "Claude (ChurchConnect session)",
@@ -5927,7 +5927,7 @@
       ],
       "kind": "other",
       "priority": "recommended",
-      "status": "open",
+      "status": "done",
       "link": null,
       "source": "ChurchConnect #918",
       "requestedBy": "Claude Code",
