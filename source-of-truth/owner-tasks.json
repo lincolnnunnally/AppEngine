@@ -5954,6 +5954,28 @@
       "verifiedHow": "2026-12-25: listed the live kindred-api Vercel project's settings (no RESEND_API_KEY or SHARED_EMAIL_KEY) and read the timers in backend/server.py and routers/soul_match.py",
       "app": "kindred",
       "addedOn": "2026-12-25"
+    },
+    {
+      "id": "vercel-smaller-build-machines",
+      "title": "Switch 16 apps to Vercel's Elastic build machine",
+      "why": "These apps are fixed to Vercel's largest build machine, about 7 times the price of the smallest Elastic one, and builds are the biggest part of the Vercel bill. Vercel lets only an account owner change it. The rule that skips builds for instruction-only edits is already on; this adds to it. Your live sites are not touched.",
+      "steps": [
+        "Open the first address, signed in to Vercel. In the Build Machine section pick Elastic and save. Do the same for each address; stop whenever you like, every one helps.",
+        "Busiest first: https://vercel.com/life-produces-life/operate/settings/build-and-deployment#build-machine  https://vercel.com/life-produces-life/app-rally/settings/build-and-deployment#build-machine  https://vercel.com/life-produces-life/commons/settings/build-and-deployment#build-machine  https://vercel.com/life-produces-life/united-under-god/settings/build-and-deployment#build-machine",
+        "Then: https://vercel.com/life-produces-life/plenty/settings/build-and-deployment#build-machine  https://vercel.com/life-produces-life/local-beef-club/settings/build-and-deployment#build-machine  https://vercel.com/life-produces-life/remembered/settings/build-and-deployment#build-machine  https://vercel.com/life-produces-life/kidsafe/settings/build-and-deployment#build-machine  https://vercel.com/l",
+        "Then: https://vercel.com/life-produces-life/app-porchlight/settings/build-and-deployment#build-machine  https://vercel.com/life-produces-life/app-selah/settings/build-and-deployment#build-machine  https://vercel.com/life-produces-life/backoffice-works/settings/build-and-deployment#build-machine  https://vercel.com/life-produces-life/opportunity/settings/build-and-deployment#build-machine  https://",
+        "Tell Claude 'Vercel machines done' and Claude will check that all of them changed."
+      ],
+      "kind": "account",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://vercel.com/life-produces-life/operate/settings/build-and-deployment#build-machine",
+      "source": "Vercel budget email, 2026-12-26",
+      "requestedBy": "Claude Code",
+      "verifiedOn": "2026-12-26",
+      "verifiedHow": "2026-12-26: Vercel lists these projects on the fixed Turbo machine today. Claude tried to switch Rally and Vercel answered that only a team owner or project admin can. Vercel's own guide gives this settings page and says owners can pick Elastic. Not checked: the page itself, which needs your sign-in.",
+      "app": "ecosystem",
+      "addedOn": "2026-12-26"
     }
   ]
 }

@@ -45,6 +45,27 @@ Agents must stop or create follow-up work when:
 - A release gate is marked ready without provider/cost review.
 - Any artifact includes secret values, provider tokens, private billing data, or payment credentials.
 
+## Vercel builds (2026-12-26)
+
+Every push to every connected repo starts a Vercel build, and builds are billed by machine size and minute. One edit
+synced to every repo is one build per app.
+
+- **Build machine:** use Elastic. Do not pick Turbo for a new project. Only a Vercel team owner or project admin can
+  change it; an agent connection was refused on 2026-12-26.
+- **Skip instruction-only edits:** all projects have this Ignored Build Step (project setting
+  `commandForIgnoringBuildStep`). It skips a build when only the root `CLAUDE.md`, the root `AGENTS.md` or `.github`
+  changed. Set it on every new project:
+
+  ```sh
+  B=$VERCEL_GIT_PREVIOUS_SHA;[ "$VERCEL_ENV" = production ]||B=${B:-HEAD^};d="git diff --quiet $B HEAD --";[ "$B" ]&&! $d&&$d :/ ':(top,exclude)CLAUDE.md' ':(top,exclude)AGENTS.md' ':(top,exclude).github'||exit 1
+  ```
+
+- **A deployment marked Canceled after such an edit is expected**, not a failure. An app that reads one of those files
+  while building needs its own rule.
+- **Previews:** on a new branch's first push only the last commit is compared, so put the code change last. Production
+  compares against the last successful deployment.
+- Do not add an `ignoreCommand` to `vercel.json`; it would override the project setting.
+
 ## Machine Shape
 
 Agents should produce provider/cost artifacts with this shape:
