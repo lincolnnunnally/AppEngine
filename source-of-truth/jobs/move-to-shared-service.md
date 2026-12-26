@@ -25,6 +25,8 @@ The decision to share is made, so skip the module catalog. Look the app up in th
    address (`reply_to`). To see what people get today, send one through the live app to our own inbox before you change
    anything: settings on Vercel can override the code. If the app has no email key in production, it sends nothing
    today: move the code, add no key, and ask the owner. A key can start timers that email real members.
+   Before turning on a repeating email: one `external_ref` per person per week, a cron (timers inside a Vercel app only
+   run while someone uses it), and `mail_stopped` first.
 5. Update what follows from it: the app's "is email set up" checks, `.env.example` and README. Nothing else.
 6. The key: `mail_issue_key` (README), saved on the app's Vercel project as the sensitive variable `SHARED_EMAIL_KEY`,
    for production. Never in code, a pull request or chat.
