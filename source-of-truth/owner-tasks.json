@@ -5790,7 +5790,7 @@
     {
       "id": "churchconnect-approve-the-outreach-wording-that-stops-offering-your-help",
       "title": "Approve the outreach wording that stops offering your help",
-      "why": "The note you get when a church signs up from an outreach email still suggests you offer to help set up their first event, and eleven lines in our outreach letters still promise a person's help. The new wording is ready. Those files are locked, so only your own comment can release them.",
+      "why": "You answered on December 26: no offers of your personal help, clear instructions instead. That is recorded, and the new wording does exactly that. One thing is left that no agent may do for you: these files are locked, and only a comment from your own GitHub account opens them. Until then eleven lines in the letters still offer a person's help. The letters are paused, so nobody is getting them now.",
       "steps": [
         "Tap Read it here to see the old and new wording.",
         "In a browser signed in to GitHub as lincolnnunnally, go to github.com/lincolnnunnally/ChurchConnect/pull/900",
@@ -5808,8 +5808,8 @@
       },
       "source": "ChurchConnect PR #900",
       "requestedBy": "Claude (ChurchConnect session)",
-      "verifiedOn": "2026-12-22",
-      "verifiedHow": "2026-12-22: PR 900 is open at that exact revision, automated review found nothing, and the only failing check is the owner lock, whose workflow asks for this exact comment from lincolnnunnally. Wording only; no sending rule changes.",
+      "verifiedOn": "2026-12-28",
+      "verifiedHow": "2026-12-28: read his December 26 answer on the card. PR 900 is still open at that exact revision and can be merged; its owner lock still asks for this exact comment from lincolnnunnally. Church letters are paused, and the old lines are still in service_outreach.py on main.",
       "app": "churchconnect",
       "addedOn": "2026-12-22"
     },
