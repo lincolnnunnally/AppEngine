@@ -6016,6 +6016,60 @@
       "verifiedHow": "Ran rubberband.py today: 6 solids, 0 overlaps, trigger lifts the band 8.5 mm over 5 mm lips; no test cut exists and only the owner has the laser",
       "app": "laser-engrave-market",
       "addedOn": "2026-12-26"
+    },
+    {
+      "id": "ecosystem-lifelab-confirm-funding-readiness",
+      "title": "LifeLab funding: confirm grant eligibility and existing registrations",
+      "why": "Your firsthand knowledge of existing collaborations and legal-account status helps us qualify the urgent Jan 14 opportunity and prepare federal funding without duplicate registrations.",
+      "steps": [
+        "Tap Read it here for the funding requirements, dates, and official links.",
+        "Together in Purpose: in your task note, name any existing organizations or groups you worked with before Jan 14, 2024 on the proposed community work, approximate dates, outcomes and where evidence is stored; say none/unknown if not established.",
+        "NSF/SAM: identify the existing eligible business candidate and whether its UEI/SAM registration is active, exists but inactive, missing, or unknown. Do not send identifiers, credentials, or bank details in the note.",
+        "If you know a closed landfill to investigate, share its public name or location (optional); agents will assess the grant/site, not enter or sample it.",
+        "Mark done once these facts are provided. No submit, spending, new legal entity, partner outreach or purchase required."
+      ],
+      "kind": "other",
+      "priority": "recommended",
+      "status": "open",
+      "link": "https://togetherinpurpose.leverforchange.org/rules",
+      "doc": {
+        "title": "LifeLab funding requirements and evidence checklist",
+        "text": "LifeLab funding readiness (January 2, 2027)\n\nThis is a verification step, not an instruction to submit an application, register a new legal entity or spend money. We will prepare applications and experiments; your answers clarify just what only you can verify. Do not share passwords, EIN, tax documents, bank details, or private beneficiary records in a task note.\n\n1. Together in Purpose — urgent. Registration Jan 14 at 6 PM Eastern; complete application Feb 9 at 6 PM Eastern; awards $500k–$1M for three years. Applicant must be eligible US entity in good standing, with real collaboration in the proposed work since Jan 14, 2024 or earlier, ability to administer funding, and appropriate governance/financial systems. United Under God is a candidate, not yet qualified. Name organizations you actually worked with, approximate dates, work performed, who benefited, and where documentation lives (no need to upload private records). Existing collaboration may be formal or informal; a collaboration agreement is expected before award for multi-party applications. One lead legal entity generally one application per EIN. Funds are charitable, not personal or commercial revenue. Rule includes broad application-material license/publicity terms; no private case data, proprietary R&D or application submission without review and approval.\nRules: https://togetherinpurpose.leverforchange.org/rules\nRegistration: https://apply.togetherinpurpose.leverforchange.org/submit\n\n2. NSF SBIR/STTR — an eligible US small business (<500 employees; qualifying US ownership/control), US-based R&D, technical lead meeting employment/time commitment, novel high-risk innovation and scalable impact. A UEI is required before the pitch; only one pitch at a time, full proposal by invitation; full proposal March 4 at 5 PM submitter-local time, later windows available. Agent will assess technical novelty, choose one pitch, identify qualified PI/team, prepare budget, and verify exact solicitation. Confirm which existing legal business could apply and whether it has a UEI/active SAM registration. Don't open duplicate accounts. Official SAM link allows checking status, requesting UEI only, or full registration if needed; UEI alone is not sufficient for direct federal award applications.\nhttps://seedfund.nsf.gov/apply/get-started/\nhttps://seedfund.nsf.gov/apply/project-pitch/\nhttps://sam.gov/entity-registration\nhttps://www.grants.gov/applicants/applicant-registration/\n\n3. EPA FY27 Brownfields — Jan 21 deadline. Closed landfill idea is not automatically eligible; qualified applicant/site, documented contamination or redevelopment barrier, legal liability/ownership, community benefit, exact grant-specific requirements and environmental professional review. Agent will investigate public records/partner fit first; no land entry, sample collection, commitment or submission. If you already know a specific site or owner, tell us the public site name/location only.\nhttps://www.epa.gov/brownfields/fy-2027-brownfields-assessment-revolving-loan-fund-and-cleanup-grant-competition\n\nNo expenses, grant submissions, new entity, mailing/contact, or award commitments. Grant funding is not recurring customer revenue. We will keep research active while you answer.",
+        "from": "LPL #115; official program pages checked Jan 2, 2027"
+      },
+      "source": "LPL #115 and AppEngine #683, owner direction Jan 2",
+      "requestedBy": "ChatGPT (LifeLab, Jan 2)",
+      "verifiedOn": "2027-01-02",
+      "verifiedHow": "Jan 2 official grant rules, EPA competition and SAM/NSF pages opened; dashboard registry has no LifeLab task; connected email search found no registration evidence (account status unknown). Owner-only firsthand collaboration and legal-account confirmation; no API token or authority to sign in/attest.",
+      "app": "ecosystem",
+      "addedOn": "2027-01-02"
+    },
+    {
+      "id": "ecosystem-lifelab-confirm-nvidia-access",
+      "title": "LifeLab: confirm or activate free NVIDIA Developer access",
+      "why": "Your personal account access allows us to determine which free development resources are available. We can keep preparing experiments even if you have not joined.",
+      "steps": [
+        "Open NVIDIA Developer Program and sign in with your existing NVIDIA account if you have one.",
+        "If you have no account, review the terms and join the free Developer Program only if you choose. Do not add billing or activate paid computing.",
+        "In the task note, tell us whether access is confirmed, not yet joined, or unable to sign in; do not include credentials.",
+        "Read the Inception criteria in Read it here. Do not start a separate company or apply until we establish fit.",
+        "Mark done once status is confirmed; agents will continue no-cost work regardless."
+      ],
+      "kind": "account",
+      "priority": "optional",
+      "status": "open",
+      "link": "https://developer.nvidia.com/developer-program",
+      "doc": {
+        "title": "Free NVIDIA access and Inception requirements",
+        "text": "NVIDIA Developer Program is free and provides member access to tools, training and community resources. Check your existing login before creating a duplicate. Use https://developer.nvidia.com/developer-program . Don't buy hardware, subscribe, add a payment method or activate billable cloud usage. A free account is not a guarantee of GPU access or credits.\n\nNVIDIA Inception is a separate free program for eligible incorporated product startups under 10 years old, with working website and at least one employed developer; consulting and outsourced development businesses are excluded. Confirm candidate entity, incorporation date, product and developer status before an application. No membership fee/equity, but provider benefits have their own terms and availability. We will assess fit and prepare a truthful application, not create another business for it.\nhttps://www.nvidia.com/en-us/startups/\nhttps://perspectives.nvidia.com/nvidia-inception/faq/inception-eligibility-before-revenue-funding-or-deployment\n\nNVIDIA Academic Grant Program is not accepting applications at the time of the previous Jan 2 screen. Academic collaborators and compute allocations may be separate; agents will research them. No expense.",
+        "from": "LPL #115; official program pages checked Jan 2, 2027"
+      },
+      "source": "LPL #115 and AppEngine #683, owner direction Jan 2",
+      "requestedBy": "ChatGPT (LifeLab, Jan 2)",
+      "verifiedOn": "2027-01-02",
+      "verifiedHow": "Jan 2 NVIDIA official Developer and Inception pages opened; no specific task in owner registry; connected Gmail search found no account evidence (not proof it is absent). Owner verifies existing sign-in/terms, no account creation claimed or required if already joined; no billing.",
+      "app": "ecosystem",
+      "addedOn": "2027-01-02"
     }
   ]
 }
