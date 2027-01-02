@@ -30,6 +30,16 @@
       "status": "live"
     },
     {
+      "slug": "video-stories", "area": "Video recording, editing, clips and libraries", "mode": "service",
+      "home": "AppEngine shared-edge-functions/story-clips; editor in snip-landing (snip.show/stories)",
+      "interface": "shared-edge-functions/story-clips/README.md",
+      "tests": "shared-edge-functions/story-clips/core.test.ts",
+      "client": "functions/v1/story-clips",
+      "boundary": "A clip stays in the app it was made in. Raw video never leaves the device. The owner approves anything shown to a whole app.",
+      "update": "Change snip-landing or the service, deploy once.",
+      "status": "building", "note": "Service is live. Kindred, Aligned Souls, Best Life and Kids Need Dads show the Snip page in a frame."
+    },
+    {
       "slug": "event-places", "area": "Events, registration and waiting lists", "mode": "rules",
       "home": "commons contracts/event-places.v1.json",
       "interface": "commons docs/EVENTS.md", "tests": "Each consumer runs every case in CI",

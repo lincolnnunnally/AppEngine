@@ -16,10 +16,12 @@ stays on the device; only finished clips go up. Everything below keeps that.
 
 | Need | Home | State |
 |---|---|---|
-| Find complete thoughts in a long recording, stitch tangents, judge completeness, coach | snip-landing `src/lib/ai.ts` (`detectSnips`, Grok); snip-show-mobile `server/snip_detection.py` (`/detect-snips`, Claude, live at snip-show-mobile.vercel.app) | Live. Two copies of one prompt in two languages. Leave both until the iPhone app is rebuilt, then make the web studio call the brain. |
+| Find complete thoughts in a long recording, stitch tangents, judge completeness, coach | snip-show-mobile `server/snip_detection.py` (`/detect-snips`, Claude, live at snip-show-mobile.vercel.app); called by snip-landing `src/lib/ai.ts` | Live. One brain since 2026-12-29. Takes `tone` (candid, professional, energetic) and `about`, so a personal channel is not cut or titled like an ad. |
 | Keep each reel faithful to what was said | snip-landing `src/lib/reel-guard.ts` | **New, snip-landing #9.** Never cuts inside a word. Finishes a cut-off sentence (up to 6 s). Starts at the sentence (up to 3 s). Plays stitched parts in spoken order. Flags stitched clips and summary hooks for the creator to check. |
-| Hooks, titles, descriptions, hashtags | snip-landing `writeSharePack` | Live |
-| Word-timed animated captions, hook sting, end card, progress bar | snip-landing `src/lib/captions.ts`, `export-clip.ts` | Live. Exports 720x1280 **webm** in the browser, in real time. |
+| Titles, descriptions, hashtags in the person's own words | the same brain, `/share-pack` | Live |
+| Speech to timed words | snip-landing `src/lib/transcribe` (Whisper in the browser) | On the device, English only, no cost per use. |
+| Clip library, compilations, channels, stories inside our apps | `shared-edge-functions/story-clips` and snip.show `/library`, `/stories` | See its README before adding video to any app. |
+| Word-timed animated captions, hook sting, end card, progress bar | snip-landing `src/lib/captions.ts`, `export-clip.ts` | Live. Exports 720x1280 in the browser, in real time: MP4 where the browser can make one, otherwise webm. |
 | Per-platform length/title/text/hashtag fit | snip-landing `src/lib/platforms.ts` | **New, snip-landing #9.** Copy-out only. |
 | Server-side 9:16 render with burned captions (ffmpeg) | ChurchConnect `backend/routes/_sermon_video.py` `render_vertical_clip()`; sermon highlight clips `routes/sermon_audio.py` | Live code, writes to local/tmp disk |
 | Long-audio transcription (Whisper, split with ffmpeg) | ideas-app `src/lib/whisper.ts`, `longAudio.ts` | Live |
